@@ -19,7 +19,7 @@ const { suave, tramo, mez, entra } = k;
 const f2 = v.frase(2), f3 = v.frase(3);
 const T0 = 6.3, Tdespegar = f2.t("despegar"), Ttierra = f2.t("tierra"), Tvacia = f2.t("vacia");
 const Tnaves = f3.t("naves"), Totra = f3.t("otra"), Tllenarle = f3.t("llenarle"), Ttanque = f3.t("tanque"), Tfin = f3.fin;
-const ALTO0 = 900, ALTO1 = 470, ALTO2 = 1150;
+const ALTO0 = 900, ALTO1 = 620, ALTO2 = 1150;
 const Tasi = f3.t("asi");
 
 // la cámara se aleja: la nave pasa de 900 a 470 px y se pone horizontal; su base queda en (540, 900)
@@ -28,7 +28,7 @@ const acerca = (t) => suave(tramo(t, Tasi - 0.1, Tnaves - 0.25));
 const alto = (t) => mez(mez(ALTO0, ALTO1, aleja(t)), ALTO2, acerca(t));
 const ang = (t) => mez(angNave(T0), Math.PI / 2, aleja(t));
 const [cx0, cy0] = centroNave(T0);
-const centro = (t) => [mez(cx0, 540 + alto(t) / 2, aleja(t)), mez(cy0, 900, aleja(t))];
+const centro = (t) => [mez(mez(cx0, 540, aleja(t)), 540 + alto(t) / 2, acerca(t)), mez(cy0, 900, aleja(t))];
 const base = (t) => { const [cx, cy] = centro(t), a = ang(t), h = alto(t); return [cx - Math.sin(a) * h / 2, cy + Math.cos(a) * h / 2]; };
 
 // las tres cisternas: cada una llega desde abajo, se acopla en su palabra, pasa su combustible y se va
@@ -58,7 +58,7 @@ export function dibuja(g, t) {
   espacio(g, camaraFin + (t - T0) * 260, camaraFin + (t - T0 - 1 / 60) * 260);
   // la Tierra: se aleja con la cámara (más curva) y gira debajo
   const ac = acerca(t), R = 2600 * mez(mez(1, 0.62, a), 1.2, ac), arribaT = mez(mez(1420, 1330, a), 1560, ac), CXT = 540, CYT = arribaT + R;
-  tierraGrande(g, CXT, CYT, R, 60 * T0 + (t - T0) * 140);
+  tierraGrande(g, CXT, CYT, R, 60 * T0 + (t - T0) * 420);
   // la órbita: una línea de luz alrededor de la Tierra que pasa por la nave, con un brillo que corre por ella
   const orb = suave(tramo(t, f2.t("queda") - 0.1, Ttierra)) * (1 - 0.6 * suave(tramo(t, Tnaves - 0.8, Tnaves)));
   if (orb > 0) {
