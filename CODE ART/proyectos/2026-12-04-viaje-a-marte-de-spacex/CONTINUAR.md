@@ -21,7 +21,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook, 0–6,3 s)
-  - [ ] escena 2 (la gasolinera, hasta 16,1 s)
+  - [x] escena 2 (la gasolinera, hasta 16,1 s)
   - [ ] escena 3 (el viaje, hasta 30,6 s)
   - [ ] escena 4 (Marte, hasta 41,9 s)
   - [ ] escena 5 (el final)
