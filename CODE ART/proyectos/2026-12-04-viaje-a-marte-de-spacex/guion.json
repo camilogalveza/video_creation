@@ -3,7 +3,7 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    { "texto": "¿Sabías que, para llegar a Marte, la nave de SpaceX tiene que llenar el tanque en pleno espacio?", "clave": "tanque", "hook": true, "dicho": "¿Sabías que, para llegar a Marte, la nave de Space Equis tiene que llenar el tanque en pleno espacio?" },
+    { "texto": "¿Sabías que, para llegar a Marte, la nave de SpaceX tiene que llenar el tanque en pleno espacio?", "clave": "tanque", "hook": true, "dicho": "¿Sabías que, para llegar a Marte, la nave de Espéis Ex tiene que llenar el tanque en pleno espacio?" },
     { "texto": "Despegar le gasta casi todo el combustible, y se queda dando vueltas a la Tierra, casi vacía.", "clave": "vacía", "hook": true },
     { "texto": "Así que suben otras naves, una tras otra, a llenarle el tanque.", "clave": "naves" },
     { "texto": "Con el tanque lleno, sale disparada: unos seis meses hasta Marte.", "clave": "meses" },
