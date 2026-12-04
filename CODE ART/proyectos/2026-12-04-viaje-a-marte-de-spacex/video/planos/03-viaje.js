@@ -40,7 +40,7 @@ export function dibuja(g, t) {
     g.save(); g.globalAlpha = tramo(t, Tunos - 0.4, Tunos); marte(g, MX, MY, r, t * 0.01, -0.7, 0.5); g.restore();
   }
   // la nave, con la llama que ruge desde «disparada»
-  const ruge = suave(tramo(t, Tsale - 0.15, Tdisparada)), calma = 1 - 0.5 * suave(tramo(t, Tmarte + 0.1, Tfin - 0.25));
+  const ruge = suave(tramo(t, Tsale - 0.15, Tdisparada)), calma = 1 - suave(tramo(t, Tmarte + 0.1, Tfin - 0.3));
   const bx = CX - Math.sin(ANG) * ALTO / 2, by = CY + Math.cos(ANG) * ALTO / 2;
   // un leve empujón hacia delante cuando enciende
   const emp = 18 * entra(tramo(t, Tsale - 0.15, Tdisparada)) * (1 - tramo(t, Tdisparada, Tunos));

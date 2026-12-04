@@ -24,7 +24,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 2 (la gasolinera, hasta 16,1 s)
   - [x] escena 3 (el viaje, hasta 30,6 s)
   - [x] escena 4 (Marte, hasta 41,9 s)
-  - [ ] escena 5 (el final)
+  - [x] escena 5 (el final)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
