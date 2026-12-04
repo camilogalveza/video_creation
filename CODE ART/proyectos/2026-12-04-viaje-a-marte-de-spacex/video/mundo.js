@@ -223,11 +223,11 @@ export function tierraGrande(g, cx, cy, R, gira = 0, al = 1) {
   mg.addColorStop(0, "#2f8fe8"); mg.addColorStop(0.5, "#1452a8"); mg.addColorStop(1, "#06204a");
   g.fillStyle = mg; g.fillRect(cx - R, cy - R, R * 2, R * 2);
   // una sola imagen grande (sin costuras) para la tierra y otra para las nubes, que se mueven un poco
-  const L = Math.min(R * 2.2, 5200);
+  const chica = R < 1200, L = chica ? R * 2.2 + 800 : Math.min(R * 2.2, 5200); // chica: un planeta entero (cubrirlo todo)
   g.globalCompositeOperation = "multiply"; g.globalAlpha = al * 0.55;
-  g.drawImage(mapaTierra2, cx - L / 2 - (gira % 400), cy - R - 200, L, L * 0.5);
+  g.drawImage(mapaTierra2, cx - L / 2 - (gira % 400), cy - R - 200, L, chica ? 2 * R + 400 : L * 0.5);
   g.globalCompositeOperation = "lighter"; g.globalAlpha = al * 0.32;
-  g.drawImage(mapaNubes, cx - L / 2 - ((gira * 1.3) % 400), cy - R - 300, L, L * 0.45);
+  g.drawImage(mapaNubes, cx - L / 2 - ((gira * 1.3) % 400), cy - R - 300, L, chica ? 2 * R + 600 : L * 0.45);
   g.globalCompositeOperation = "source-over"; g.globalAlpha = al;
   // el borde: más claro (el aire visto de lado)
   const bg = g.createRadialGradient(cx, cy, R * 0.94, cx, cy, R);
