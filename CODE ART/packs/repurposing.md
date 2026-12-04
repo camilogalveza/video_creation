@@ -3,12 +3,12 @@
 Se usa cuando el creador dice algo como «reutiliza este video», «repurposing», «hazme el carrusel», «sácale más
 contenido», «el hilo», «versión para LinkedIn».
 
-De un vídeo ya terminado (en `salida/`) salen piezas para otros formatos, sin volver a hacer el vídeo. Pregunta cuáles
+De un vídeo ya terminado (en su `final/`, dentro de `videos/`) salen piezas para otros formatos, sin volver a hacer el vídeo. Pregunta cuáles
 quiere (por defecto, todas) y sus redes si no están en `preferencias.md`.
 
 ## Lo que sale
 
-Todo en `salida/<proyecto>/repurposing/` (y el carrusel en `salida/<proyecto>/carrusel/`):
+Todo en `videos/<proyecto>/final/repurposing/` (y el carrusel en `videos/<proyecto>/final/carrusel/`):
 
 1. **Carrusel de Instagram o LinkedIn** (1080 × 1350, de 5 a 9 diapositivas).
    - Escribe `<proyecto>/carrusel.json` (formato: `node motor/carrusel.mjs --ayuda`):

@@ -29,10 +29,10 @@ export function ayuda(texto) {
   if (process.argv.includes("--ayuda") || process.argv.includes("--help")) { console.log(texto.trim()); process.exit(0); }
 }
 
-// El proyecto: una ruta, o el nombre de una carpeta de proyectos/ (o el principio de su nombre).
+// El proyecto: una ruta, o el nombre de una carpeta de videos/ (o el principio de su nombre).
 export function carpetaProyecto(nombre) {
-  if (!nombre) fallo("Falta el proyecto: la carpeta del vídeo, por ejemplo proyectos/2026-10-20-cielo-azul");
-  for (const c of [resolve(nombre), join(RAIZ, "proyectos", nombre), join(RAIZ, nombre)]) if (existsSync(join(c, "guion.json"))) return c;
+  if (!nombre) fallo("Falta el proyecto: la carpeta del vídeo, por ejemplo videos/2026-10-20-cielo-azul");
+  for (const c of [resolve(nombre), join(RAIZ, "videos", nombre), join(RAIZ, nombre)]) if (existsSync(join(c, "guion.json"))) return c;
   fallo(`No encuentro el proyecto «${nombre}» (una carpeta con guion.json).`);
 }
 

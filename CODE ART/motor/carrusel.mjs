@@ -10,7 +10,7 @@ import { fotograma, legible, marca, preparar, redondeado, rgba, titular, trocear
 ayuda(`
 node motor/carrusel.mjs <proyecto> [--acento #hex]
 
-Lee <proyecto>/carrusel.json y hace las diapositivas en salida/<proyecto>/carrusel/01.jpg, 02.jpg... (1080 × 1350,
+Lee <proyecto>/carrusel.json y hace las diapositivas en <proyecto>/final/carrusel/01.jpg, 02.jpg... (1080 × 1350,
 el formato de los carruseles de Instagram y LinkedIn) y carrusel/todas.jpg para verlas juntas. Míralas siempre.
 
 carrusel.json:
@@ -34,7 +34,7 @@ try { M = marca({ acento: op.acento }); } catch (x) { fallo(x.message); }
 if (!C.portada || !Array.isArray(C.diapos) || !C.diapos.length) fallo("carrusel.json necesita portada y diapos (mira --ayuda).");
 const proy = await abrir(dir), est = preparar(proy);
 const H = 1350, Y0 = (1920 - H) / 2;
-const nombre = basename(dir), carpeta = join(RAIZ, "salida", nombre, "carrusel");
+const nombre = basename(dir), carpeta = join(dir, "final", "carrusel");
 mkdirSync(carpeta, { recursive: true });
 const total = C.diapos.length + 1 + (C.cierre ? 1 : 0);
 

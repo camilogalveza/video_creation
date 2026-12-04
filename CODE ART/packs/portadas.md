@@ -82,6 +82,6 @@ Mira `portadas/rejilla.jpg` y cada `portada-N-zonas.jpg`:
 ## 6. Entregar
 
 Elige tú la mejor de las 3 (la que mejor se lee pequeña, con lo importante bien visible y que más ganas da de tocar) y
-cópiala como `salida/<proyecto>/flyer.jpg`. Enséñale el flyer (y `rejilla.jpg` por si prefiere otra: si elige otra, se
+cópiala como `videos/<proyecto>/final/flyer.jpg`. Enséñale el flyer (y `rejilla.jpg` por si prefiere otra: si elige otra, se
 copia esa). Si dice «otra portada», haz 3 nuevas con otro título o etiqueta. `flyer.jpg` es la única miniatura que se
 entrega. Luego, las descripciones (`packs/captions.md`): van siempre con el vídeo.

@@ -50,7 +50,7 @@ falta y los pasos, marcados al terminarlos. Se actualiza al acabar cada paso. As
 
 ## 1. La idea y los datos
 
-1. `node motor/nuevo.mjs "<la idea>"` crea la carpeta del vídeo en `proyectos/`.
+1. `node motor/nuevo.mjs "<la idea>"` crea la carpeta del vídeo en `videos/`. Todo lo del vídeo vive ahí; lo que se publica, en su `final/`.
 2. Busca el tema en la web y lee la fuente de verdad (el estudio, la nota de prensa, la página oficial). No te quedes
    en un resumen.
 3. En `idea.md`, apunta cada dato con su fuente. Busca cinco cosas:
@@ -216,15 +216,15 @@ Cuando ha aprobado la última escena:
 5. **Mientras lo mira, prepara la miniatura y las descripciones** (no dependen de su visto bueno; así el final sale en
    cuanto aprueba):
    - la miniatura (`packs/portadas.md`): tres opciones; eliges la mejor y la copias como
-     `salida/<carpeta del proyecto>/flyer.jpg`;
-   - las descripciones de cada red (`packs/captions.md`): `salida/<carpeta del proyecto>/descripciones.md`.
+     `videos/<carpeta del video>/final/flyer.jpg`;
+   - las descripciones de cada red (`packs/captions.md`): `videos/<carpeta del video>/final/descripciones.md`.
    Si al corregir cambia lo que enseñan, se rehacen.
 
 ## 7. El final: el render en calidad completa y la entrega
 
 Con el vídeo entero aprobado:
 1. `node motor/render.mjs <proyecto> --salida "<nombre claro>.mp4"`, en calidad completa (60 fps). Con solo un nombre,
-   va a `salida/<carpeta del proyecto>/` (solo el nombre de la carpeta, por ejemplo `salida/2026-10-20-cielo-azul/`),
+   va a `final/` dentro de la carpeta del vídeo (por ejemplo `videos/2026-10-20-cielo-azul/final/`),
    junto a `flyer.jpg` y `descripciones.md`. Lo que se entrega son esos tres archivos: el vídeo, una miniatura y un
    texto (en `portadas/` quedan las otras opciones de miniatura, por si pide otra).
 2. Mira los saltos que diga, con `ver.mjs`: o son un fogonazo o un choque buscado, o se arreglan y se vuelve a

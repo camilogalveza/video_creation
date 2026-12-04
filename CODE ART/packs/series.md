@@ -27,7 +27,7 @@ pero termina dejando con ganas de la siguiente, para que la gente vaya a su perf
 - Cada parte se pide aparte: «sigue la serie <nombre>», en esta conversación o en otra.
 - **«Sigue la serie <nombre>»:** lee `series/<nombre>/serie.md`, toma la primera parte que no esté hecha y sigue
   `METODO.md` con ella, respetando la identidad de la serie. Antes de dibujar, mira la portada y un par de fotogramas
-  de la parte anterior (`salida/`) para que se parezcan.
+  de la parte anterior (su `final/`) para que se parezcan.
 - Al terminar, marca la parte como hecha (✓) en `serie.md` y apúntala en `temas-usados.md`.
 
 ## 3. Consejo para publicar
