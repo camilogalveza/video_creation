@@ -1,5 +1,5 @@
 {
-  "firma": "b95992ad34bd",
+  "firma": "dffefe944e01",
   "proveedor": "elevenlabs",
   "ajustes": {
     "id": "htFfPSZGJwjBv1CL0aMD",
@@ -13,131 +13,131 @@
     {
       "texto": "¿Sabías",
       "inicio": 0,
-      "fin": 0.48
+      "fin": 0.4
     },
     {
       "texto": "que,",
-      "inicio": 0.56,
-      "fin": 0.96
+      "inicio": 0.48,
+      "fin": 0.88
     },
     {
       "texto": "para",
-      "inicio": 1.04,
-      "fin": 1.12
+      "inicio": 0.96,
+      "fin": 1.04
     },
     {
       "texto": "llegar",
-      "inicio": 1.2,
-      "fin": 1.44
+      "inicio": 1.12,
+      "fin": 1.32
     },
     {
       "texto": "a",
-      "inicio": 1.48,
-      "fin": 1.52
+      "inicio": 1.36,
+      "fin": 1.4
     },
     {
       "texto": "Marte,",
-      "inicio": 1.6,
-      "fin": 2.16
+      "inicio": 1.44,
+      "fin": 2
     },
     {
       "texto": "la",
-      "inicio": 2.2,
-      "fin": 2.24
+      "inicio": 2.04,
+      "fin": 2.08
     },
     {
       "texto": "nave",
-      "inicio": 2.32,
-      "fin": 2.56
+      "inicio": 2.16,
+      "fin": 2.32
     },
     {
       "texto": "de",
-      "inicio": 2.6,
-      "fin": 2.64
+      "inicio": 2.4,
+      "fin": 2.44
     },
     {
       "texto": "Espéis",
-      "inicio": 2.76,
-      "fin": 3.12
+      "inicio": 2.48,
+      "fin": 2.88
     },
     {
       "texto": "Ex",
-      "inicio": 3.28,
-      "fin": 3.44
+      "inicio": 2.96,
+      "fin": 3.28
     },
     {
       "texto": "tiene",
-      "inicio": 3.52,
-      "fin": 3.68
+      "inicio": 3.36,
+      "fin": 3.52
     },
     {
       "texto": "que",
-      "inicio": 3.76,
-      "fin": 3.84
+      "inicio": 3.6,
+      "fin": 3.68
     },
     {
       "texto": "llenar",
-      "inicio": 3.92,
+      "inicio": 3.76,
+      "fin": 3.92
+    },
+    {
+      "texto": "el",
+      "inicio": 4,
       "fin": 4.08
     },
     {
-      "texto": "el",
-      "inicio": 4.16,
-      "fin": 4.24
-    },
-    {
       "texto": "tanque",
-      "inicio": 4.32,
-      "fin": 4.64
+      "inicio": 4.16,
+      "fin": 4.48
     },
     {
       "texto": "en",
-      "inicio": 4.76,
-      "fin": 4.88
+      "inicio": 4.56,
+      "fin": 4.8
     },
     {
       "texto": "pleno",
-      "inicio": 4.96,
-      "fin": 5.2
+      "inicio": 4.84,
+      "fin": 5.04
     },
     {
       "texto": "espacio?",
-      "inicio": 5.32,
-      "fin": 5.76
+      "inicio": 5.12,
+      "fin": 5.68
     },
     {
       "texto": "Despegar",
-      "inicio": 6.4,
-      "fin": 6.8
+      "inicio": 6.32,
+      "fin": 6.72
     },
     {
       "texto": "le",
-      "inicio": 6.88,
-      "fin": 6.96
+      "inicio": 6.8,
+      "fin": 6.88
     },
     {
       "texto": "gasta",
-      "inicio": 7,
-      "fin": 7.28
+      "inicio": 6.987,
+      "fin": 7.2
     },
     {
       "texto": "casi",
-      "inicio": 7.36,
-      "fin": 7.68
+      "inicio": 7.28,
+      "fin": 7.52
     },
     {
       "texto": "todo",
-      "inicio": 7.76,
-      "fin": 7.92
+      "inicio": 7.68,
+      "fin": 7.84
     },
     {
       "texto": "el",
-      "inicio": 8,
-      "fin": 8.08
+      "inicio": 7.92,
+      "fin": 7.96
     },
     {
       "texto": "combustible,",
-      "inicio": 8.16,
+      "inicio": 8,
       "fin": 8.88
     },
     {
@@ -157,12 +157,12 @@
     },
     {
       "texto": "dando",
-      "inicio": 9.36,
-      "fin": 9.6
+      "inicio": 9.32,
+      "fin": 9.52
     },
     {
       "texto": "vueltas",
-      "inicio": 9.64,
+      "inicio": 9.6,
       "fin": 9.92
     },
     {
@@ -188,67 +188,67 @@
     {
       "texto": "vacía.",
       "inicio": 11.08,
-      "fin": 11.92
+      "fin": 11.44
     },
     {
       "texto": "Así",
-      "inicio": 12,
-      "fin": 12.16
+      "inicio": 12.08,
+      "fin": 12.28
     },
     {
       "texto": "que",
-      "inicio": 12.24,
-      "fin": 12.32
+      "inicio": 12.32,
+      "fin": 12.4
     },
     {
       "texto": "suben",
       "inicio": 12.48,
-      "fin": 12.88
+      "fin": 12.72
     },
     {
       "texto": "otras",
-      "inicio": 12.96,
-      "fin": 13.2
+      "inicio": 12.8,
+      "fin": 13.12
     },
     {
       "texto": "naves,",
-      "inicio": 13.28,
-      "fin": 13.84
+      "inicio": 13.2,
+      "fin": 13.76
     },
     {
       "texto": "una",
       "inicio": 13.92,
-      "fin": 14.16
+      "fin": 14.08
     },
     {
       "texto": "tras",
-      "inicio": 14.24,
-      "fin": 14.4
+      "inicio": 14.16,
+      "fin": 14.32
     },
     {
       "texto": "otra,",
-      "inicio": 14.48,
-      "fin": 14.88
+      "inicio": 14.4,
+      "fin": 14.8
     },
     {
       "texto": "a",
-      "inicio": 14.92,
-      "fin": 14.96
+      "inicio": 14.84,
+      "fin": 14.88
     },
     {
       "texto": "llenarle",
-      "inicio": 15.04,
-      "fin": 15.36
+      "inicio": 14.96,
+      "fin": 15.28
     },
     {
       "texto": "el",
-      "inicio": 15.44,
-      "fin": 15.52
+      "inicio": 15.36,
+      "fin": 15.4
     },
     {
       "texto": "tanque.",
-      "inicio": 15.6,
-      "fin": 15.92
+      "inicio": 15.44,
+      "fin": 15.84
     },
     {
       "texto": "Con",
@@ -272,498 +272,508 @@
     },
     {
       "texto": "sale",
-      "inicio": 17.48,
-      "fin": 17.6
+      "inicio": 17.44,
+      "fin": 17.68
     },
     {
       "texto": "disparada:",
-      "inicio": 17.68,
-      "fin": 18.56
+      "inicio": 17.8,
+      "fin": 18.64
     },
     {
       "texto": "unos",
-      "inicio": 18.72,
-      "fin": 18.88
+      "inicio": 18.8,
+      "fin": 18.96
     },
     {
       "texto": "seis",
-      "inicio": 18.96,
-      "fin": 19.2
+      "inicio": 19.04,
+      "fin": 19.28
     },
     {
       "texto": "meses",
-      "inicio": 19.28,
+      "inicio": 19.36,
       "fin": 19.6
     },
     {
       "texto": "hasta",
-      "inicio": 19.64,
+      "inicio": 19.68,
       "fin": 19.84
     },
     {
       "texto": "Marte.",
       "inicio": 19.92,
-      "fin": 20.48
+      "fin": 20.24
     },
     {
       "texto": "Pero",
-      "inicio": 20.72,
+      "inicio": 20.8,
       "fin": 20.96
     },
     {
       "texto": "no",
-      "inicio": 21.12,
-      "fin": 21.2
+      "inicio": 21,
+      "fin": 21.04
     },
     {
       "texto": "puede",
-      "inicio": 21.28,
-      "fin": 21.44
+      "inicio": 21.12,
+      "fin": 21.28
     },
     {
       "texto": "salir",
-      "inicio": 21.56,
-      "fin": 21.76
+      "inicio": 21.36,
+      "fin": 21.52
     },
     {
       "texto": "cuando",
-      "inicio": 21.8,
-      "fin": 22
+      "inicio": 21.6,
+      "fin": 21.76
     },
     {
       "texto": "quiera:",
-      "inicio": 22.04,
-      "fin": 22.64
+      "inicio": 21.84,
+      "fin": 22.48
     },
     {
       "texto": "los",
+      "inicio": 22.56,
+      "fin": 22.64
+    },
+    {
+      "texto": "dos",
       "inicio": 22.72,
       "fin": 22.8
     },
     {
-      "texto": "dos",
-      "inicio": 22.88,
-      "fin": 22.96
-    },
-    {
       "texto": "planetas",
-      "inicio": 23.04,
-      "fin": 23.6
+      "inicio": 22.88,
+      "fin": 23.44
     },
     {
       "texto": "solo",
-      "inicio": 23.68,
-      "fin": 23.84
+      "inicio": 23.52,
+      "fin": 23.68
     },
     {
       "texto": "quedan",
-      "inicio": 23.92,
-      "fin": 24.16
+      "inicio": 23.76,
+      "fin": 24
     },
     {
       "texto": "a",
-      "inicio": 24.2,
-      "fin": 24.24
+      "inicio": 24.04,
+      "fin": 24.08
     },
     {
       "texto": "mano",
-      "inicio": 24.32,
-      "fin": 24.48
+      "inicio": 24.16,
+      "fin": 24.4
     },
     {
       "texto": "cada",
-      "inicio": 24.56,
-      "fin": 24.8
+      "inicio": 24.48,
+      "fin": 24.72
     },
     {
       "texto": "dos",
-      "inicio": 24.96,
-      "fin": 25.12
+      "inicio": 24.8,
+      "fin": 25.04
     },
     {
       "texto": "años.",
       "inicio": 25.2,
-      "fin": 25.84
+      "fin": 25.88
     },
     {
       "texto": "Por",
-      "inicio": 26.08,
-      "fin": 26.16
+      "inicio": 26.16,
+      "fin": 26.24
     },
     {
       "texto": "eso",
-      "inicio": 26.24,
-      "fin": 26.48
+      "inicio": 26.32,
+      "fin": 26.56
     },
     {
       "texto": "el",
-      "inicio": 26.56,
-      "fin": 26.72
+      "inicio": 26.64,
+      "fin": 26.8
     },
     {
       "texto": "primer",
-      "inicio": 26.88,
-      "fin": 27.04
+      "inicio": 26.96,
+      "fin": 27.12
     },
     {
       "texto": "viaje,",
-      "inicio": 27.16,
-      "fin": 27.6
+      "inicio": 27.24,
+      "fin": 27.68
     },
     {
       "texto": "sin",
-      "inicio": 27.68,
-      "fin": 27.76
+      "inicio": 27.76,
+      "fin": 27.92
     },
     {
       "texto": "personas,",
-      "inicio": 27.84,
-      "fin": 28.48
+      "inicio": 28,
+      "fin": 28.72
     },
     {
       "texto": "sería",
-      "inicio": 28.56,
-      "fin": 28.8
+      "inicio": 28.8,
+      "fin": 29.04
     },
     {
       "texto": "a",
-      "inicio": 28.84,
-      "fin": 28.88
+      "inicio": 29.08,
+      "fin": 29.12
     },
     {
       "texto": "finales",
-      "inicio": 28.96,
-      "fin": 29.36
+      "inicio": 29.2,
+      "fin": 29.6
     },
     {
       "texto": "de",
-      "inicio": 29.4,
-      "fin": 29.44
-    },
-    {
-      "texto": "dos",
-      "inicio": 29.52,
+      "inicio": 29.64,
       "fin": 29.68
     },
     {
-      "texto": "mil",
+      "texto": "dos",
       "inicio": 29.76,
       "fin": 29.84
     },
     {
+      "texto": "mil",
+      "inicio": 30,
+      "fin": 30.08
+    },
+    {
       "texto": "veintiocho.",
-      "inicio": 29.92,
-      "fin": 31.04
+      "inicio": 30.12,
+      "fin": 31.36
     },
     {
       "texto": "Al",
-      "inicio": 31.08,
-      "fin": 31.12
+      "inicio": 31.44,
+      "fin": 31.52
     },
     {
       "texto": "llegar,",
-      "inicio": 31.2,
-      "fin": 31.76
-    },
-    {
-      "texto": "frena",
-      "inicio": 31.84,
+      "inicio": 31.6,
       "fin": 32.16
     },
     {
+      "texto": "frena",
+      "inicio": 32.24,
+      "fin": 32.48
+    },
+    {
       "texto": "de",
-      "inicio": 32.2,
-      "fin": 32.24
+      "inicio": 32.56,
+      "fin": 32.64
     },
     {
       "texto": "panza",
-      "inicio": 32.48,
-      "fin": 32.8
+      "inicio": 32.8,
+      "fin": 33.12
     },
     {
       "texto": "contra",
-      "inicio": 32.92,
-      "fin": 33.04
-    },
-    {
-      "texto": "el",
-      "inicio": 33.12,
-      "fin": 33.16
-    },
-    {
-      "texto": "aire",
       "inicio": 33.2,
       "fin": 33.36
     },
     {
-      "texto": "de",
-      "inicio": 33.44,
-      "fin": 33.48
-    },
-    {
-      "texto": "Marte",
-      "inicio": 33.52,
-      "fin": 33.92
-    },
-    {
-      "texto": "y",
-      "inicio": 34,
-      "fin": 34.08
-    },
-    {
-      "texto": "enciende",
-      "inicio": 34.24,
-      "fin": 34.56
-    },
-    {
-      "texto": "los",
-      "inicio": 34.64,
-      "fin": 34.72
-    },
-    {
-      "texto": "motores",
-      "inicio": 34.8,
-      "fin": 35.2
-    },
-    {
-      "texto": "para",
-      "inicio": 35.28,
-      "fin": 35.36
-    },
-    {
-      "texto": "aterrizar",
-      "inicio": 35.44,
-      "fin": 35.92
-    },
-    {
-      "texto": "de",
-      "inicio": 35.96,
-      "fin": 36
-    },
-    {
-      "texto": "pie.",
-      "inicio": 36.08,
-      "fin": 36.88
-    },
-    {
-      "texto": "¿Y",
-      "inicio": 36.96,
-      "fin": 37.12
-    },
-    {
-      "texto": "para",
-      "inicio": 37.2,
-      "fin": 37.28
-    },
-    {
-      "texto": "volver?",
-      "inicio": 37.36,
-      "fin": 38.24
-    },
-    {
-      "texto": "El",
-      "inicio": 38.32,
-      "fin": 38.4
-    },
-    {
-      "texto": "combustible",
-      "inicio": 38.48,
-      "fin": 38.96
-    },
-    {
-      "texto": "lo",
-      "inicio": 39,
-      "fin": 39.04
-    },
-    {
-      "texto": "fabricará",
-      "inicio": 39.12,
-      "fin": 39.6
-    },
-    {
-      "texto": "allí",
-      "inicio": 39.72,
-      "fin": 39.92
-    },
-    {
-      "texto": "mismo,",
-      "inicio": 40,
-      "fin": 40.48
-    },
-    {
-      "texto": "con",
-      "inicio": 40.6,
-      "fin": 40.72
-    },
-    {
-      "texto": "hielo",
-      "inicio": 40.76,
-      "fin": 41.2
-    },
-    {
-      "texto": "y",
-      "inicio": 41.24,
-      "fin": 41.28
-    },
-    {
       "texto": "el",
-      "inicio": 41.36,
-      "fin": 41.44
+      "inicio": 33.44,
+      "fin": 33.52
     },
     {
       "texto": "aire",
-      "inicio": 41.56,
-      "fin": 41.68
+      "inicio": 33.6,
+      "fin": 33.68
     },
     {
       "texto": "de",
-      "inicio": 41.72,
-      "fin": 41.76
-    },
-    {
-      "texto": "Marte.",
-      "inicio": 41.84,
-      "fin": 42.72
-    },
-    {
-      "texto": "El",
-      "inicio": 42.8,
-      "fin": 42.88
-    },
-    {
-      "texto": "viaje",
-      "inicio": 42.96,
-      "fin": 43.12
-    },
-    {
-      "texto": "a",
-      "inicio": 43.16,
-      "fin": 43.2
+      "inicio": 33.76,
+      "fin": 33.84
     },
     {
       "texto": "Marte",
-      "inicio": 43.28,
-      "fin": 43.68
+      "inicio": 33.92,
+      "fin": 34.24
     },
     {
-      "texto": "no",
-      "inicio": 43.84,
-      "fin": 44
+      "texto": "y",
+      "inicio": 34.32,
+      "fin": 34.4
     },
     {
-      "texto": "empieza",
-      "inicio": 44.08,
-      "fin": 44.4
+      "texto": "enciende",
+      "inicio": 34.56,
+      "fin": 34.88
     },
     {
-      "texto": "en",
-      "inicio": 44.44,
-      "fin": 44.48
+      "texto": "los",
+      "inicio": 34.96,
+      "fin": 35.04
     },
     {
-      "texto": "Marte:",
-      "inicio": 44.56,
-      "fin": 45.2
+      "texto": "motores",
+      "inicio": 35.12,
+      "fin": 35.44
     },
     {
-      "texto": "empieza",
-      "inicio": 45.32,
-      "fin": 45.84
+      "texto": "para",
+      "inicio": 35.52,
+      "fin": 35.6
     },
     {
-      "texto": "en",
-      "inicio": 45.92,
-      "fin": 46
+      "texto": "aterrizar",
+      "inicio": 35.68,
+      "fin": 36.08
     },
     {
-      "texto": "una",
-      "inicio": 46.08,
-      "fin": 46.16
+      "texto": "de",
+      "inicio": 36.16,
+      "fin": 36.24
     },
     {
-      "texto": "gasolinera",
-      "inicio": 46.28,
-      "fin": 46.8
+      "texto": "pie.",
+      "inicio": 36.32,
+      "fin": 36.8
     },
     {
-      "texto": "en",
-      "inicio": 46.84,
-      "fin": 46.88
+      "texto": "¿Y",
+      "inicio": 37.12,
+      "fin": 37.2
+    },
+    {
+      "texto": "para",
+      "inicio": 37.28,
+      "fin": 37.36
+    },
+    {
+      "texto": "volver?",
+      "inicio": 37.44,
+      "fin": 37.84
+    },
+    {
+      "texto": "El",
+      "inicio": 38.4,
+      "fin": 38.48
+    },
+    {
+      "texto": "plan",
+      "inicio": 38.56,
+      "fin": 38.8
+    },
+    {
+      "texto": "es",
+      "inicio": 38.88,
+      "fin": 38.96
+    },
+    {
+      "texto": "fabricar",
+      "inicio": 39.12,
+      "fin": 39.36
     },
     {
       "texto": "el",
-      "inicio": 46.92,
-      "fin": 46.96
+      "inicio": 39.4,
+      "fin": 39.44
     },
     {
-      "texto": "espacio.",
-      "inicio": 47.04,
-      "fin": 48.16
+      "texto": "combustible",
+      "inicio": 39.52,
+      "fin": 40.08
     },
     {
-      "texto": "Envíaselo",
-      "inicio": 48.24,
-      "fin": 48.64
+      "texto": "allí",
+      "inicio": 40.16,
+      "fin": 40.48
+    },
+    {
+      "texto": "mismo,",
+      "inicio": 40.56,
+      "fin": 41.12
+    },
+    {
+      "texto": "con",
+      "inicio": 41.2,
+      "fin": 41.28
+    },
+    {
+      "texto": "hielo",
+      "inicio": 41.36,
+      "fin": 41.68
+    },
+    {
+      "texto": "y",
+      "inicio": 41.76,
+      "fin": 41.84
+    },
+    {
+      "texto": "el",
+      "inicio": 41.88,
+      "fin": 41.92
+    },
+    {
+      "texto": "aire",
+      "inicio": 42,
+      "fin": 42.16
+    },
+    {
+      "texto": "de",
+      "inicio": 42.24,
+      "fin": 42.32
+    },
+    {
+      "texto": "Marte.",
+      "inicio": 42.36,
+      "fin": 43.28
+    },
+    {
+      "texto": "El",
+      "inicio": 43.36,
+      "fin": 43.44
+    },
+    {
+      "texto": "viaje",
+      "inicio": 43.52,
+      "fin": 43.68
     },
     {
       "texto": "a",
-      "inicio": 48.68,
-      "fin": 48.72
+      "inicio": 43.72,
+      "fin": 43.76
     },
     {
-      "texto": "ese",
-      "inicio": 48.76,
-      "fin": 48.8
+      "texto": "Marte",
+      "inicio": 43.84,
+      "fin": 44.16
     },
     {
-      "texto": "amigo",
-      "inicio": 48.88,
-      "fin": 49.12
+      "texto": "no",
+      "inicio": 44.32,
+      "fin": 44.48
     },
     {
-      "texto": "que",
-      "inicio": 49.2,
+      "texto": "empieza",
+      "inicio": 44.6,
+      "fin": 44.88
+    },
+    {
+      "texto": "en",
+      "inicio": 44.96,
+      "fin": 45.04
+    },
+    {
+      "texto": "Marte:",
+      "inicio": 45.08,
+      "fin": 45.76
+    },
+    {
+      "texto": "empieza",
+      "inicio": 45.84,
+      "fin": 46.24
+    },
+    {
+      "texto": "en",
+      "inicio": 46.32,
+      "fin": 46.48
+    },
+    {
+      "texto": "una",
+      "inicio": 46.56,
+      "fin": 46.64
+    },
+    {
+      "texto": "gasolinera",
+      "inicio": 46.72,
+      "fin": 47.28
+    },
+    {
+      "texto": "en",
+      "inicio": 47.32,
+      "fin": 47.36
+    },
+    {
+      "texto": "el",
+      "inicio": 47.44,
+      "fin": 47.48
+    },
+    {
+      "texto": "espacio.",
+      "inicio": 47.52,
+      "fin": 48.08
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 48.8,
       "fin": 49.28
     },
     {
-      "texto": "dice",
+      "texto": "a",
+      "inicio": 49.307,
+      "fin": 49.333
+    },
+    {
+      "texto": "ese",
       "inicio": 49.36,
       "fin": 49.44
     },
     {
-      "texto": "que",
+      "texto": "amigo",
       "inicio": 49.52,
-      "fin": 49.6
+      "fin": 49.76
     },
     {
-      "texto": "se",
-      "inicio": 49.64,
-      "fin": 49.68
-    },
-    {
-      "texto": "iría",
-      "inicio": 49.76,
+      "texto": "que",
+      "inicio": 49.84,
       "fin": 49.92
     },
     {
-      "texto": "a",
-      "inicio": 49.96,
-      "fin": 50
+      "texto": "dice",
+      "inicio": 50,
+      "fin": 50.08
     },
     {
-      "texto": "Marte",
-      "inicio": 50.08,
+      "texto": "que",
+      "inicio": 50.16,
+      "fin": 50.24
+    },
+    {
+      "texto": "se",
+      "inicio": 50.32,
       "fin": 50.4
     },
     {
+      "texto": "iría",
+      "inicio": 50.44,
+      "fin": 50.56
+    },
+    {
+      "texto": "a",
+      "inicio": 50.64,
+      "fin": 50.68
+    },
+    {
+      "texto": "Marte",
+      "inicio": 50.72,
+      "fin": 51.04
+    },
+    {
       "texto": "mañana",
-      "inicio": 50.52,
-      "fin": 50.88
+      "inicio": 51.12,
+      "fin": 51.52
     },
     {
       "texto": "mismo.",
-      "inicio": 50.96,
-      "fin": 51.52
+      "inicio": 51.6,
+      "fin": 52.16
     }
   ]
 }

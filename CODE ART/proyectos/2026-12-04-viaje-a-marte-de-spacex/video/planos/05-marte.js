@@ -18,7 +18,7 @@ export const desde = "al";
 const { suave, tramo, mez, entra } = k;
 const f7 = v.frase(7), f8 = v.frase(8);
 const T0 = f7.inicio, Tpanza = f7.t("panza"), Taire = f7.t("aire"), Tenciende = f7.t("enciende"), Tmotores = f7.t("motores"), Tpie = f7.t("pie");
-const Tvolver = f8.t("volver"), Tfabricara = f8.t("fabricara"), Thielo = f8.t("hielo"), Taire2 = f8.t("aire"), Tfin = v.frase(9).inicio;
+const Tvolver = f8.t("volver"), Tfabricara = f8.t("fabricar"), Thielo = f8.t("hielo"), Taire2 = f8.t("aire"), Tfin = v.frase(9).inicio;
 const ALTO = 640, SUELO = 1290, NX = 650;
 
 // el suelo: un planeta enorme cuyo radio crece al bajar (el horizonte se aplana)

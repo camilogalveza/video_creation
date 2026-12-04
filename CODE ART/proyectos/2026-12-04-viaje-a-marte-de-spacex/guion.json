@@ -10,7 +10,7 @@
     { "texto": "Pero no puede salir cuando quiera: los dos planetas solo quedan a mano cada dos años.", "clave": "años" },
     { "texto": "Por eso el primer viaje, sin personas, sería a finales de 2028.", "clave": "2028", "dicho": "Por eso el primer viaje, sin personas, sería a finales de dos mil veintiocho." },
     { "texto": "Al llegar, frena de panza contra el aire de Marte y enciende los motores para aterrizar de pie.", "clave": "panza" },
-    { "texto": "¿Y para volver? El combustible lo fabricará allí mismo, con hielo y el aire de Marte.", "clave": "hielo" },
+    { "texto": "¿Y para volver? El plan es fabricar el combustible allí mismo, con hielo y el aire de Marte.", "clave": "hielo" },
     { "texto": "El viaje a Marte no empieza en Marte: empieza en una gasolinera en el espacio.", "clave": "gasolinera" },
     { "texto": "Envíaselo a ese amigo que dice que se iría a Marte mañana mismo.", "clave": "Marte" }
   ]

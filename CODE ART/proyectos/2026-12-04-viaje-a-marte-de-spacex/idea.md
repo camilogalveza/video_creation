@@ -35,3 +35,7 @@ unos meses, frenar de panza y fabricar allí el combustible para volver; el prim
 
 - La gasolinera: llenar el tanque.
 - El combustible es metano y oxígeno (no gasolina): se dice «llenar el tanque» y «gasolinera» como imagen.
+- **El regreso:** depende de fabricar combustible en Marte (ISRU), aún sin demostrar; las primeras naves sin personas
+  no tienen previsto volver; Musk dijo que la mayoría de los primeros viajeros probablemente no volverían. Fuentes:
+  https://www.nature.com/articles/s41598-024-54012-0 , https://www.tweaktown.com/news/97390/spacex-plans-to-leave-the-first-humans-on-mars-stranded-with-no-way-home/index.html
+  - Cuidado: el guion dice «El plan es fabricar…», no «lo fabricará» (cambio pedido por el creador).
