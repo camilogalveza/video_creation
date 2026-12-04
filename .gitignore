@@ -1,0 +1,8 @@
+# Claves privadas (nunca subir)
+PEGA-AQUI-TU-CLAVE-ELEVENLABS.txt
+.env
+.env.local
+.env.*.local
+
+# Dependencias
+node_modules/
