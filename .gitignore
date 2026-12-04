@@ -4,5 +4,13 @@ PEGA-AQUI-TU-CLAVE-ELEVENLABS.txt
 .env.local
 .env.*.local
 
-# Dependencias
+# Dependencias (se instalan solas)
 node_modules/
+
+# Archivos temporales del render (se borran y se rehacen)
+**/.render/
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
