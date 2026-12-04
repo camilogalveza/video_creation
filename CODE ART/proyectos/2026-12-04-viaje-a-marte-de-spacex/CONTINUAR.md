@@ -20,15 +20,15 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, **aprobado por el creador**
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook, 0–6,3 s)
   - [x] escena 2 (la gasolinera, hasta 16,1 s)
   - [x] escena 3 (el viaje, hasta 30,6 s)
   - [x] escena 4 (Marte, hasta 41,9 s)
   - [x] escena 5 (el final)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

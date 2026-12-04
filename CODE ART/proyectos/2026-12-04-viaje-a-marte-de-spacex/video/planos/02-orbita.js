@@ -68,8 +68,8 @@ export function dibuja(g, t) {
     g.beginPath(); g.arc(CXT, CYT, Ro, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
     g.setLineDash([]);
     for (let i = 0; i < 3; i++) {
-      const th = Math.PI * 1.12 + (((t * 0.12 + i / 3) % 1) * Math.PI * 0.76);
-      k.brillo(g, CXT + Ro * Math.cos(th), CYT + Ro * Math.sin(th), 90, "cian", 0.8 * orb);
+      const fr = (t * 0.12 + i / 3) % 1, th = Math.PI * 1.12 + fr * Math.PI * 0.76;
+      k.brillo(g, CXT + Ro * Math.cos(th), CYT + Ro * Math.sin(th), 90, "cian", 0.8 * orb * Math.sin(fr * Math.PI));
     }
     g.restore();
   }

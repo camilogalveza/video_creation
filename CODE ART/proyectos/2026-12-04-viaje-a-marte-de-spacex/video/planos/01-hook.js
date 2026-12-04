@@ -121,7 +121,7 @@ export function dibuja(g, t) {
 
   // el fuego y el humo de la plataforma, y la torre (bajan mientras la cámara sube)
   const yS = 1470 + C;
-  if (yS < 2400) {
+  if (yS - 1900 < 1960) {
     torre(g, yS);
     for (const h of humo) {
       const sale = h.v * t;

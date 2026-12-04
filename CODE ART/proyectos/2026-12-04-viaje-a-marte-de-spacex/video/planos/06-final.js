@@ -45,7 +45,7 @@ export function dibuja(g, t) {
   // la Tierra: llega desde el fondo y crece hasta ser el suelo; en el cierre se aleja un poco (más curva)
   const u = llega(t), al = aleja(t);
   if (u > 0) {
-    const R = Math.exp(mez(Math.log(30), Math.log(2600), u)) * mez(1, 0.42, al);
+    const R = Math.exp(mez(Math.log(30), Math.log(2600), u)) * mez(1, 0.47, al);
     const arriba = mez(mez(900, 1430, u), 1330, al);
     tierraGrande(g, 540, arriba + R, R, t * 80, tramo(t, Tmarte9 - 0.2, Tmarte9 + 0.15));
   }
@@ -69,7 +69,7 @@ export function dibuja(g, t) {
   }
   // la nave y su cisterna, acopladas cola con cola
   if (u > 0) {
-    const s = mez(0.08, 1, u) * mez(1, 0.42, al), H = ALTO * s;
+    const s = mez(0.08, 1, u) * mez(1, 0.47, al), H = ALTO * s;
     const cx = 540, cy = mez(mez(1100, 900, u), 860, al);
     nave(g, cx, cy, H, -Math.PI / 2, { tanque: mez(0.95, 0.3, suave(tramo(t, Tempieza, Tfin))), t });
     nave(g, cx, cy, H, Math.PI / 2, { tanque: mez(0.25, 0.9, suave(tramo(t, Tempieza, Tfin))), ventanas: true, t });
