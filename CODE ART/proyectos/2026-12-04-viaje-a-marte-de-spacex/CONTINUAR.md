@@ -8,6 +8,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - «haz un video de 45 segundos sobre el viaje a marte que se está planeando con spacex». La voz salió de 51,5 s.
 - Guion: «Aprobado».
 - «La voz debería decir el nombre de la compañía en inglés, "espeis ex" no "espeis equis"» → `dicho` con «Espéis Ex»; voz rehecha (52,3 s).
+- Frase 8: primero «El plan es fabricar el combustible…»; luego pidió quitar lo del regreso y elegir «un mensaje a la Tierra tarda hasta veinte minutos» (opción 1). Se redibuja la segunda mitad de la escena 4.
 
 ## Pendiente del creador
 

@@ -10,14 +10,14 @@
 import * as k from "#kit";
 import { v } from "#voz";
 import { nave, llama, tierraGrande } from "../mundo.js";
-import { centroNave, angNave, tanque as tanqueHook, espacio, camaraFin } from "./01-hook.js";
+import { centroNave, angNave, tanque as tanqueHook, espacio, camaraEn } from "./01-hook.js";
 
 export const desde = "despegar";
 export const entrada = "sigue";
 
 const { suave, tramo, mez, entra } = k;
 const f2 = v.frase(2), f3 = v.frase(3);
-const T0 = 6.3, Tdespegar = f2.t("despegar"), Ttierra = f2.t("tierra"), Tvacia = f2.t("vacia");
+const Tdespegar0 = v.frase(2).t("despegar"), T0 = Tdespegar0 - 0.04, Tdespegar = f2.t("despegar"), Ttierra = f2.t("tierra"), Tvacia = f2.t("vacia");
 const Tnaves = f3.t("naves"), Totra = f3.t("otra"), Tllenarle = f3.t("llenarle"), Ttanque = f3.t("tanque"), Tfin = f3.fin;
 const ALTO0 = 900, ALTO1 = 620, ALTO2 = 1150;
 const Tasi = f3.t("asi");
@@ -55,7 +55,7 @@ function poseCisterna(c, t) {
 
 export function dibuja(g, t) {
   const a = aleja(t), z = alto(t) / ALTO0;
-  espacio(g, camaraFin + (t - T0) * 260, camaraFin + (t - T0 - 1 / 60) * 260);
+  espacio(g, camaraEn(T0) + (t - T0) * 260, camaraEn(T0) + (t - T0 - 1 / 60) * 260);
   // la Tierra: se aleja con la cámara (más curva) y gira debajo
   const ac = acerca(t), R = 2600 * mez(mez(1, 0.62, a), 1.2, ac), arribaT = mez(mez(1420, 1330, a), 1560, ac), CXT = 540, CYT = arribaT + R;
   tierraGrande(g, CXT, CYT, R, 60 * T0 + (t - T0) * 420);

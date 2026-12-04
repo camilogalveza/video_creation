@@ -55,12 +55,11 @@ pon("aire", m.enciende - 0.3, { db: -13, vel: 0.9, que: "se pone de pie" });
 pon("empujon", m.enciende + 0.25, { db: -9, que: "enciende los motores" });
 pon("golpe-hondo", m.aterriza + 0.1, { db: -8, que: "se posa" });
 pon("tierra", m.aterriza + 0.15, { db: -12, que: "la nube de polvo" });
-pon("aire", v.frase(8).t("volver") - 0.2, { db: -15, vel: 0.7, que: "la cámara se acerca" });
-pon("desliza", m.fabrica - 0.3, { db: -13, que: "sale la fábrica" });
-pon("pitido", m.fabrica + 0.3, { db: -15, vel: 1.2, que: "se enciende la fábrica" });
-pon("cristal", m.hielo + 0.25, { db: -11, que: "sale el bloque de hielo" });
-pon("aire", m.aire, { ancla: "empieza", db: -12, vel: 0.6, que: "el aire entra en remolinos" });
-pon("sube", m.aire + 0.6, { db: -13, que: "el tanque se llena" });
+pon("clic", m.tierra + 0.35, { db: -15, que: "aparece la Tierra en el cielo" });
+pon("pitido", m.mensaje + 0.05, { db: -12, que: "sale el mensaje" });
+pon("aire", m.mensaje + 0.15, { ancla: "empieza", db: -14, vel: 0.5, que: "la señal viaja" });
+for (let i = 0; i < 4; i++) pon("tic", m.mensaje + 0.3 + ((m.llega - m.mensaje - 0.3) * i) / 4, { db: -16, vel: 1 + i * 0.05, que: "corren los minutos" });
+pon("pitido", m.llega + 0.02, { db: -13, vel: 1.25, que: "el mensaje llega a la Tierra" });
 
 // el final: de Marte a la gasolinera, y el cierre
 pon("aire", f.sale + 0.12, { ancla: "empieza", db: -11, vel: 0.6, que: "Marte se aleja" });

@@ -39,3 +39,6 @@ unos meses, frenar de panza y fabricar allí el combustible para volver; el prim
   no tienen previsto volver; Musk dijo que la mayoría de los primeros viajeros probablemente no volverían. Fuentes:
   https://www.nature.com/articles/s41598-024-54012-0 , https://www.tweaktown.com/news/97390/spacex-plans-to-leave-the-first-humans-on-mars-stranded-with-no-way-home/index.html
   - Cuidado: el guion dice «El plan es fabricar…», no «lo fabricará» (cambio pedido por el creador).
+- **El retraso de los mensajes:** entre Marte y la Tierra, la señal tarda de 3 a 22 minutos según dónde estén
+  (NASA: https://science.nasa.gov/ ; ESA: https://esa.int/ESA_Multimedia/Images/2020/07/Time_delay_between_Mars_and_Earth).
+  - Cuidado: «hasta veinte minutos» redondea a la baja; la frase del regreso se quitó a pedido del creador.

@@ -50,7 +50,7 @@ export function espacio(g, C, Cantes, brillo = 1) {
   k.fondo(g, cam);
   k.estrellas(g, cam, antes, cielo3d, brillo);
 }
-export const camaraFin = subeCamara(6.3);
+export const camaraEn = (t) => subeCamara(t);
 
 function bola(g, x, y, r, tono, al, luzArriba = true) {
   if (al <= 0.01 || y - r > 1960 || y + r < -40) return;
