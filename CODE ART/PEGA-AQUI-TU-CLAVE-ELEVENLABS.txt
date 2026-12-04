@@ -1,0 +1,9 @@
+Tu clave de voz de ElevenLabs (la que empieza por sk_).
+
+1. Entra en elevenlabs.io > Developers > API Keys > Create Key, apaga «Restrict Key» y copia la clave.
+2. Pégala justo después de CLAVE= (sin espacios ni comillas) y guarda este archivo.
+3. Vuelve al chat y escribe «listo».
+
+Nunca la pegues en el chat ni se la des a nadie.
+
+CLAVE=
