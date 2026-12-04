@@ -21,3 +21,9 @@ Respondió «úsalas por defecto» al configurar (4 de diciembre de 2026).
 - CTA: enviar a un amigo y una pregunta para comentar.
 - Pocos emojis, sin hashtag fijo.
 - Sin @ de redes ni palabra clave de comentarios (no los dio).
+
+## Carpetas
+- «Hazlo así con videos/» (4 de diciembre de 2026): cada video en una sola carpeta, `videos/<fecha>-<nombre>/`, con lo que
+  se publica en su `final/`. Se cambiaron `motor/render.mjs`, `portada.mjs`, `carrusel.mjs`, `nuevo.mjs` y
+  `lib/comun.mjs` (y las instrucciones). Si una actualización de CODE ART vuelve a `salida/` y `proyectos/`, rehacer
+  este cambio.

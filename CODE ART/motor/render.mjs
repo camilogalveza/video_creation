@@ -13,13 +13,13 @@ import { saltos } from "./lib/saltos.mjs";
 ayuda(`
 node motor/render.mjs <proyecto> [--borrador] [--desde s] [--hasta s] [--salida archivo.mp4] [--sobrescribir] [--hilos N]
 
-Sin nada: el vídeo final, a 60 fps, en salida/<carpeta del proyecto>/<carpeta del proyecto>.mp4. Al acabar dice los
+Sin nada: el vídeo final, a 60 fps, en <carpeta del video>/final/<carpeta del video>.mp4. Al acabar dice los
 saltos sueltos que encuentre: míralos con ver.mjs. (La miniatura y las descripciones las hacen portada.mjs y
 packs/captions.md: flyer.jpg y descripciones.md, en la misma carpeta.)
 --borrador: a 30 fps y más rápido, para verlo en movimiento, en <proyecto>/revisar/borrador-v1.mp4, -v2...
 --salida: el nombre del archivo. Solo un nombre ("escenas 1-3 v2 (borrador).mp4" o "Por qué el cielo es azul.mp4") va
-  a su carpeta de siempre: revisar/ del proyecto si es borrador, salida/<carpeta del proyecto>/ si es el final. Una
-  ruta relativa ("salida/otra/video.mp4") cuenta desde esta carpeta (la de METODO.md).
+  a su carpeta de siempre: revisar/ del proyecto si es borrador, final/ del proyecto si es el final. Una
+  ruta relativa ("videos/otro/final/video.mp4") cuenta desde esta carpeta (la de METODO.md).
 Nunca pisa un archivo que ya existe: sube la versión que lleve el nombre (v1 → v2) o le añade -v2, y lo dice. Para
   reemplazarlo (rehacer el final), --sobrescribir.
 --desde y --hasta: solo ese tramo (con --borrador, para enseñar las escenas hechas: --hasta 24.5).
@@ -36,7 +36,7 @@ const primero = Math.round(desde * fps), ultimo = Math.round(hasta * fps);
 const nombre = basename(dir);
 // adónde va: un nombre solo, a su carpeta de siempre; una ruta relativa, desde la raíz. Nunca pisa lo que ya existe
 // (sube su versión o le añade -v2), salvo con --sobrescribir: un borrador nuevo no tapa al que ya se enseñó.
-const carpeta = borrador ? join(dir, "revisar") : join(RAIZ, "salida", nombre);
+const carpeta = borrador ? join(dir, "revisar") : join(dir, "final");
 let pedido = op.salida ? String(op.salida) : borrador ? join(carpeta, "borrador-v1.mp4") : join(carpeta, `${nombre}.mp4`);
 if (op.salida && !isAbsolute(pedido)) pedido = /[\\/]/.test(pedido) ? join(RAIZ, pedido) : join(carpeta, pedido);
 if (!extname(pedido)) pedido += ".mp4";

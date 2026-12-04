@@ -96,11 +96,11 @@ El nivel es el de los ejemplos: `ejemplo/estrella-verde/estrella-verde.mp4` y `e
 - **Todo video se entrega con su miniatura y sus descripciones, siempre y sin preguntar.** Se preparan mientras él mira
   el borrador completo (`METODO.md`, paso 6) y se entregan con el render final (paso 7):
   1. La miniatura clickbait con `packs/portadas.md`: haz las 3 opciones, revísalas, elige tú la mejor y cópiala como
-     `salida/<carpeta del proyecto>/flyer.jpg`.
-  2. Las descripciones para cada red con `packs/captions.md`: `salida/<carpeta del proyecto>/descripciones.md`.
+     `videos/<carpeta del video>/final/flyer.jpg`.
+  2. Las descripciones para cada red con `packs/captions.md`: `videos/<carpeta del video>/final/descripciones.md`.
   3. Al entregar, lo aprendido: en 2-3 líneas, qué de este video conviene guardar en `aprendido.md` o en `piezas/`
      para que el siguiente salga mejor, más barato y más rápido. Guarda solo lo que él apruebe.
-  En `salida/<carpeta del proyecto>/` quedan el video, `flyer.jpg` y `descripciones.md` (y `portadas/`, las otras
+  En `videos/<carpeta del video>/final/` quedan el video, `flyer.jpg` y `descripciones.md` (y `portadas/`, las otras
   opciones de miniatura, por si pide otra portada). Al entregar, enséñale el video, la miniatura y las descripciones de cada red listas para copiar, y dile en una línea
   que si prefiere otra portada, escriba «otra portada». En otra línea, lo siguiente que puede pedir: el siguiente día
   del calendario, la siguiente parte de la serie o, si no usa ninguno, «dame 5 temas».
@@ -113,7 +113,7 @@ El nivel es el de los ejemplos: `ejemplo/estrella-verde/estrella-verde.mp4` y `e
 - **«Doctor» o algo se rompe:** `node motor/doctor.mjs` y arregla lo que diga.
 - **Mac y Windows.** Los comandos del motor se lanzan desde esta carpeta y con `/` (`node motor/ver.mjs …`), que Node
   entiende en los dos. La carpeta se llama «CODE ART», con espacio: las rutas, siempre entre comillas. Para enseñarle un
-  archivo o una carpeta (el video, `salida/`): `open` en Mac, `start ""` o `explorer` en Windows, `xdg-open` en Linux. En
+  archivo o una carpeta (el video, su `final/`): `open` en Mac, `start ""` o `explorer` en Windows, `xdg-open` en Linux. En
   PowerShell, un comando por línea (o separados por `;`). Si algo de estas instrucciones es solo de un sistema, usa el
   equivalente del suyo.
 
@@ -138,8 +138,8 @@ ejemplo/         dos videos hechos con este método, enteros: para ver el nivel 
 piezas/          lo que ya se hizo bien y se reutiliza (el celular, capturas, el botón…): piezas/LEEME.md
 plantillas.md    los formatos que ya funcionaron (promo en celular, video de venta), parte por parte
 aprendido.md     lo que ya costó un error (calidad, técnica, costo y tiempo): se lee antes de cada video
-proyectos/       un video por carpeta, cada uno con su CONTINUAR.md
-salida/          los videos terminados, uno por carpeta: el video, flyer.jpg, descripciones.md y portadas/
+videos/          un video por carpeta, con todo lo suyo: el taller (guion, voz, dibujos, borradores en revisar/,
+                 CONTINUAR.md) y final/, lo que se publica (el video, flyer.jpg, descripciones.md y portadas/)
 packs/           calendario, nichos, 100 temas, series, el estilo, portadas, descripciones, repurposing y vender a
                  negocios (packs/portadas-ejemplos/: el look de las portadas)
 marca.json       el color de su marca para las portadas
@@ -167,8 +167,8 @@ PEGA-AQUI-TU-CLAVE-ELEVENLABS.txt  donde el creador pega su clave de voz; nunca 
   - Si algo falla por la máquina, arréglalo sin bajar la calidad y apúntalo en `maquina.md`.
 - Sin subagentes ni agentes en paralelo (si tu IA los tiene), salvo que el creador diga que sí cuando se lo preguntes.
 - Nunca publiques ni envíes nada en su nombre.
-- Cada video sale de esta carpeta. Para ver el nivel y cómo se construye, usa `ejemplo/`. No copies otros proyectos
-  de `proyectos/` salvo que el creador te pida cambiar uno de ellos.
+- Cada video sale de esta carpeta. Para ver el nivel y cómo se construye, usa `ejemplo/`. No copies otros videos
+  de `videos/` salvo que el creador te pida cambiar uno de ellos.
 - Tus scripts de prueba van en tu carpeta temporal, no aquí: `motor/`, `guia/` y `ejemplo/` no se tocan al hacer un
   video. `piezas/`, `plantillas.md` y `aprendido.md` crecen al terminar un video, con su visto bueno.
 - No guardes en tu memoria cómo se hacen los videos: está aquí.

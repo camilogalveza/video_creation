@@ -1,0 +1,51 @@
+{
+  "titulo": "El viaje a Marte de SpaceX",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "texto": "¿Sabías que, para llegar a Marte, la nave de SpaceX tiene que llenar el tanque en pleno espacio?",
+      "clave": "tanque",
+      "hook": true,
+      "dicho": "¿Sabías que, para llegar a Marte, la nave de Espéis Ex tiene que llenar el tanque en pleno espacio?"
+    },
+    {
+      "texto": "Despegar le gasta casi todo el combustible, y se queda dando vueltas a la Tierra, casi vacía.",
+      "clave": "vacía",
+      "hook": true
+    },
+    {
+      "texto": "Así que suben otras naves, una tras otra, a llenarle el tanque.",
+      "clave": "naves"
+    },
+    {
+      "texto": "Con el tanque lleno, sale disparada: unos seis meses hasta Marte.",
+      "clave": "meses"
+    },
+    {
+      "texto": "Pero no puede salir cuando quiera: los dos planetas solo quedan a mano cada dos años.",
+      "clave": "años"
+    },
+    {
+      "texto": "Por eso el primer viaje, sin personas, sería a finales de 2028.",
+      "clave": "2028",
+      "dicho": "Por eso el primer viaje, sin personas, sería a finales de dos mil veintiocho."
+    },
+    {
+      "texto": "Al llegar, frena de panza contra el aire de Marte y enciende los motores para aterrizar de pie.",
+      "clave": "panza"
+    },
+    {
+      "texto": "Y una vez allí, un mensaje a la Tierra tarda hasta veinte minutos en llegar.",
+      "clave": "minutos"
+    },
+    {
+      "texto": "El viaje a Marte no empieza en Marte: empieza en una gasolinera en el espacio.",
+      "clave": "gasolinera"
+    },
+    {
+      "texto": "Envíaselo a ese amigo que dice que se iría a Marte mañana mismo.",
+      "clave": "Marte"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ ayuda(`
 node motor/portada.mjs <proyecto> --titulo "Tu tuerca *se afloja* sola" [--segundos 1.2,8,15] [--estilo impacto|limpio|bloque]
                        [--etiqueta "aunque la aprietes|con todas tus fuerzas"] [--dy 0] [--acento #hex]
 
-Un flyer de 1080 × 1920 por cada segundo, en salida/<proyecto>/portadas/portada-1.jpg, -2...; para cada uno,
+Un flyer de 1080 × 1920 por cada segundo, en <proyecto>/final/portadas/portada-1.jpg, -2...; para cada uno,
 portada-N-zonas.jpg con las zonas seguras dibujadas (solo para revisar), y portadas/rejilla.jpg: cómo se ven en la
 cuadrícula del perfil (3:4), una al lado de otra. Míralas siempre.
 --titulo     de 3 a 9 palabras. *Entre asteriscos* la palabra o frase clave (en el color de acento); sin asteriscos, la
@@ -50,7 +50,7 @@ const proy = await abrir(dir), est = preparar(proy), D = proy.duracion;
 const segundos = op.segundos ? String(op.segundos).split(",").map(Number).filter(Number.isFinite) : [Math.min(1, D / 2), D * 0.5, D * 0.7];
 if (!segundos.length) fallo("--segundos: números separados por comas, por ejemplo 1.2,8,15");
 const dy = Number(op.dy || 0), tiene = op.etiqueta && op.etiqueta !== true;
-const nombre = basename(dir), carpeta = join(RAIZ, "salida", nombre, "portadas");
+const nombre = basename(dir), carpeta = join(dir, "final", "portadas");
 mkdirSync(carpeta, { recursive: true });
 
 // La zona verde (libre en TikTok, Reels y Shorts) va de x 60 a 900: los botones de la derecha la estrechan. Todo el
@@ -159,4 +159,4 @@ const rej = join(carpeta, "rejilla.jpg");
 writeFileSync(rej, r.toBuffer("image/jpeg", 90));
 hechas.forEach((h) => console.log(h.f));
 console.log(rej);
-console.log(`Estilo ${M.estilo}. Mira cada portada y su -zonas.jpg. La elegida se copia como salida/${nombre}/flyer.jpg: la única miniatura que se entrega.`);
+console.log(`Estilo ${M.estilo}. Mira cada portada y su -zonas.jpg. La elegida se copia como videos/${nombre}/final/flyer.jpg: la única miniatura que se entrega.`);

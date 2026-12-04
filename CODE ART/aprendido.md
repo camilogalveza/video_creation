@@ -49,6 +49,8 @@ entregar un video, propón en 2-3 líneas qué añadir aquí o a `piezas/`; entr
   (`dibujar(proy, est, t, { subtitulos: false })`), a 15 fps y a 540 × 960; cárgalos todos al empezar con `loadImage`
   (`new Image()` + `src` se decodifica después y sale en negro). Las salidas de ffmpeg `f%04d.jpg` empiezan en 1, no en
   0. Para que se vea «dibujado», sus líneas: `edgedetect=mode=wires` y un tinte cian.
+- Las marcas en inglés se pronuncian en inglés, escritas en `dicho` como suenan: «SpaceX» → «Espéis Ex» (no «Space
+  Equis»).
 - Voz: lo que se pronuncia raro va en `dicho` («CODE ART» → «coud art», «ChatGPT» → «chat yi pi ti», «Claude» →
   «clod», «IA» → «i a», «2,5 millones» → «dos millones y medio», «30» → «treinta»). Para susurrar una frase, su
   `dicho` empieza por `[whispers]` (sale ~6 dB más baja y no se pronuncia la etiqueta).
@@ -74,6 +76,8 @@ entregar un video, propón en 2-3 líneas qué añadir aquí o a `piezas/`; entr
   creador apruebe el look; luego su escena.
 - **Miniatura y descripciones mientras el creador mira el borrador completo** (`METODO.md`, paso 6): no dependen de su
   visto bueno; se entregan con el render final (paso 7), que así sale en cuanto aprueba.
+- **Planes, no hechos:** antes de la voz, ninguna frase da por seguro lo que aún es un plan («lo fabricará allí»). Se
+  dice que es un plan o se cambia por un dato comprobado; esta duda llegó después y rehízo la voz dos veces.
 - **Datos con letra pequeña:** cada «nunca» o «siempre» lleva en `idea.md` su línea «Cuidado» (un río «sin puentes»
   puede tenerlos en sus afluentes), para que el guion no diga más de lo que dice la fuente.
 - **Ver antes que renderizar:** `ver.mjs` (un segundo, un tramo, una frase) tarda segundos; un borrador, ~1 min.

@@ -5,7 +5,7 @@ TikTok», y **siempre en cada vídeo, sin preguntar**, después de la portada: s
 borrador completo (`METODO.md`, paso 6) y se entregan con el render final (paso 7). Todo vídeo se entrega con sus
 descripciones.
 
-Lo que sale: `salida/<carpeta del proyecto>/descripciones.md`, con un apartado por red listo para copiar: Instagram Reels, TikTok,
+Lo que sale: `videos/<carpeta del video>/final/descripciones.md`, con un apartado por red listo para copiar: Instagram Reels, TikTok,
 YouTube Shorts y Facebook Reels, más el comentario fijado. Y en el chat, las descripciones para copiar directo.
 
 ## 1. Su voz y sus CTA (solo la primera vez)
@@ -59,5 +59,5 @@ gancho, una o dos frases, los CTA y los hashtags.
 
 ## 4. Entregar
 
-Guarda `salida/<proyecto>/descripciones.md` (un apartado por red) y pega en el chat las de todas las redes, agrupadas
+Guarda `videos/<proyecto>/final/descripciones.md` (un apartado por red) y pega en el chat las de todas las redes, agrupadas
 por red, para copiar directo. Una línea final: dónde quedó el archivo.

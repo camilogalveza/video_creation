@@ -7,7 +7,7 @@ import { RAIZ, argumentos, ayuda, escribirJson, fallo } from "./lib/comun.mjs";
 ayuda(`
 node motor/nuevo.mjs "<la idea>" [--slug nombre-corto]
 
-Crea proyectos/<fecha>-<nombre>/ y dice su ruta:
+Crea videos/<fecha>-<nombre>/ y dice su ruta:
   CONTINUAR.md        la memoria del proyecto: lo decidido, los pasos con casillas y cómo seguir en un chat nuevo
   idea.md             la idea, lo que cuenta en una frase y los datos con su fuente (lo escribes tú; METODO.md, paso 1)
   guion.json          las frases (las escribes tú; paso 2)
@@ -22,7 +22,7 @@ const { sueltos, op } = argumentos();
 const idea = sueltos.join(" ").trim();
 if (!idea) fallo('Falta la idea: node motor/nuevo.mjs "por qué el cielo es azul"');
 const slug = String(op.slug || idea).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "video";
-const hoy = new Date().toISOString().slice(0, 10), dir = join(RAIZ, "proyectos", `${hoy}-${slug}`);
+const hoy = new Date().toISOString().slice(0, 10), dir = join(RAIZ, "videos", `${hoy}-${slug}`);
 if (existsSync(dir)) fallo(`Ya existe ${dir}. Si es otro vídeo, dale otro --slug.`);
 mkdirSync(join(dir, "video", "planos"), { recursive: true });
 
