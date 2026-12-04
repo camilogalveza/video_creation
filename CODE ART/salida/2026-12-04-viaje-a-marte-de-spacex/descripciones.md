@@ -6,7 +6,7 @@
 Starship gasta casi todo su combustible en despegar, así que otras naves suben a llenarle el tanque en órbita. Y solo puede salir cada dos años.
 
 Envíaselo a ese amigo que dice que se iría a Marte mañana mismo.
-¿Tú te subirías al primer viaje, aunque no tuviera vuelta asegurada?
+¿Tú te subirías al primer viaje?
 
 #Marte #SpaceX #Starship #Espacio #Ciencia
 
@@ -22,11 +22,11 @@ Envíaselo a ese amigo que dice que se iría a Marte mañana mismo.
 
 **Título:** SpaceX y Marte: por qué Starship llena el tanque en el espacio
 
-**Descripción:** El viaje a Marte de SpaceX empieza en la órbita de la Tierra: Starship gasta casi todo su combustible en despegar y otras naves suben a llenarle el tanque. Luego, unos seis meses de viaje, una ventana que se abre cada dos años y un aterrizaje de panza. ¿Te subirías? Cuéntalo en los comentarios y suscríbete para más curiosidades del espacio.
+**Descripción:** El viaje a Marte de SpaceX empieza en la órbita de la Tierra: Starship gasta casi todo su combustible en despegar y otras naves suben a llenarle el tanque. Luego, unos seis meses de viaje, una ventana que se abre cada dos años, un aterrizaje de panza y mensajes que tardan hasta veinte minutos en llegar a casa. ¿Te subirías? Cuéntalo en los comentarios y suscríbete para más curiosidades del espacio.
 
 #Shorts #Marte #SpaceX #Starship
 
-**Comentario fijado:** Para volver, el plan es fabricar combustible en Marte con hielo y el aire del planeta. Todavía no se ha probado. ¿Crees que lo lograrán?
+**Comentario fijado:** Desde Marte, un mensaje a la Tierra tarda hasta veinte minutos en llegar: ni una videollamada sería posible. ¿Crees que lo lograrán?
 
 ## Facebook Reels
 
