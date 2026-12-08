@@ -27,3 +27,9 @@ Respondió «úsalas por defecto» al configurar (4 de diciembre de 2026).
   se publica en su `final/`. Se cambiaron `motor/render.mjs`, `portada.mjs`, `carrusel.mjs`, `nuevo.mjs` y
   `lib/comun.mjs` (y las instrucciones). Si una actualización de CODE ART vuelve a `salida/` y `proyectos/`, rehacer
   este cambio.
+
+## Formato
+- Por defecto, vertical. Un video puede ir en horizontal (1920 × 1080) con `"formato": "horizontal"` en su guion.json
+  (8 de diciembre de 2026, para presentaciones: «este formato podríamos hacerlo para ver en horizontal»). Se añadió
+  `motor/lib/formato.mjs` y se tocaron `lib/comun.mjs`, `lib/subtitulos.mjs`, `kit/base.js` y `kit/camara.js`; si
+  una actualización de CODE ART lo borra, rehacerlo. La portada y el carrusel siguen siendo verticales.

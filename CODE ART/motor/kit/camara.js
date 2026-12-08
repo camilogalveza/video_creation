@@ -1,9 +1,9 @@
 // La cámara: un punto en el mundo que mira hacia otro, con perspectiva. Lo lejano sale pequeño, lo cercano grande, y
 // al moverse la cámara todo se mueve como en una película. Las unidades del mundo son las que quieras; lo que importa
 // es la proporción entre lo lejos que está la cámara y lo grande que es cada cosa.
-import { claves, cruz, pto, res, uni } from "./base.js";
+import { ANCHO, ALTO, claves, cruz, pto, res, uni } from "./base.js";
 
-export const CX = 540, CY = 960; // el centro de la imagen
+export const CX = ANCHO / 2, CY = ALTO / 2; // el centro de la imagen
 export const F = 1400;           // la focal: a distancia d, algo de tamaño s sale de F·s/d píxeles
 
 const ejes = (f) => { const r = uni(cruz(f, [0, 1, 0])); return { f, r, u: cruz(r, f) }; };

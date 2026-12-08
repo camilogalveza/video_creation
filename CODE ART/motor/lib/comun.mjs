@@ -5,7 +5,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const ANCHO = 1080, ALTO = 1920;
+import { ANCHO, ALTO, HORIZONTAL } from "./formato.mjs";
+export { ANCHO, ALTO, HORIZONTAL }; // 1080 × 1920, o 1920 × 1080 si el guion dice "formato": "horizontal"
 
 export function fallo(msg) {
   console.error(`\n✗ ${msg}\n`);

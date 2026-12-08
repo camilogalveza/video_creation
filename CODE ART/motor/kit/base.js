@@ -1,7 +1,8 @@
 // Lo básico: vectores, curvas de tiempo, azar con semilla, lienzos auxiliares y colores.
 import { createCanvas } from "@napi-rs/canvas";
 
-export const ANCHO = 1080, ALTO = 1920;
+import { ANCHO, ALTO, HORIZONTAL } from "../lib/formato.mjs";
+export { ANCHO, ALTO, HORIZONTAL };
 
 // ---------------------------------------------------------------- vectores [x, y, z]
 export const sum = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
