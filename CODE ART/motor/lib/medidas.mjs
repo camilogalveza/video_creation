@@ -1,6 +1,7 @@
 // Medidas del vídeo sin renderizarlo: cuánto cambia la imagen, cómo llega cada corte y si el subtítulo se lee. Son
 // datos para saber dónde mirar, nunca una nota ni una razón para mover algo que la voz no pide.
 import { dibujar, reducir } from "./cuadro.mjs";
+import { ESTILO } from "./subtitulos.mjs";
 
 const W = 90, H = 160;
 
@@ -52,14 +53,14 @@ export function cortes(proy, est) {
   return out;
 }
 
-// Si el subtítulo se lee: lo claro que está el fondo detrás de él (x 170–910, y 318–482). Devuelve los tramos en los
+// Si el subtítulo se lee: lo claro que está el fondo detrás de él (donde los pone subtitulos.mjs). Devuelve los tramos en los
 // que el fondo es casi blanco (el texto blanco no se vería).
 export function subtituloSobreClaro(proy, est, paso = 0.25) {
   const tramos = [];
   let desde = null;
   for (let t = 0; t < proy.duracion; t += paso) {
     dibujar(proy, est, t, { subtitulos: false });
-    const d = est.g.getImageData(170, 318, 740, 164).data;
+    const d = est.g.getImageData(ESTILO.izq, ESTILO.arriba, ESTILO.ancho, ESTILO.linea * 2).data; // donde van los subtítulos (vertical u horizontal)
     let s = 0;
     for (let i = 0; i < d.length; i += 16) s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
     const claro = s / (d.length / 16) > 185;
