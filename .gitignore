@@ -14,3 +14,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Material de la empresa (no subir mientras el repositorio sea público)
+CODE ART/videos/*-revenue-360/
