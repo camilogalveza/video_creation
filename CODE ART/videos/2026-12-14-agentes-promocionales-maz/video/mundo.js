@@ -154,3 +154,71 @@ export function etiquetaPromo(g, x, y, w, ang = 0, texto = "%", color = "rojo", 
   g.fillText(texto, -w / 2 + h * 0.5 + cabe / 2, h * 0.04);
   g.restore();
 }
+
+// ---------------------------------------------------------------- los clips del creador
+// Fotogramas a 15 fps (datos/clips/<nombre>/f0001.jpg...). clip(nombre, s): la imagen de su segundo s (se queda en
+// la última al acabar). Se cargan solo los que pide cada plano.
+import { loadImage } from "@napi-rs/canvas";
+import { readdirSync, readFileSync } from "node:fs";
+const CLIPS = {};
+export async function cargar(...nombres) {
+  for (const n of nombres) {
+    if (CLIPS[n]) continue;
+    const dir = new URL(`../datos/clips/${n}/`, import.meta.url);
+    CLIPS[n] = await Promise.all(readdirSync(dir).filter((f) => f.endsWith(".jpg")).sort().map((f) => loadImage(readFileSync(new URL(f, dir)))));
+  }
+}
+export function clip(nombre, s) {
+  const fs = CLIPS[nombre];
+  return fs[Math.max(0, Math.min(fs.length - 1, Math.floor(s * 15)))];
+}
+export const duracionClip = (nombre) => CLIPS[nombre].length / 15;
+
+// ---------------------------------------------------------------- el monitor
+// Un monitor de escritorio: su pantalla, de W × H, con el centro en (cx, cy). pantalla(g): lo de dentro, en
+// coordenadas de la pantalla (0..W, 0..H), recortado. brillo: la luz de la pantalla sobre lo de alrededor.
+export function monitor(g, cx, cy, W, H, pantalla, brillo = 1) {
+  const B = 26, x0 = cx - W / 2, y0 = cy - H / 2;
+  if (brillo > 0) k.brillo(g, cx, cy, W * 2.2, "90,170,255", 0.35 * brillo);
+  // el pie
+  g.save();
+  const pg = g.createLinearGradient(cx - 60, 0, cx + 60, 0); pg.addColorStop(0, "#1c2028"); pg.addColorStop(0.5, "#596170"); pg.addColorStop(1, "#1c2028");
+  g.fillStyle = pg; g.fillRect(cx - 55, y0 + H + B, 110, 150);
+  g.beginPath(); g.ellipse(cx, y0 + H + B + 160, 230, 34, 0, 0, Math.PI * 2);
+  const bg = g.createLinearGradient(0, y0 + H + B + 126, 0, y0 + H + B + 194); bg.addColorStop(0, "#6a7383"); bg.addColorStop(1, "#1a1d24");
+  g.fillStyle = bg; g.fill();
+  g.restore();
+  // el marco
+  g.save(); g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 60; g.shadowOffsetY = 26;
+  redondo(g, x0 - B, y0 - B, W + 2 * B, H + 2 * B, 30); g.fillStyle = "#15181e"; g.fill(); g.restore();
+  redondo(g, x0 - B, y0 - B, W + 2 * B, H + 2 * B, 30); k.metal(g, x0 - B, x0 + W + B, ["#20242c", "#4b525f", "#272b33", "#5a6270", "#1d2027"]);
+  redondo(g, x0 - 6, y0 - 6, W + 12, H + 12, 12); g.fillStyle = "#05060a"; g.fill();
+  g.save(); g.translate(x0, y0); g.beginPath(); g.rect(0, 0, W, H); g.clip();
+  g.fillStyle = "#111318"; g.fillRect(0, 0, W, H);
+  pantalla(g);
+  const rf = g.createLinearGradient(0, 0, W, H); rf.addColorStop(0, "rgba(255,255,255,0.07)"); rf.addColorStop(0.4, "rgba(255,255,255,0)"); rf.addColorStop(1, "rgba(255,255,255,0.02)");
+  g.fillStyle = rf; g.fillRect(0, 0, W, H);
+  g.restore();
+}
+
+// ---------------------------------------------------------------- el escudo (el gobierno de ASIMOV)
+// Un escudo de metal azul con borde dorado y una palomita, centrado en (x, y), de alto h.
+export function escudo(g, x, y, h, al = 1, brilla = 0) {
+  if (al <= 0.01) return;
+  const w = h * 0.82, A = g.globalAlpha;
+  g.save(); g.globalAlpha = A * al; g.translate(x, y);
+  k.brillo(g, 0, 0, h * 2.4, "255,210,120", 0.35 + 0.5 * brilla);
+  const forma = (s) => { g.beginPath(); g.moveTo(0, -h / 2 * s); g.quadraticCurveTo(w / 2 * s, -h * 0.42 * s, w / 2 * s, -h * 0.3 * s);
+    g.lineTo(w / 2 * s, h * 0.02 * s); g.quadraticCurveTo(w / 2 * s, h * 0.32 * s, 0, h / 2 * s); g.quadraticCurveTo(-w / 2 * s, h * 0.32 * s, -w / 2 * s, h * 0.02 * s);
+    g.lineTo(-w / 2 * s, -h * 0.3 * s); g.quadraticCurveTo(-w / 2 * s, -h * 0.42 * s, 0, -h / 2 * s); g.closePath(); };
+  g.save(); g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = h * 0.15; g.shadowOffsetY = h * 0.05; forma(1); g.fillStyle = "#c99a2e"; g.fill(); g.restore();
+  forma(1); const og = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); og.addColorStop(0, "#fff0b8"); og.addColorStop(0.4, "#e0ad3c"); og.addColorStop(1, "#7a5310"); g.fillStyle = og; g.fill();
+  forma(0.86); const ag = g.createLinearGradient(0, -h / 2, 0, h / 2); ag.addColorStop(0, "#3d7bff"); ag.addColorStop(0.6, "#1b3fa8"); ag.addColorStop(1, "#0c1f5c"); g.fillStyle = ag; g.fill();
+  g.save(); forma(0.86); g.clip(); g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.25; g.drawImage(k.manchas, -w, -h, 2 * w, 2 * h); g.restore();
+  g.save(); forma(0.86); g.clip(); g.fillStyle = "rgba(255,255,255,0.14)"; g.beginPath(); g.moveTo(-w, -h); g.lineTo(w * 0.1, -h); g.lineTo(-w * 0.6, h); g.lineTo(-w, h); g.fill(); g.restore();
+  // la palomita
+  g.lineCap = "round"; g.lineJoin = "round";
+  g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = h * 0.1; g.beginPath(); g.moveTo(-w * 0.2, h * 0.02 + 5); g.lineTo(-w * 0.03, h * 0.17 + 5); g.lineTo(w * 0.24, -h * 0.14 + 5); g.stroke();
+  g.strokeStyle = "#ffffff"; g.beginPath(); g.moveTo(-w * 0.2, h * 0.02); g.lineTo(-w * 0.03, h * 0.17); g.lineTo(w * 0.24, -h * 0.14); g.stroke();
+  g.restore();
+}
