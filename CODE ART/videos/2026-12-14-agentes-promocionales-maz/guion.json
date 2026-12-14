@@ -5,7 +5,7 @@
   "frases": [
     {
       "texto": "¿Sabías que, de cada cinco dólares que invertimos en promociones, uno se pierde?",
-      "clave": "uno se pierde",
+      "clave": "pierde",
       "hook": true
     },
     {
@@ -15,7 +15,7 @@
     },
     {
       "texto": "En la zona se crean unos 1.200 millones de promociones al año.",
-      "clave": "1.200 millones",
+      "clave": "1.200",
       "dicho": "En la zona se crean unos mil doscientos millones de promociones al año."
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "texto": "Por eso, cada día, apenas se actualiza la facturación en Brewdat, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.",
-      "clave": "cada día",
+      "clave": "día",
       "dicho": "Por eso, cada día, apenas se actualiza la facturación en Bru dat, los agentes se ponen a trabajar dentro de Cru ei ai, con el gobierno de Asímov."
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",
-      "clave": "datos reales"
+      "clave": "datos"
     }
   ]
 }

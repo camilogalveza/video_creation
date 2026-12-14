@@ -1,0 +1,1345 @@
+{
+  "firma": "c59165d394c2",
+  "duracion": 62.88,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Sabías que, de cada cinco dólares que invertimos en promociones, uno se pierde?",
+      "clave": "pierde",
+      "inicio": 0,
+      "fin": 4.72
+    },
+    {
+      "n": 2,
+      "texto": "Unos agentes de inteligencia artificial ya lo están rescatando.",
+      "clave": "agentes",
+      "inicio": 5.36,
+      "fin": 8.84
+    },
+    {
+      "n": 3,
+      "texto": "En la zona se crean unos 1.200 millones de promociones al año.",
+      "clave": "1.200",
+      "inicio": 9.28,
+      "fin": 13.12
+    },
+    {
+      "n": 4,
+      "texto": "Nadie puede revisar eso a mano.",
+      "clave": "mano",
+      "inicio": 13.6,
+      "fin": 15.2
+    },
+    {
+      "n": 5,
+      "texto": "Por eso, cada día, apenas se actualiza la facturación en Brewdat, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.",
+      "clave": "día",
+      "inicio": 15.68,
+      "fin": 23.76
+    },
+    {
+      "n": 6,
+      "texto": "Miden cada promoción con dos preguntas: ¿subió el volumen? ¿Devolvió la inversión?",
+      "clave": "miden",
+      "inicio": 24.32,
+      "fin": 29.12
+    },
+    {
+      "n": 7,
+      "texto": "A las que no, no las borran: buscan otra de la misma estrategia que ya funcionó con clientes que compran parecido.",
+      "clave": "funcionó",
+      "inicio": 29.76,
+      "fin": 36
+    },
+    {
+      "n": 8,
+      "texto": "Luego arman un resumen de cada regional y se lo mandan por correo al equipo de negocio.",
+      "clave": "correo",
+      "inicio": 36.56,
+      "fin": 41.2
+    },
+    {
+      "n": 9,
+      "texto": "El equipo escoge las que van con su estrategia del mes y las carga en BEES.",
+      "clave": "BEES",
+      "inicio": 41.24,
+      "fin": 45.04
+    },
+    {
+      "n": 10,
+      "texto": "Y en el dashboard de promociones se ve cuánto mejora el país.",
+      "clave": "dashboard",
+      "inicio": 45.067,
+      "fin": 48.52
+    },
+    {
+      "n": 11,
+      "texto": "Ya van dos pilotos productivos, y en Colombia el 74 % de lo que se perdía hoy está en promociones que sí venden.",
+      "clave": "74 %",
+      "inicio": 48.8,
+      "fin": 56.48
+    },
+    {
+      "n": 12,
+      "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",
+      "clave": "datos",
+      "inicio": 56.8,
+      "fin": 62.08
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Sabías",
+      "inicio": 0,
+      "fin": 0.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "que,",
+      "inicio": 0.6,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 1.04,
+      "fin": 1.12,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 1.2,
+      "fin": 1.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cinco",
+      "inicio": 1.52,
+      "fin": 1.84,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "dólares",
+      "inicio": 1.92,
+      "fin": 2.24,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 2.28,
+      "fin": 2.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "invertimos",
+      "inicio": 2.48,
+      "fin": 2.8,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 2.88,
+      "fin": 2.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "promociones,",
+      "inicio": 2.96,
+      "fin": 3.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "uno",
+      "inicio": 4.04,
+      "fin": 4.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 4.24,
+      "fin": 4.32,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "pierde?",
+      "inicio": 4.36,
+      "fin": 4.72,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Unos",
+      "inicio": 5.36,
+      "fin": 5.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "agentes",
+      "inicio": 5.6,
+      "fin": 5.92,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 5.96,
+      "fin": 6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "inteligencia",
+      "inicio": 6.08,
+      "fin": 6.48,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "artificial",
+      "inicio": 6.56,
+      "fin": 7.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "ya",
+      "inicio": 7.28,
+      "fin": 7.44,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 7.48,
+      "fin": 7.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "están",
+      "inicio": 7.6,
+      "fin": 7.76,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "rescatando.",
+      "inicio": 7.84,
+      "fin": 8.84,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "En",
+      "inicio": 9.28,
+      "fin": 9.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 9.44,
+      "fin": 9.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "zona",
+      "inicio": 9.52,
+      "fin": 9.76,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 9.84,
+      "fin": 9.92,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "crean",
+      "inicio": 10,
+      "fin": 10.16,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "unos",
+      "inicio": 10.24,
+      "fin": 10.48,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "1.200",
+      "inicio": 10.64,
+      "fin": 11.44,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "millones",
+      "inicio": 11.52,
+      "fin": 12,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 12.04,
+      "fin": 12.08,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "promociones",
+      "inicio": 12.16,
+      "fin": 12.64,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 12.72,
+      "fin": 12.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "año.",
+      "inicio": 12.84,
+      "fin": 13.12,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Nadie",
+      "inicio": 13.6,
+      "fin": 13.92,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "puede",
+      "inicio": 14.08,
+      "fin": 14.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "revisar",
+      "inicio": 14.28,
+      "fin": 14.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "eso",
+      "inicio": 14.72,
+      "fin": 14.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 14.84,
+      "fin": 14.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "mano.",
+      "inicio": 14.96,
+      "fin": 15.2,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "Por",
+      "inicio": 15.68,
+      "fin": 15.84,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "eso,",
+      "inicio": 15.96,
+      "fin": 16.24,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 16.32,
+      "fin": 16.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "día,",
+      "inicio": 16.64,
+      "fin": 17.04,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "apenas",
+      "inicio": 17.16,
+      "fin": 17.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 17.52,
+      "fin": 17.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "actualiza",
+      "inicio": 17.68,
+      "fin": 17.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 18,
+      "fin": 18.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "facturación",
+      "inicio": 18.08,
+      "fin": 18.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 18.64,
+      "fin": 18.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Brewdat,",
+      "inicio": 18.8,
+      "fin": 19.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 19.44,
+      "fin": 19.52,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "agentes",
+      "inicio": 19.6,
+      "fin": 19.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 20,
+      "fin": 20.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "ponen",
+      "inicio": 20.16,
+      "fin": 20.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 20.36,
+      "fin": 20.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "trabajar",
+      "inicio": 20.48,
+      "fin": 20.88,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "dentro",
+      "inicio": 21,
+      "fin": 21.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 21.24,
+      "fin": 21.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "CrewAI,",
+      "inicio": 21.44,
+      "fin": 22.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 22.52,
+      "fin": 22.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 22.64,
+      "fin": 22.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "gobierno",
+      "inicio": 22.76,
+      "fin": 23.12,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 23.16,
+      "fin": 23.2,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "ASIMOV.",
+      "inicio": 23.28,
+      "fin": 23.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Miden",
+      "inicio": 24.32,
+      "fin": 24.64,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "cada",
+      "inicio": 24.68,
+      "fin": 24.88,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "promoción",
+      "inicio": 24.96,
+      "fin": 25.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 25.52,
+      "fin": 25.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "dos",
+      "inicio": 25.68,
+      "fin": 25.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "preguntas:",
+      "inicio": 25.92,
+      "fin": 26.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "¿subió",
+      "inicio": 26.88,
+      "fin": 27.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 27.16,
+      "fin": 27.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "volumen?",
+      "inicio": 27.24,
+      "fin": 27.68,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "¿Devolvió",
+      "inicio": 28.08,
+      "fin": 28.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 28.56,
+      "fin": 28.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "inversión?",
+      "inicio": 28.64,
+      "fin": 29.12,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "A",
+      "inicio": 29.76,
+      "fin": 29.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 29.92,
+      "fin": 30,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 30.08,
+      "fin": 30.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "no,",
+      "inicio": 30.24,
+      "fin": 30.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 30.64,
+      "fin": 30.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 30.8,
+      "fin": 30.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "borran:",
+      "inicio": 30.96,
+      "fin": 31.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "buscan",
+      "inicio": 31.68,
+      "fin": 32.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "otra",
+      "inicio": 32.2,
+      "fin": 32.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 32.44,
+      "fin": 32.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 32.56,
+      "fin": 32.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "misma",
+      "inicio": 32.72,
+      "fin": 32.96,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "estrategia",
+      "inicio": 33.08,
+      "fin": 33.52,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 33.6,
+      "fin": 33.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "ya",
+      "inicio": 33.76,
+      "fin": 33.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "funcionó",
+      "inicio": 34,
+      "fin": 34.4,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "con",
+      "inicio": 34.48,
+      "fin": 34.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "clientes",
+      "inicio": 34.84,
+      "fin": 35.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 35.08,
+      "fin": 35.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "compran",
+      "inicio": 35.2,
+      "fin": 35.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "parecido.",
+      "inicio": 35.52,
+      "fin": 36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Luego",
+      "inicio": 36.56,
+      "fin": 36.8,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "arman",
+      "inicio": 36.88,
+      "fin": 37.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 37.16,
+      "fin": 37.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "resumen",
+      "inicio": 37.28,
+      "fin": 37.6,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 37.72,
+      "fin": 37.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 37.92,
+      "fin": 38.08,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "regional",
+      "inicio": 38.16,
+      "fin": 38.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 38.64,
+      "fin": 38.72,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 38.8,
+      "fin": 38.88,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 38.92,
+      "fin": 38.96,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "mandan",
+      "inicio": 39.04,
+      "fin": 39.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 39.28,
+      "fin": 39.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "correo",
+      "inicio": 39.44,
+      "fin": 39.76,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "al",
+      "inicio": 39.84,
+      "fin": 39.92,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "equipo",
+      "inicio": 40,
+      "fin": 40.24,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 40.28,
+      "fin": 40.32,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "negocio.",
+      "inicio": 40.4,
+      "fin": 41.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 41.24,
+      "fin": 41.28,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "equipo",
+      "inicio": 41.36,
+      "fin": 41.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "escoge",
+      "inicio": 41.76,
+      "fin": 42,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 42.08,
+      "fin": 42.16,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 42.2,
+      "fin": 42.24,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "van",
+      "inicio": 42.32,
+      "fin": 42.4,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 42.48,
+      "fin": 42.56,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 42.6,
+      "fin": 42.64,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "estrategia",
+      "inicio": 42.76,
+      "fin": 43.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "del",
+      "inicio": 43.2,
+      "fin": 43.28,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "mes",
+      "inicio": 43.36,
+      "fin": 43.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 43.64,
+      "fin": 43.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 43.76,
+      "fin": 43.84,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "carga",
+      "inicio": 43.92,
+      "fin": 44.16,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 44.2,
+      "fin": 44.24,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "BEES.",
+      "inicio": 44.28,
+      "fin": 45.04,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "Y",
+      "inicio": 45.067,
+      "fin": 45.093,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 45.12,
+      "fin": 45.2,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 45.24,
+      "fin": 45.28,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "dashboard",
+      "inicio": 45.32,
+      "fin": 45.68,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 45.72,
+      "fin": 45.76,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "promociones",
+      "inicio": 45.84,
+      "fin": 46.48,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 46.56,
+      "fin": 46.64,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "ve",
+      "inicio": 46.72,
+      "fin": 46.8,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "cuánto",
+      "inicio": 46.96,
+      "fin": 47.32,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "mejora",
+      "inicio": 47.36,
+      "fin": 47.68,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 47.72,
+      "fin": 47.76,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "país.",
+      "inicio": 47.84,
+      "fin": 48.52,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "Ya",
+      "inicio": 48.8,
+      "fin": 48.88,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "van",
+      "inicio": 49,
+      "fin": 49.12,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "dos",
+      "inicio": 49.2,
+      "fin": 49.36,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "pilotos",
+      "inicio": 49.44,
+      "fin": 49.76,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "productivos,",
+      "inicio": 49.96,
+      "fin": 50.64,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 50.68,
+      "fin": 50.72,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 50.76,
+      "fin": 50.8,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "Colombia",
+      "inicio": 50.88,
+      "fin": 51.36,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 51.44,
+      "fin": 51.52,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "74",
+      "inicio": 51.6,
+      "fin": 52.96,
+      "frase": 11,
+      "clave": true
+    },
+    {
+      "texto": "de",
+      "inicio": 53.04,
+      "fin": 53.08,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 53.12,
+      "fin": 53.16,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 53.2,
+      "fin": 53.28,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 53.36,
+      "fin": 53.44,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "perdía",
+      "inicio": 53.52,
+      "fin": 53.84,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "hoy",
+      "inicio": 54,
+      "fin": 54.16,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "está",
+      "inicio": 54.4,
+      "fin": 54.587,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 54.613,
+      "fin": 54.64,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "promociones",
+      "inicio": 54.72,
+      "fin": 55.2,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 55.36,
+      "fin": 55.44,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "sí",
+      "inicio": 55.6,
+      "fin": 55.68,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "venden.",
+      "inicio": 55.76,
+      "fin": 56.48,
+      "frase": 11,
+      "clave": false
+    },
+    {
+      "texto": "Imagínense",
+      "inicio": 56.8,
+      "fin": 57.36,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "si",
+      "inicio": 57.44,
+      "fin": 57.52,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "todas",
+      "inicio": 57.68,
+      "fin": 57.92,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "nuestras",
+      "inicio": 58,
+      "fin": 58.24,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "decisiones",
+      "inicio": 58.32,
+      "fin": 58.8,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 58.88,
+      "fin": 58.96,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "tomáramos",
+      "inicio": 59.04,
+      "fin": 59.44,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 59.52,
+      "fin": 59.6,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "datos",
+      "inicio": 59.76,
+      "fin": 59.92,
+      "frase": 12,
+      "clave": true
+    },
+    {
+      "texto": "reales,",
+      "inicio": 60,
+      "fin": 60.8,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 60.84,
+      "fin": 60.88,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 60.96,
+      "fin": 61.04,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 61.12,
+      "fin": 61.2,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "intuición.",
+      "inicio": 61.28,
+      "fin": 62.08,
+      "frase": 12,
+      "clave": false
+    }
+  ]
+}
