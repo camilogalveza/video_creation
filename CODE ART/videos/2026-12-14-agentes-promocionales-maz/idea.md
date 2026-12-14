@@ -18,7 +18,7 @@ Fuente de todo: el creador (proyecto interno, 2026-12-14). No hay fuente públic
 - **Estado:** el proyecto ya está funcionando; se han hecho dos pilotos productivos.
 - **Por qué hace falta:** en la zona se crean alrededor de 1.200 millones de promociones al año; analizarlas a mano es
   insostenible.
-  - Cuidado: cifra pendiente de confirmar con el creador (¿1.200 millones de promociones o de otra cosa?).
+  - Confirmado por el creador (2026-12-14): «Sí son 1200 millones».
 - **Dónde vive:** datos fuente en Brewdat 4.0 (Databricks); los agentes, en el entorno oficial de CrewAI de la compañía,
   con el gobierno de ASIMOV.
 - **El mecanismo, paso a paso:**

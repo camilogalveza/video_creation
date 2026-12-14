@@ -12,7 +12,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 ## Pendiente del creador
 
 - Aprobar el guion (v1).
-- Confirmar la cifra de 1.200 millones de promociones al año.
+- Imágenes del proyecto (dijo que las envía).
 - Duración (propuesta ~70 s).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
