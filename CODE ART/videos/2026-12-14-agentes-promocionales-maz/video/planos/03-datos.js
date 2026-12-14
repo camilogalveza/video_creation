@@ -1,7 +1,7 @@
-// «Por eso, cada día, apenas se actualiza la facturación en Brewdat, …»
+// «Por eso, cada día, apenas se actualizan las bases de datos en Brewdat 4.0, …»
 // - «Por eso»: de noche, un horizonte; delante, el tanque de datos de Brewdat (un cilindro de vidrio), casi vacío.
 // - «día»: sale el sol detrás del tanque y el cielo se aclara.
-// - «facturación»: de los dos lados llegan volando facturas brillantes y caen dentro del tanque; el líquido azul de
+// - «bases»: de los dos lados llegan volando tablas de datos brillantes y caen dentro del tanque; el líquido azul de
 //   datos sube. «Brewdat»: el tanque, lleno, se enciende; su nombre. Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
@@ -11,25 +11,26 @@ export const desde = f5.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Tdia = f5.t("dia"), Tfact = f5.t("facturacion"), Tbrew = f5.t("brewdat"), Tagentes = f5.t("agentes");
+const Tdia = f5.t("dia"), Tfact = f5.t("bases"), Tbrew = f5.t("brewdat"), T40 = f5.t("brewdat") + 1.0, Tagentes = f5.t("agentes");
 const HOR = 1330, TX = 540, TY = 1110, TW = 500, TH = 680, SX = 850; // el horizonte y el tanque (centro, ancho, alto)
 
-// La factura, dibujada una vez (lleva texto: se hace la primera vez que se dibuja).
+// Una tabla de datos (filas y columnas), dibujada una vez (lleva texto: se hace la primera vez que se dibuja).
 let FACT = null;
 function factura() {
   return FACT ??= (() => {
     const l = k.lienzo(90, 120), c = l.getContext("2d");
     c.fillStyle = "#ffffff"; k.redondo(c, 4, 4, 82, 112, 8); c.fill();
-    c.fillStyle = "#1f6fff"; c.fillRect(14, 16, 40, 8);
-    c.fillStyle = "#c5cedd"; for (let i = 0; i < 5; i++) c.fillRect(14, 34 + i * 13, i % 2 ? 50 : 62, 5);
-    c.fillStyle = "#13a05a"; c.font = "900 26px Figtree"; c.textAlign = "right"; c.fillText("$", 78, 108);
+    c.fillStyle = "#1f6fff"; k.redondo(c, 4, 4, 82, 20, 8); c.fill(); c.fillRect(4, 14, 82, 10);
+    c.fillStyle = "#dbe3ef"; for (let i = 0; i < 6; i++) if (i % 2) c.fillRect(4, 24 + i * 14, 82, 14);
+    c.strokeStyle = "#b5c2d6"; c.lineWidth = 1.5; for (const x of [32, 58]) { c.beginPath(); c.moveTo(x, 24); c.lineTo(x, 112); c.stroke(); }
+    c.fillStyle = "#13a05a"; c.font = "900 15px Figtree"; c.textAlign = "center"; c.fillText("$", 72, 51); c.fillText("$", 72, 79);
     return l;
   })();
 }
 const az = k.azar(515);
-const FACTS = Array.from({ length: 46 }, (_, i) => ({ lado: i % 2 ? 1 : -1, t0: mez(Tfact - 0.15, Tbrew + 0.1, az()), y: 760 + az() * 520, giro: (az() - 0.5) * 6, d: 0.65 + az() * 0.25 }));
+const FACTS = Array.from({ length: 46 }, (_, i) => ({ lado: i % 2 ? 1 : -1, t0: mez(Tfact - 0.15, T40 + 0.1, az()), y: 760 + az() * 520, giro: (az() - 0.5) * 6, d: 0.65 + az() * 0.25 }));
 
-const nivel = (t) => mez(0.08, 0.92, su(tr(t, Tfact, Tbrew + 0.45)));
+const nivel = (t) => mez(0.08, 0.92, su(tr(t, Tfact, T40 + 0.4)));
 
 function cielo(g, t) {
   const amanece = su(tr(t, Tdia - 0.5, Tfact + 0.6));

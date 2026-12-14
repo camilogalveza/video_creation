@@ -24,7 +24,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1 (el hook, 0-9.2 s): v1 aprobada
   - [x] escena 2 (frases 3-4, hasta 15.68): v1 aprobada
-  - [ ] escena 3 (frase 5, hasta 24.3): borrador v1 enseñado
+  - [ ] escena 3 (frase 5, hasta 25.4): v2 enseñada (frase 5 cambiada a «se actualizan las bases de datos en Brewdat 4.0»; voz rehecha)
   - [ ] escena 4 (frases 6-7, hasta 36.4)
   - [ ] escena 5 (frases 8-10, hasta 48.7)
   - [ ] escena 6 (frases 11-12, hasta el final)
