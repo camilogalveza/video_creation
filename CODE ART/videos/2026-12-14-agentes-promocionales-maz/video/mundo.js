@@ -147,7 +147,10 @@ export function etiquetaPromo(g, x, y, w, ang = 0, texto = "%", color = "rojo", 
   forma(); const gr = g.createLinearGradient(0, -h / 2, 0, h / 2); gr.addColorStop(0, C[0]); gr.addColorStop(0.55, C[1]); gr.addColorStop(1, C[2]); g.fillStyle = gr; g.fill();
   g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = Math.max(1, w * 0.02); g.stroke();
   g.fillStyle = "#1a0b08"; g.beginPath(); g.arc(-w / 2 + h * 0.36, 0, h * 0.1, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#ffffff"; g.font = `900 ${Math.round(h * 0.62)}px Figtree`; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText(texto, w * 0.12, h * 0.04);
+  g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+  let fs = Math.round(h * 0.62); g.font = `900 ${fs}px Figtree`;
+  const cabe = w - h * 0.62; // lo que queda a la derecha del agujero
+  if (g.measureText(texto).width > cabe * 0.86) { fs = Math.floor(fs * cabe * 0.86 / g.measureText(texto).width); g.font = `900 ${fs}px Figtree`; }
+  g.fillText(texto, -w / 2 + h * 0.5 + cabe / 2, h * 0.04);
   g.restore();
 }

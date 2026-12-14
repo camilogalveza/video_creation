@@ -11,8 +11,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
+- Después de aprobar el video en español: versión en inglés («toca presentar en inglés»). Guion traducido → su aprobación → voz en inglés → reajustar los tiempos de los planos.
 - Clips de CrewAI recibidos (datos/clips/). Pendiente: capturas del dashboard y de BEES, si las tiene.
-- Subir la voz a GitHub: bloqueado por el sistema (contenido interno); falta su permiso.
+- Los clips y el correo no se suben a GitHub (excluidos en .git/info/exclude): tienen su correo y su ruta de usuario.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -21,8 +22,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook, 0-9.2 s): borrador v1 enseñado
-  - [ ] escena 2 (frases 3-4, hasta 15.6)
+  - [x] escena 1 (el hook, 0-9.2 s): v1 aprobada
+  - [ ] escena 2 (frases 3-4, hasta 15.68): borrador v1 enseñado
   - [ ] escena 3 (frase 5, hasta 24.2)
   - [ ] escena 4 (frases 6-7, hasta 36.4)
   - [ ] escena 5 (frases 8-10, hasta 48.7)
