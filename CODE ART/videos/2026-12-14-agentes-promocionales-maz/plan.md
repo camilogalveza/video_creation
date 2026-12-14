@@ -1,6 +1,6 @@
 # Plan: agentes promocionales de MAZ
 
-Video interno para una reunión con directores (63 s). Los clips de CrewAI son grabaciones de pantalla del creador
+Video interno para una reunión con directores (63 s). Los clips de CrewAI y de los resultados son grabaciones de pantalla del creador
 (`datos/clips/`, acelerados): se ven dentro de un monitor dibujado, con zoom a las cajas que importan. Nada de la ruta
 del usuario, correos ni la línea de error final del envío en primer plano (en `envio` se enseñan solo las cajas).
 
@@ -25,8 +25,8 @@ del usuario, correos ni la línea de error final del envío en primer plano (en 
 | 4 | Nadie puede revisar eso a mano. | Una persona con una lupa sobre la montaña; las etiquetas la entierran. | mano | baja con las etiquetas | corte en «cada» |
 | 5 | Por eso, cada día… Brewdat… CrewAI… ASIMOV. | Sale el sol; un río de datos llena el tanque de Brewdat; corte en «agentes» al monitor: `crewai run` y «Flow Started»; en «ASIMOV» el escudo se enciende sobre el monitor. | agentes | entra al monitor | corte en «miden» |
 | 6 | Miden cada promoción con dos preguntas… | Las etiquetas pasan por dos medidores: «¿volumen?» y «¿inversión?»; verdes o rojas. | volumen / inversión | sigue la cinta | corte en «buscan» |
-| 7 | A las que no, no las borran: buscan otra… | Una roja no se borra: en «buscan» el monitor con la recomendación final (clip) y la etiqueta vuelve verde. | funcionó | zoom a la línea de la recomendación | corte en «resumen» |
-| 8 | Luego arman un resumen… correo… | El clip del reporte HTML; en «correo» el clip del envío y un sobre que sale volando del monitor. | correo | sigue al sobre | corte en «equipo» |
+| 7 | A las que no, no las borran: buscan otra… | En «no las borran» el monitor con el agente seleccionando (clip `recomendacion`); en «buscan» el Excel de recomendaciones corre (clip `excel`); en «funcionó» el resumen oscuro de recomendaciones (clip `resumen`), zoom a «ROI hoy → ROI esperado: −11,01 → 0,39». | funcionó | zoom a la tarjeta del ROI | corte en «resumen» |
+| 8 | Luego arman un resumen de cada regional… correo… | El reporte blanco por regional (clip `regional`), zoom a sus cifras; en «correo» el correo real (`datos/correo-*.png`: asunto y cuerpo, sin la fila de nombres y foto) llega a la bandeja con un sobre que vuela. | correo | sigue al sobre | corte en «equipo» |
 | 9 | El equipo escoge… y las carga en BEES. | Un celular con tarjetas de promoción; el pulgar elige tres y las sube a BEES. | BEES | quieta, en el celular | corte en «dashboard» |
 | 10 | Y en el dashboard… cuánto mejora el país. | El dashboard de promociones; las barras suben. | mejora | se acerca a la barra | corte en «pilotos» |
 | 11 | Ya van dos pilotos… 74 %… | Las monedas del principio llueven sobre el mapa de Colombia y lo llenan; la cifra corre hasta 74 %. | 74 | se aleja | corte en «imagínense» |
