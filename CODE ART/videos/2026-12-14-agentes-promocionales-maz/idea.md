@@ -12,6 +12,8 @@ la inversión que no generaba valor pasó a promociones que sí funcionan.
 
 Fuente de todo: el creador (proyecto interno, 2026-12-14). No hay fuente pública.
 
+- **La regla que rompe:** de cada 5 dólares invertidos en promociones, se pierde 1 (creador, 2026-12-14).
+  - Cuidado: pendiente confirmar si es de toda la zona o de Colombia.
 - **Lo sorprendente:** en el piloto de Colombia se transformó el 74 % de la inversión que no generaba valor en
   promociones funcionales.
   - Cuidado: es del piloto de Colombia, no de toda la zona. «Casi tres de cada cuatro» = 74 %.

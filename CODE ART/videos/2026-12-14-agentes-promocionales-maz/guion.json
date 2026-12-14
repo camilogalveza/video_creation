@@ -3,17 +3,60 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    { "texto": "¿Sabías que casi tres de cada cuatro pesos que perdíamos en promociones ya volvieron a vender?", "clave": "pesos", "hook": true },
-    { "texto": "Lo lograron unos agentes de inteligencia artificial.", "clave": "agentes", "hook": true },
-    { "texto": "En la zona se crean unos 1.200 millones de promociones al año.", "clave": "1.200 millones", "dicho": "En la zona se crean unos mil doscientos millones de promociones al año." },
-    { "texto": "Nadie puede revisar eso a mano.", "clave": "mano" },
-    { "texto": "Por eso, cada día, apenas se actualiza la facturación en Brewdat, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.", "clave": "cada día", "dicho": "Por eso, cada día, apenas se actualiza la facturación en Bru dat, los agentes se ponen a trabajar dentro de Cru ei ai, con el gobierno de Asímov." },
-    { "texto": "Miden cada promoción con dos preguntas: ¿subió el volumen? ¿Devolvió la inversión?", "clave": "miden" },
-    { "texto": "A las que no, no las borran: buscan otra de la misma estrategia que ya funcionó con clientes que compran parecido.", "clave": "funcionó" },
-    { "texto": "Luego arman un resumen de cada regional y se lo mandan por correo al equipo de negocio.", "clave": "correo" },
-    { "texto": "El equipo escoge las que van con su estrategia del mes y las carga en BEES.", "clave": "BEES", "dicho": "El equipo escoge las que van con su estrategia del mes y las carga en Bis." },
-    { "texto": "Y en el dashboard de promociones se ve cuánto mejora el país.", "clave": "dashboard", "dicho": "Y en el dáshbord de promociones se ve cuánto mejora el país." },
-    { "texto": "Ya son dos pilotos funcionando: en Colombia, el 74 % de la inversión que no daba valor hoy está en promociones que sí venden.", "clave": "74 %", "dicho": "Ya son dos pilotos funcionando: en Colombia, el setenta y cuatro por ciento de la inversión que no daba valor hoy está en promociones que sí venden." },
-    { "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.", "clave": "datos reales" }
+    {
+      "texto": "¿Sabías que, de cada cinco dólares que invertimos en promociones, uno se pierde?",
+      "clave": "uno se pierde",
+      "hook": true
+    },
+    {
+      "texto": "Unos agentes de inteligencia artificial ya rescataron casi tres de cada cuatro de esos dólares en Colombia.",
+      "clave": "agentes",
+      "hook": true
+    },
+    {
+      "texto": "En la zona se crean unos 1.200 millones de promociones al año.",
+      "clave": "1.200 millones",
+      "dicho": "En la zona se crean unos mil doscientos millones de promociones al año."
+    },
+    {
+      "texto": "Nadie puede revisar eso a mano.",
+      "clave": "mano"
+    },
+    {
+      "texto": "Por eso, cada día, apenas se actualiza la facturación en Brewdat, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.",
+      "clave": "cada día",
+      "dicho": "Por eso, cada día, apenas se actualiza la facturación en Bru dat, los agentes se ponen a trabajar dentro de Cru ei ai, con el gobierno de Asímov."
+    },
+    {
+      "texto": "Miden cada promoción con dos preguntas: ¿subió el volumen? ¿Devolvió la inversión?",
+      "clave": "miden"
+    },
+    {
+      "texto": "A las que no, no las borran: buscan otra de la misma estrategia que ya funcionó con clientes que compran parecido.",
+      "clave": "funcionó"
+    },
+    {
+      "texto": "Luego arman un resumen de cada regional y se lo mandan por correo al equipo de negocio.",
+      "clave": "correo"
+    },
+    {
+      "texto": "El equipo escoge las que van con su estrategia del mes y las carga en BEES.",
+      "clave": "BEES",
+      "dicho": "El equipo escoge las que van con su estrategia del mes y las carga en Bis."
+    },
+    {
+      "texto": "Y en el dashboard de promociones se ve cuánto mejora el país.",
+      "clave": "dashboard",
+      "dicho": "Y en el dáshbord de promociones se ve cuánto mejora el país."
+    },
+    {
+      "texto": "Ya van dos pilotos productivos, y en Colombia el 74 % de lo que se perdía hoy está en promociones que sí venden.",
+      "clave": "74 %",
+      "dicho": "Ya van dos pilotos productivos, y en Colombia el setenta y cuatro por ciento de lo que se perdía hoy está en promociones que sí venden."
+    },
+    {
+      "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",
+      "clave": "datos reales"
+    }
   ]
 }
