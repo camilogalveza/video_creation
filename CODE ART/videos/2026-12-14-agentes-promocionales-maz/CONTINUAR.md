@@ -25,8 +25,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1 (el hook, 0-9.2 s): v1 aprobada
   - [x] escena 2 (frases 3-4, hasta 15.68): v1 aprobada
   - [x] escena 3 (frase 5, hasta 25.4): v2 aprobada (frase 5 cambiada a «se actualizan las bases de datos en Brewdat 4.0»; voz rehecha)
-  - [ ] escena 4 (frases 6-7, hasta 37.5): borrador v1 enseñado
-  - [ ] escena 5 (frases 8-10, hasta 50.3)
+  - [x] escena 4 (frases 6-7, hasta 37.5): v1 aprobada
+  - [ ] escena 5 (frases 8-10, hasta 50.3): borrador v1 enseñado (07-correo, 08-bees, 09-dashboard; el dashboard es dibujado, sin cifras)
   - [ ] escena 6 (frases 11-12, hasta el final)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
