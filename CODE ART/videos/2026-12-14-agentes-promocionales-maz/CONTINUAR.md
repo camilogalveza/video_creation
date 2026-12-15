@@ -27,7 +27,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3 (frase 5, hasta 25.4): v2 aprobada (frase 5 cambiada a «se actualizan las bases de datos en Brewdat 4.0»; voz rehecha)
   - [x] escena 4 (frases 6-7, hasta 37.5): v1 aprobada
   - [x] escena 5 (frases 8-10, hasta 50.3): v1 aprobada (07-correo, 08-bees, 09-dashboard; el dashboard es dibujado, sin cifras)
-  - [ ] escena 6 (frases 11-13, desde 49.36): borrador «escenas 1-6 v3» enseñado (10-piloto, 11-pais, 12-cierre).
+  - [ ] escena 6 (frases 11-13, desde 49.36): borrador «escenas 1-6 v4» enseñado (10-piloto, 11-pais, 12-cierre). Frase 14 añadida: «Esto es PARETO, los agentes promocionales de MAZ» (el nombre del proyecto); voz 74.88 s.
     2026-12-15: frase 11 dividida (piloto 74 % / meta país 30 % del 30 %) y CrewAI dicho «Crú-éi-ái»; voz rehecha (70.96 s).: borrador «escenas 1-6 v2» enseñado (10-colombia, 11-cierre)
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)

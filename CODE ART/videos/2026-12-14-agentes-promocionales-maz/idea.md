@@ -1,4 +1,4 @@
-# agentes promocionales de MAZ
+# agentes promocionales de MAZ (proyecto PARETO)
 
 Pedido el 2026-12-14. Para una reunión con directores (no se publica en redes). Duración: no la dijo; propuesta ~60-70 s.
 

@@ -12,6 +12,7 @@ import { boveda, moneda } from "../mundo.js";
 const f12 = v.frase(13);
 export const desde = f12.inicio;
 export const entrada = "corte";
+const f14 = v.frase(14), T14 = f14.inicio, Tpar = f14.t("pareto"), Tage = f14.t("agentes"), Tmaz = f14.t("maz");
 
 const { suave: su, tramo: tr, mez, entra } = k;
 const Ti = f12.inicio, Tdat = f12.t("datos"), Trea = f12.t("reales"), Tno = f12.t("no"), Tint = f12.t("intuicion"), Tfin = f12.fin;
@@ -78,11 +79,24 @@ export function dibuja(g, t) {
     const x = mez(260, 150, uc), y = mez(760, 2100, uc * uc);
     moneda(g, x, y, 95, (t - Tno) * 11, uc * 2, 1, 0);
   }
-  // el nombre del proyecto
-  const un = su(tr(t, Tint + 0.1, Tint + 0.5));
-  k.pastilla(g, 540, 1700, "Agentes promocionales", "", "255,214,90", un, 78);
-  k.etiqueta(g, 540 - 60, 1790, "MAZ", "150,220,255", un, 44);
+  // «Esto es PARETO»: la gráfica se apaga detrás y entra el nombre en grande
+  const os = su(tr(t, T14 - 0.1, Tpar));
+  if (os > 0) { g.fillStyle = `rgba(3,8,16,${0.72 * os})`; g.fillRect(0, 0, 1080, 1920); }
+  const up = tr(t, Tpar - 0.08, Tpar + 0.45);
+  if (up > 0) {
+    const s = mez(1.5, 1, entra(up));
+    g.save(); g.globalAlpha = Math.min(1, up * 3); g.translate(540, 1080); g.scale(s, s);
+    k.brillo(g, 0, 0, 1100, "255,200,90", 0.55 + 0.35 * k.pulso(t, Tpar + 0.1, 0.2));
+    g.font = "900 230px Figtree"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "rgba(60,30,0,0.6)"; g.fillText("PARETO", 6, 12);
+    const tg = g.createLinearGradient(0, -110, 0, 110); tg.addColorStop(0, "#fff6c4"); tg.addColorStop(0.45, "#ffd34d"); tg.addColorStop(1, "#c98a12");
+    g.fillStyle = tg; g.fillText("PARETO", 0, 0);
+    g.restore();
+  }
+  const ua = su(tr(t, Tage - 0.1, Tage + 0.3));
+  k.pastilla(g, 540, 1290, "Agentes promocionales", "", "150,220,255", ua, 70);
+  k.etiqueta(g, 540 - 60, 1385, "MAZ", "150,220,255", su(tr(t, Tmaz - 0.1, Tmaz + 0.2)), 46);
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { lanzada: Ti + 0.8, arriba: Tdat - 0.3, datos: Tdat + 0.2, grafica: Trea + 0.4, intuicion: Tint + 0.3, final: Tfin + 0.6 };
+export const momentos = { lanzada: Ti + 0.8, arriba: Tdat - 0.3, datos: Tdat + 0.2, grafica: Trea + 0.4, intuicion: Tint + 0.3, pareto: Tpar + 0.5, final: f14.fin + 0.4 };

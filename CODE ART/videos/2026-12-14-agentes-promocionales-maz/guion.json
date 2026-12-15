@@ -62,6 +62,11 @@
     {
       "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",
       "clave": "datos"
+    },
+    {
+      "texto": "Esto es PARETO, los agentes promocionales de MAZ.",
+      "clave": "PARETO",
+      "dicho": "Esto es Paréto, los agentes promocionales de Maz."
     }
   ]
 }
