@@ -1,5 +1,5 @@
 {
-  "firma": "72c24b690f0b",
+  "firma": "7a6a89c6d6f3",
   "proveedor": "elevenlabs",
   "ajustes": {
     "id": "htFfPSZGJwjBv1CL0aMD",
@@ -27,7 +27,7 @@
     },
     {
       "texto": "cada",
-      "inicio": 1.08,
+      "inicio": 1.12,
       "fin": 1.28
     },
     {
@@ -37,1098 +37,1098 @@
     },
     {
       "texto": "dólares",
-      "inicio": 1.84,
-      "fin": 2.16
+      "inicio": 1.76,
+      "fin": 2.08
     },
     {
       "texto": "que",
-      "inicio": 2.2,
-      "fin": 2.24
+      "inicio": 2.16,
+      "fin": 2.2
     },
     {
       "texto": "invertimos",
-      "inicio": 2.4,
-      "fin": 2.8
+      "inicio": 2.24,
+      "fin": 2.72
     },
     {
       "texto": "en",
-      "inicio": 2.84,
-      "fin": 2.88
+      "inicio": 2.76,
+      "fin": 2.8
     },
     {
       "texto": "promociones,",
-      "inicio": 2.96,
-      "fin": 3.84
+      "inicio": 2.88,
+      "fin": 3.76
     },
     {
       "texto": "uno",
-      "inicio": 3.96,
-      "fin": 4.08
+      "inicio": 3.88,
+      "fin": 4
     },
     {
       "texto": "se",
-      "inicio": 4.12,
+      "inicio": 4.08,
       "fin": 4.16
     },
     {
       "texto": "pierde?",
-      "inicio": 4.32,
-      "fin": 4.96
+      "inicio": 4.2,
+      "fin": 4.56
     },
     {
       "texto": "Unos",
-      "inicio": 5.28,
-      "fin": 5.52
+      "inicio": 5.2,
+      "fin": 5.36
     },
     {
       "texto": "agentes",
-      "inicio": 5.68,
-      "fin": 5.92
+      "inicio": 5.44,
+      "fin": 5.76
     },
     {
       "texto": "de",
-      "inicio": 5.947,
-      "fin": 5.973
+      "inicio": 5.8,
+      "fin": 5.84
     },
     {
       "texto": "inteligencia",
-      "inicio": 6,
-      "fin": 6.48
+      "inicio": 5.92,
+      "fin": 6.32
     },
     {
       "texto": "artificial",
-      "inicio": 6.56,
-      "fin": 7.12
+      "inicio": 6.4,
+      "fin": 6.96
     },
     {
       "texto": "ya",
-      "inicio": 7.28,
-      "fin": 7.44
+      "inicio": 7.12,
+      "fin": 7.28
     },
     {
       "texto": "lo",
-      "inicio": 7.48,
-      "fin": 7.52
+      "inicio": 7.32,
+      "fin": 7.36
     },
     {
       "texto": "están",
-      "inicio": 7.6,
-      "fin": 7.76
+      "inicio": 7.44,
+      "fin": 7.6
     },
     {
       "texto": "rescatando.",
-      "inicio": 7.84,
-      "fin": 8.72
+      "inicio": 7.68,
+      "fin": 8.24
     },
     {
       "texto": "En",
-      "inicio": 9.04,
-      "fin": 9.12
+      "inicio": 8.88,
+      "fin": 8.96
     },
     {
       "texto": "la",
-      "inicio": 9.2,
-      "fin": 9.24
+      "inicio": 9,
+      "fin": 9.04
     },
     {
       "texto": "zona",
-      "inicio": 9.28,
-      "fin": 9.6
+      "inicio": 9.12,
+      "fin": 9.36
     },
     {
       "texto": "se",
-      "inicio": 9.68,
-      "fin": 9.76
+      "inicio": 9.44,
+      "fin": 9.52
     },
     {
       "texto": "crean",
-      "inicio": 9.84,
-      "fin": 10
+      "inicio": 9.6,
+      "fin": 9.76
     },
     {
       "texto": "unos",
-      "inicio": 10.12,
-      "fin": 10.24
+      "inicio": 9.92,
+      "fin": 10.08
     },
     {
       "texto": "mil",
-      "inicio": 10.4,
-      "fin": 10.56
+      "inicio": 10.24,
+      "fin": 10.32
     },
     {
       "texto": "doscientos",
-      "inicio": 10.64,
-      "fin": 11.12
+      "inicio": 10.4,
+      "fin": 10.88
     },
     {
       "texto": "millones",
-      "inicio": 11.2,
+      "inicio": 11.04,
+      "fin": 11.44
+    },
+    {
+      "texto": "de",
+      "inicio": 11.52,
       "fin": 11.6
     },
     {
-      "texto": "de",
-      "inicio": 11.64,
-      "fin": 11.68
-    },
-    {
       "texto": "promociones",
-      "inicio": 11.76,
-      "fin": 12.24
+      "inicio": 11.68,
+      "fin": 12.08
     },
     {
       "texto": "al",
-      "inicio": 12.32,
-      "fin": 12.4
+      "inicio": 12.16,
+      "fin": 12.24
     },
     {
       "texto": "año.",
-      "inicio": 12.44,
-      "fin": 12.92
+      "inicio": 12.32,
+      "fin": 12.72
     },
     {
       "texto": "Nadie",
-      "inicio": 13.2,
-      "fin": 13.52
+      "inicio": 12.96,
+      "fin": 13.28
     },
     {
       "texto": "puede",
-      "inicio": 13.6,
-      "fin": 13.84
+      "inicio": 13.36,
+      "fin": 13.6
     },
     {
       "texto": "revisar",
-      "inicio": 13.88,
-      "fin": 14.16
+      "inicio": 13.64,
+      "fin": 13.92
     },
     {
       "texto": "eso",
-      "inicio": 14.24,
-      "fin": 14.32
+      "inicio": 14,
+      "fin": 14.08
     },
     {
       "texto": "a",
-      "inicio": 14.4,
-      "fin": 14.44
+      "inicio": 14.12,
+      "fin": 14.16
     },
     {
       "texto": "mano.",
-      "inicio": 14.48,
-      "fin": 14.8
+      "inicio": 14.24,
+      "fin": 14.56
     },
     {
       "texto": "Por",
-      "inicio": 15.2,
-      "fin": 15.28
+      "inicio": 15.04,
+      "fin": 15.12
     },
     {
       "texto": "eso,",
-      "inicio": 15.36,
-      "fin": 15.84
+      "inicio": 15.2,
+      "fin": 15.6
     },
     {
       "texto": "cada",
-      "inicio": 15.88,
-      "fin": 16.08
+      "inicio": 15.68,
+      "fin": 15.92
     },
     {
       "texto": "día,",
-      "inicio": 16.16,
-      "fin": 16.64
+      "inicio": 16,
+      "fin": 16.4
     },
     {
       "texto": "apenas",
-      "inicio": 16.76,
-      "fin": 17.12
+      "inicio": 16.52,
+      "fin": 16.8
     },
     {
       "texto": "se",
-      "inicio": 17.16,
-      "fin": 17.2
+      "inicio": 16.84,
+      "fin": 16.88
     },
     {
       "texto": "actualizan",
-      "inicio": 17.32,
-      "fin": 17.6
+      "inicio": 17,
+      "fin": 17.36
     },
     {
       "texto": "las",
-      "inicio": 17.68,
-      "fin": 17.76
+      "inicio": 17.4,
+      "fin": 17.44
     },
     {
       "texto": "bases",
-      "inicio": 17.84,
-      "fin": 18.08
+      "inicio": 17.52,
+      "fin": 17.76
     },
     {
       "texto": "de",
-      "inicio": 18.12,
-      "fin": 18.16
+      "inicio": 17.8,
+      "fin": 17.84
     },
     {
       "texto": "datos",
-      "inicio": 18.32,
-      "fin": 18.48
+      "inicio": 18,
+      "fin": 18.16
     },
     {
       "texto": "en",
-      "inicio": 18.56,
-      "fin": 18.64
+      "inicio": 18.24,
+      "fin": 18.32
     },
     {
       "texto": "Bru",
-      "inicio": 18.72,
-      "fin": 18.88
+      "inicio": 18.44,
+      "fin": 18.56
     },
     {
       "texto": "dat",
-      "inicio": 19,
-      "fin": 19.12
+      "inicio": 18.68,
+      "fin": 18.8
     },
     {
       "texto": "cuatro",
-      "inicio": 19.2,
-      "fin": 19.36
+      "inicio": 18.88,
+      "fin": 19.04
     },
     {
       "texto": "punto",
-      "inicio": 19.52,
-      "fin": 19.68
+      "inicio": 19.12,
+      "fin": 19.36
     },
     {
       "texto": "cero,",
-      "inicio": 19.84,
-      "fin": 20.32
+      "inicio": 19.44,
+      "fin": 20
     },
     {
       "texto": "los",
-      "inicio": 20.4,
-      "fin": 20.48
+      "inicio": 20.08,
+      "fin": 20.16
     },
     {
       "texto": "agentes",
-      "inicio": 20.56,
-      "fin": 20.88
+      "inicio": 20.32,
+      "fin": 20.56
     },
     {
       "texto": "se",
-      "inicio": 20.96,
-      "fin": 21.04
+      "inicio": 20.6,
+      "fin": 20.64
     },
     {
       "texto": "ponen",
-      "inicio": 21.12,
-      "fin": 21.28
+      "inicio": 20.72,
+      "fin": 20.88
     },
     {
       "texto": "a",
-      "inicio": 21.32,
-      "fin": 21.36
+      "inicio": 20.96,
+      "fin": 21
     },
     {
       "texto": "trabajar",
-      "inicio": 21.44,
-      "fin": 21.84
+      "inicio": 21.04,
+      "fin": 21.44
     },
     {
       "texto": "dentro",
-      "inicio": 21.96,
-      "fin": 22.16
+      "inicio": 21.6,
+      "fin": 21.84
     },
     {
       "texto": "de",
-      "inicio": 22.2,
-      "fin": 22.24
+      "inicio": 21.92,
+      "fin": 22
     },
     {
       "texto": "Crú",
+      "inicio": 22.08,
+      "fin": 22.24
+    },
+    {
+      "texto": "éi",
       "inicio": 22.4,
       "fin": 22.56
     },
     {
-      "texto": "éi",
-      "inicio": 22.72,
-      "fin": 22.88
-    },
-    {
       "texto": "ái,",
-      "inicio": 22.96,
-      "fin": 23.36
+      "inicio": 22.64,
+      "fin": 23.04
     },
     {
       "texto": "con",
-      "inicio": 23.44,
-      "fin": 23.52
+      "inicio": 23.08,
+      "fin": 23.12
     },
     {
       "texto": "el",
-      "inicio": 23.56,
-      "fin": 23.6
+      "inicio": 23.2,
+      "fin": 23.28
     },
     {
       "texto": "gobierno",
-      "inicio": 23.68,
-      "fin": 24
+      "inicio": 23.32,
+      "fin": 23.68
     },
     {
       "texto": "de",
-      "inicio": 24.04,
-      "fin": 24.08
+      "inicio": 23.707,
+      "fin": 23.733
     },
     {
-      "texto": "Asímov.",
-      "inicio": 24.16,
-      "fin": 24.8
+      "texto": "Asimóv.",
+      "inicio": 23.76,
+      "fin": 24.48
     },
     {
       "texto": "Miden",
-      "inicio": 25.04,
-      "fin": 25.36
+      "inicio": 24.72,
+      "fin": 25.04
     },
     {
       "texto": "cada",
-      "inicio": 25.44,
-      "fin": 25.6
+      "inicio": 25.08,
+      "fin": 25.28
     },
     {
       "texto": "promoción",
-      "inicio": 25.68,
-      "fin": 26.16
+      "inicio": 25.36,
+      "fin": 25.84
     },
     {
       "texto": "con",
-      "inicio": 26.24,
-      "fin": 26.4
+      "inicio": 25.92,
+      "fin": 26
     },
     {
       "texto": "dos",
-      "inicio": 26.48,
-      "fin": 26.56
+      "inicio": 26.08,
+      "fin": 26.16
     },
     {
       "texto": "preguntas:",
-      "inicio": 26.64,
-      "fin": 27.28
+      "inicio": 26.24,
+      "fin": 27
     },
     {
       "texto": "¿subió",
-      "inicio": 27.6,
-      "fin": 27.88
+      "inicio": 27.2,
+      "fin": 27.44
     },
     {
       "texto": "el",
-      "inicio": 27.92,
-      "fin": 27.96
+      "inicio": 27.48,
+      "fin": 27.52
     },
     {
       "texto": "volumen?",
-      "inicio": 28,
-      "fin": 28.6
+      "inicio": 27.56,
+      "fin": 28
     },
     {
       "texto": "¿Devolvió",
-      "inicio": 28.8,
-      "fin": 29.2
+      "inicio": 28.32,
+      "fin": 28.72
     },
     {
       "texto": "la",
-      "inicio": 29.24,
-      "fin": 29.28
+      "inicio": 28.76,
+      "fin": 28.8
     },
     {
       "texto": "inversión?",
-      "inicio": 29.32,
-      "fin": 29.84
+      "inicio": 28.84,
+      "fin": 29.28
     },
     {
       "texto": "A",
-      "inicio": 30.32,
-      "fin": 30.4
+      "inicio": 29.84,
+      "fin": 29.92
     },
     {
       "texto": "las",
-      "inicio": 30.48,
-      "fin": 30.56
+      "inicio": 30,
+      "fin": 30.08
     },
     {
       "texto": "que",
-      "inicio": 30.64,
-      "fin": 30.72
+      "inicio": 30.12,
+      "fin": 30.16
     },
     {
       "texto": "no,",
-      "inicio": 30.8,
-      "fin": 31.2
+      "inicio": 30.24,
+      "fin": 30.64
     },
     {
       "texto": "no",
-      "inicio": 31.28,
-      "fin": 31.36
+      "inicio": 30.8,
+      "fin": 30.88
     },
     {
       "texto": "las",
-      "inicio": 31.44,
-      "fin": 31.52
+      "inicio": 30.96,
+      "fin": 31.04
     },
     {
       "texto": "borran:",
-      "inicio": 31.6,
-      "fin": 32.24
+      "inicio": 31.12,
+      "fin": 31.76
     },
     {
       "texto": "buscan",
-      "inicio": 32.32,
-      "fin": 32.64
+      "inicio": 31.84,
+      "fin": 32.16
     },
     {
       "texto": "otra",
-      "inicio": 32.72,
-      "fin": 32.96
+      "inicio": 32.24,
+      "fin": 32.48
     },
     {
       "texto": "de",
-      "inicio": 33.04,
-      "fin": 33.12
+      "inicio": 32.52,
+      "fin": 32.56
     },
     {
       "texto": "la",
-      "inicio": 33.16,
-      "fin": 33.2
+      "inicio": 32.64,
+      "fin": 32.72
     },
     {
       "texto": "misma",
-      "inicio": 33.36,
-      "fin": 33.52
+      "inicio": 32.8,
+      "fin": 33.04
     },
     {
       "texto": "estrategia",
-      "inicio": 33.6,
-      "fin": 34.16
+      "inicio": 33.12,
+      "fin": 33.6
     },
     {
       "texto": "que",
-      "inicio": 34.24,
-      "fin": 34.32
+      "inicio": 33.68,
+      "fin": 33.76
     },
     {
       "texto": "ya",
-      "inicio": 34.4,
-      "fin": 34.48
+      "inicio": 33.84,
+      "fin": 33.92
     },
     {
       "texto": "funcionó",
-      "inicio": 34.56,
-      "fin": 35.04
+      "inicio": 34,
+      "fin": 34.4
     },
     {
       "texto": "con",
-      "inicio": 35.12,
-      "fin": 35.2
+      "inicio": 34.48,
+      "fin": 34.56
     },
     {
       "texto": "clientes",
-      "inicio": 35.28,
-      "fin": 35.6
+      "inicio": 34.64,
+      "fin": 34.96
     },
     {
       "texto": "que",
-      "inicio": 35.68,
-      "fin": 35.76
+      "inicio": 35.04,
+      "fin": 35.12
     },
     {
       "texto": "compran",
-      "inicio": 35.84,
-      "fin": 36.08
+      "inicio": 35.2,
+      "fin": 35.36
     },
     {
       "texto": "parecido.",
-      "inicio": 36.2,
-      "fin": 36.64
+      "inicio": 35.44,
+      "fin": 36.16
     },
     {
       "texto": "Luego",
-      "inicio": 37.12,
-      "fin": 37.52
+      "inicio": 36.4,
+      "fin": 36.72
     },
     {
       "texto": "arman",
-      "inicio": 37.6,
-      "fin": 37.84
+      "inicio": 36.8,
+      "fin": 37.12
     },
     {
       "texto": "un",
-      "inicio": 37.92,
-      "fin": 38
+      "inicio": 37.16,
+      "fin": 37.2
     },
     {
       "texto": "resumen",
-      "inicio": 38.08,
-      "fin": 38.4
+      "inicio": 37.32,
+      "fin": 37.6
     },
     {
       "texto": "de",
-      "inicio": 38.48,
-      "fin": 38.56
+      "inicio": 37.68,
+      "fin": 37.84
     },
     {
       "texto": "cada",
-      "inicio": 38.64,
-      "fin": 38.8
+      "inicio": 37.893,
+      "fin": 38
     },
     {
       "texto": "regional",
-      "inicio": 38.88,
-      "fin": 39.36
+      "inicio": 38.08,
+      "fin": 38.56
     },
     {
       "texto": "y",
-      "inicio": 39.44,
-      "fin": 39.52
+      "inicio": 38.64,
+      "fin": 38.72
     },
     {
       "texto": "se",
-      "inicio": 39.56,
-      "fin": 39.6
+      "inicio": 38.76,
+      "fin": 38.8
     },
     {
       "texto": "lo",
-      "inicio": 39.64,
-      "fin": 39.68
+      "inicio": 38.88,
+      "fin": 38.92
     },
     {
       "texto": "mandan",
-      "inicio": 39.76,
-      "fin": 40
+      "inicio": 38.96,
+      "fin": 39.2
     },
     {
       "texto": "por",
-      "inicio": 40.08,
-      "fin": 40.16
+      "inicio": 39.28,
+      "fin": 39.36
     },
     {
       "texto": "correo",
-      "inicio": 40.24,
-      "fin": 40.56
+      "inicio": 39.44,
+      "fin": 39.76
     },
     {
       "texto": "al",
-      "inicio": 40.6,
-      "fin": 40.64
+      "inicio": 39.8,
+      "fin": 39.84
     },
     {
       "texto": "equipo",
-      "inicio": 40.72,
-      "fin": 40.96
+      "inicio": 39.92,
+      "fin": 40.16
     },
     {
       "texto": "de",
-      "inicio": 41.04,
-      "fin": 41.12
+      "inicio": 40.2,
+      "fin": 40.24
     },
     {
       "texto": "negocio.",
-      "inicio": 41.2,
-      "fin": 41.6
+      "inicio": 40.32,
+      "fin": 40.96
     },
     {
       "texto": "El",
-      "inicio": 42,
-      "fin": 42.08
+      "inicio": 41.2,
+      "fin": 41.28
     },
     {
       "texto": "equipo",
-      "inicio": 42.16,
-      "fin": 42.48
+      "inicio": 41.36,
+      "fin": 41.68
     },
     {
       "texto": "escoge",
-      "inicio": 42.6,
-      "fin": 42.88
+      "inicio": 41.76,
+      "fin": 42.16
     },
     {
       "texto": "las",
-      "inicio": 42.96,
-      "fin": 43.04
+      "inicio": 42.24,
+      "fin": 42.32
     },
     {
       "texto": "que",
-      "inicio": 43.08,
-      "fin": 43.12
+      "inicio": 42.36,
+      "fin": 42.4
     },
     {
       "texto": "van",
-      "inicio": 43.2,
-      "fin": 43.28
+      "inicio": 42.48,
+      "fin": 42.56
     },
     {
       "texto": "con",
+      "inicio": 42.64,
+      "fin": 42.72
+    },
+    {
+      "texto": "su",
+      "inicio": 42.76,
+      "fin": 42.8
+    },
+    {
+      "texto": "estrategia",
+      "inicio": 42.92,
+      "fin": 43.28
+    },
+    {
+      "texto": "del",
       "inicio": 43.36,
       "fin": 43.44
     },
     {
-      "texto": "su",
-      "inicio": 43.48,
-      "fin": 43.52
-    },
-    {
-      "texto": "estrategia",
-      "inicio": 43.6,
-      "fin": 44
-    },
-    {
-      "texto": "del",
-      "inicio": 44.08,
-      "fin": 44.16
-    },
-    {
       "texto": "mes",
-      "inicio": 44.24,
-      "fin": 44.48
+      "inicio": 43.52,
+      "fin": 43.76
     },
     {
       "texto": "y",
-      "inicio": 44.56,
-      "fin": 44.6
+      "inicio": 43.84,
+      "fin": 43.88
     },
     {
       "texto": "las",
-      "inicio": 44.64,
-      "fin": 44.8
+      "inicio": 43.92,
+      "fin": 44.08
     },
     {
       "texto": "carga",
-      "inicio": 44.84,
-      "fin": 45.04
+      "inicio": 44.12,
+      "fin": 44.32
     },
     {
       "texto": "en",
-      "inicio": 45.12,
-      "fin": 45.2
+      "inicio": 44.36,
+      "fin": 44.4
     },
     {
       "texto": "Bis.",
-      "inicio": 45.24,
-      "fin": 45.92
+      "inicio": 44.48,
+      "fin": 45.12
     },
     {
       "texto": "Y",
-      "inicio": 45.947,
-      "fin": 45.973
+      "inicio": 45.147,
+      "fin": 45.173
     },
     {
       "texto": "en",
-      "inicio": 46,
-      "fin": 46.08
+      "inicio": 45.2,
+      "fin": 45.28
     },
     {
       "texto": "el",
-      "inicio": 46.12,
-      "fin": 46.16
+      "inicio": 45.32,
+      "fin": 45.36
     },
     {
       "texto": "dáshbord",
-      "inicio": 46.24,
-      "fin": 46.56
+      "inicio": 45.4,
+      "fin": 45.76
     },
     {
       "texto": "de",
-      "inicio": 46.6,
-      "fin": 46.64
+      "inicio": 45.787,
+      "fin": 45.813
     },
     {
       "texto": "promociones",
-      "inicio": 46.72,
-      "fin": 47.36
+      "inicio": 45.84,
+      "fin": 46.48
     },
     {
       "texto": "se",
-      "inicio": 47.44,
-      "fin": 47.52
+      "inicio": 46.56,
+      "fin": 46.64
     },
     {
       "texto": "ve",
-      "inicio": 47.6,
-      "fin": 47.68
+      "inicio": 46.72,
+      "fin": 46.8
     },
     {
       "texto": "cuánto",
-      "inicio": 47.84,
-      "fin": 48.2
+      "inicio": 46.96,
+      "fin": 47.28
     },
     {
       "texto": "mejora",
-      "inicio": 48.24,
-      "fin": 48.48
+      "inicio": 47.36,
+      "fin": 47.6
     },
     {
       "texto": "el",
-      "inicio": 48.56,
-      "fin": 48.6
+      "inicio": 47.64,
+      "fin": 47.68
     },
     {
       "texto": "país.",
-      "inicio": 48.64,
-      "fin": 49.32
+      "inicio": 47.76,
+      "fin": 48.36
     },
     {
       "texto": "Ya",
-      "inicio": 49.6,
-      "fin": 49.68
+      "inicio": 48.64,
+      "fin": 48.72
     },
     {
       "texto": "van",
-      "inicio": 49.76,
-      "fin": 49.84
+      "inicio": 48.84,
+      "fin": 48.96
     },
     {
       "texto": "dos",
-      "inicio": 50,
-      "fin": 50.16
+      "inicio": 49.04,
+      "fin": 49.12
     },
     {
       "texto": "pilotos",
-      "inicio": 50.24,
-      "fin": 50.56
+      "inicio": 49.2,
+      "fin": 49.52
     },
     {
       "texto": "productivos.",
-      "inicio": 50.64,
-      "fin": 51.48
+      "inicio": 49.6,
+      "fin": 50.4
     },
     {
       "texto": "En",
-      "inicio": 51.68,
-      "fin": 51.76
+      "inicio": 50.56,
+      "fin": 50.64
     },
     {
       "texto": "el",
-      "inicio": 51.8,
-      "fin": 51.84
+      "inicio": 50.72,
+      "fin": 50.76
     },
     {
       "texto": "de",
-      "inicio": 51.88,
-      "fin": 51.92
+      "inicio": 50.8,
+      "fin": 50.88
     },
     {
       "texto": "Colombia,",
-      "inicio": 52,
-      "fin": 52.56
+      "inicio": 50.96,
+      "fin": 51.52
     },
     {
       "texto": "el",
-      "inicio": 52.6,
-      "fin": 52.64
+      "inicio": 51.56,
+      "fin": 51.6
     },
     {
       "texto": "setenta",
-      "inicio": 52.72,
-      "fin": 53.04
+      "inicio": 51.68,
+      "fin": 52
     },
     {
       "texto": "y",
-      "inicio": 53.12,
-      "fin": 53.2
+      "inicio": 52.08,
+      "fin": 52.16
     },
     {
       "texto": "cuatro",
-      "inicio": 53.28,
-      "fin": 53.44
+      "inicio": 52.2,
+      "fin": 52.4
     },
     {
       "texto": "por",
+      "inicio": 52.48,
+      "fin": 52.56
+    },
+    {
+      "texto": "ciento",
+      "inicio": 52.64,
+      "fin": 52.88
+    },
+    {
+      "texto": "de",
+      "inicio": 52.92,
+      "fin": 52.96
+    },
+    {
+      "texto": "la",
+      "inicio": 53.04,
+      "fin": 53.08
+    },
+    {
+      "texto": "inversión",
+      "inicio": 53.12,
+      "fin": 53.52
+    },
+    {
+      "texto": "que",
       "inicio": 53.6,
       "fin": 53.68
     },
     {
-      "texto": "ciento",
-      "inicio": 53.76,
-      "fin": 53.92
-    },
-    {
-      "texto": "de",
-      "inicio": 54,
-      "fin": 54.08
-    },
-    {
-      "texto": "la",
-      "inicio": 54.12,
-      "fin": 54.16
-    },
-    {
-      "texto": "inversión",
-      "inicio": 54.2,
-      "fin": 54.56
-    },
-    {
-      "texto": "que",
-      "inicio": 54.64,
-      "fin": 54.8
-    },
-    {
       "texto": "no",
-      "inicio": 54.88,
-      "fin": 54.96
+      "inicio": 53.76,
+      "fin": 53.84
     },
     {
       "texto": "funcionaba",
-      "inicio": 55.04,
-      "fin": 55.6
+      "inicio": 53.92,
+      "fin": 54.48
     },
     {
       "texto": "pasó",
-      "inicio": 55.76,
-      "fin": 55.96
+      "inicio": 54.64,
+      "fin": 54.827
     },
     {
       "texto": "a",
-      "inicio": 56,
-      "fin": 56.04
+      "inicio": 54.853,
+      "fin": 54.88
     },
     {
       "texto": "promociones",
-      "inicio": 56.08,
-      "fin": 56.64
+      "inicio": 54.96,
+      "fin": 55.44
     },
     {
       "texto": "que",
-      "inicio": 56.72,
-      "fin": 56.8
+      "inicio": 55.52,
+      "fin": 55.6
     },
     {
       "texto": "sí",
-      "inicio": 56.88,
-      "fin": 57.04
+      "inicio": 55.76,
+      "fin": 55.84
     },
     {
       "texto": "venden.",
-      "inicio": 57.08,
-      "fin": 57.92
+      "inicio": 55.92,
+      "fin": 56.56
     },
     {
       "texto": "En",
-      "inicio": 57.96,
-      "fin": 58
+      "inicio": 56.8,
+      "fin": 56.88
     },
     {
       "texto": "el",
-      "inicio": 58.04,
-      "fin": 58.08
+      "inicio": 56.92,
+      "fin": 56.96
     },
     {
       "texto": "país,",
-      "inicio": 58.16,
-      "fin": 58.64
+      "inicio": 57.04,
+      "fin": 57.52
     },
     {
       "texto": "el",
-      "inicio": 58.68,
-      "fin": 58.72
+      "inicio": 57.56,
+      "fin": 57.6
     },
     {
       "texto": "treinta",
-      "inicio": 58.88,
-      "fin": 59.12
+      "inicio": 57.76,
+      "fin": 58
     },
     {
       "texto": "por",
-      "inicio": 59.2,
-      "fin": 59.28
+      "inicio": 58.08,
+      "fin": 58.16
     },
     {
       "texto": "ciento",
-      "inicio": 59.36,
-      "fin": 59.52
+      "inicio": 58.24,
+      "fin": 58.48
     },
     {
       "texto": "de",
-      "inicio": 59.6,
-      "fin": 59.64
+      "inicio": 58.52,
+      "fin": 58.56
     },
     {
       "texto": "las",
-      "inicio": 59.68,
-      "fin": 59.76
+      "inicio": 58.64,
+      "fin": 58.72
     },
     {
       "texto": "promociones",
-      "inicio": 59.84,
-      "fin": 60.4
+      "inicio": 58.8,
+      "fin": 59.36
     },
     {
       "texto": "no",
-      "inicio": 60.48,
-      "fin": 60.56
+      "inicio": 59.52,
+      "fin": 59.6
     },
     {
       "texto": "funciona,",
-      "inicio": 60.64,
-      "fin": 61.44
+      "inicio": 59.68,
+      "fin": 60.4
     },
     {
       "texto": "y",
-      "inicio": 61.48,
-      "fin": 61.52
+      "inicio": 60.44,
+      "fin": 60.48
     },
     {
       "texto": "la",
-      "inicio": 61.56,
-      "fin": 61.6
+      "inicio": 60.52,
+      "fin": 60.56
     },
     {
       "texto": "meta",
-      "inicio": 61.68,
-      "fin": 62
+      "inicio": 60.64,
+      "fin": 60.96
     },
     {
       "texto": "es",
-      "inicio": 62.08,
-      "fin": 62.16
+      "inicio": 61.04,
+      "fin": 61.12
     },
     {
       "texto": "mejorar",
-      "inicio": 62.24,
-      "fin": 62.56
+      "inicio": 61.2,
+      "fin": 61.52
     },
     {
       "texto": "un",
+      "inicio": 61.6,
+      "fin": 61.68
+    },
+    {
+      "texto": "treinta",
+      "inicio": 61.76,
+      "fin": 62
+    },
+    {
+      "texto": "por",
+      "inicio": 62.16,
+      "fin": 62.24
+    },
+    {
+      "texto": "ciento",
+      "inicio": 62.32,
+      "fin": 62.56
+    },
+    {
+      "texto": "de",
       "inicio": 62.6,
       "fin": 62.64
     },
     {
-      "texto": "treinta",
-      "inicio": 62.8,
-      "fin": 63.04
-    },
-    {
-      "texto": "por",
-      "inicio": 63.12,
-      "fin": 63.2
-    },
-    {
-      "texto": "ciento",
-      "inicio": 63.28,
-      "fin": 63.52
-    },
-    {
-      "texto": "de",
-      "inicio": 63.6,
-      "fin": 63.68
-    },
-    {
       "texto": "ellas.",
-      "inicio": 63.76,
-      "fin": 64.16
+      "inicio": 62.72,
+      "fin": 63.12
     },
     {
       "texto": "Imagínense",
-      "inicio": 64.72,
-      "fin": 65.28
+      "inicio": 63.6,
+      "fin": 64.24
     },
     {
       "texto": "si",
-      "inicio": 65.36,
-      "fin": 65.44
+      "inicio": 64.32,
+      "fin": 64.56
     },
     {
       "texto": "todas",
-      "inicio": 65.6,
-      "fin": 65.84
+      "inicio": 64.64,
+      "fin": 64.8
     },
     {
       "texto": "nuestras",
-      "inicio": 65.92,
-      "fin": 66.16
+      "inicio": 64.88,
+      "fin": 65.12
     },
     {
       "texto": "decisiones",
-      "inicio": 66.24,
-      "fin": 66.8
+      "inicio": 65.2,
+      "fin": 65.76
     },
     {
       "texto": "las",
-      "inicio": 66.88,
-      "fin": 66.96
+      "inicio": 65.84,
+      "fin": 65.92
     },
     {
       "texto": "tomáramos",
-      "inicio": 67.04,
-      "fin": 67.44
+      "inicio": 66,
+      "fin": 66.4
     },
     {
       "texto": "con",
-      "inicio": 67.48,
-      "fin": 67.52
+      "inicio": 66.44,
+      "fin": 66.48
     },
     {
       "texto": "datos",
-      "inicio": 67.6,
-      "fin": 67.84
+      "inicio": 66.56,
+      "fin": 66.8
     },
     {
       "texto": "reales,",
-      "inicio": 67.92,
-      "fin": 68.64
+      "inicio": 66.88,
+      "fin": 67.6
     },
     {
       "texto": "y",
-      "inicio": 68.72,
-      "fin": 68.76
+      "inicio": 67.64,
+      "fin": 67.68
     },
     {
       "texto": "no",
-      "inicio": 68.8,
-      "fin": 68.88
+      "inicio": 67.76,
+      "fin": 67.84
     },
     {
       "texto": "por",
-      "inicio": 68.96,
-      "fin": 69.04
+      "inicio": 67.92,
+      "fin": 68
     },
     {
       "texto": "intuición.",
-      "inicio": 69.12,
-      "fin": 69.92
+      "inicio": 68.08,
+      "fin": 68.92
     },
     {
       "texto": "Esto",
-      "inicio": 70.24,
-      "fin": 70.56
+      "inicio": 69.28,
+      "fin": 69.6
     },
     {
       "texto": "es",
-      "inicio": 70.72,
-      "fin": 70.8
+      "inicio": 69.68,
+      "fin": 69.84
     },
     {
       "texto": "Paréto,",
-      "inicio": 70.88,
-      "fin": 71.6
+      "inicio": 70,
+      "fin": 70.72
     },
     {
       "texto": "los",
-      "inicio": 71.68,
-      "fin": 71.76
+      "inicio": 70.8,
+      "fin": 70.88
     },
     {
       "texto": "agentes",
-      "inicio": 71.84,
-      "fin": 72.16
+      "inicio": 70.96,
+      "fin": 71.28
     },
     {
       "texto": "promocionales",
-      "inicio": 72.24,
-      "fin": 72.88
+      "inicio": 71.36,
+      "fin": 72
     },
     {
       "texto": "de",
-      "inicio": 72.92,
-      "fin": 72.96
+      "inicio": 72.08,
+      "fin": 72.16
     },
     {
       "texto": "Maz.",
-      "inicio": 73.04,
-      "fin": 73.68
+      "inicio": 72.2,
+      "fin": 72.8
     }
   ]
 }
