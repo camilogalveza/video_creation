@@ -27,3 +27,4 @@ en inglés a directores. Mismos planos y escenas; la voz, las anclas de los plan
 ## Sonido (2026-12-15)
 
 - sonidos.js común a las dos versiones (solo momentos de los planos y el inicio de cada frase). Borrador «PARETO EN con sonido v1» enseñado.
+- 2026-12-15: el creador se queda con la versión en inglés. Las cajas «crewai run» y «Flow Started» se redibujan como texto nítido (las capturas eran de 186×30 y 430×80 y se pixelaban). Borrador «PARETO EN con sonido v2».

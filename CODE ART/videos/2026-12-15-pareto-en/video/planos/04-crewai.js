@@ -25,8 +25,28 @@ const W = 960, H = 810, MX = 540, MY = 1110, X0 = MX - W / 2, Y0 = MY - H / 2;
 const cam = (t) => [mez(0.9, 1.0, su(tr(t, Tag, Tgob))) - 0.1 * su(tr(t, Tgob, Tgob + 0.5)), MX, MY + 40];
 
 // Las dos líneas que importan, recortadas del clip en alta resolución, en grande sobre el monitor.
-const CMD = await loadImage(readFileSync(new URL("../../datos/cmd.png", import.meta.url)));
-const FLOW = await loadImage(readFileSync(new URL("../../datos/flow-started.png", import.meta.url)));
+// Las dos cajas de la terminal, redibujadas a resolución completa (las capturas eran pequeñas y se pixelaban al
+// ampliarlas): el mismo texto y los mismos colores que la terminal del creador. Se dibujan la primera vez que hacen falta.
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+function lienzoTexto(w, h, dibuja) {
+  const l = k.lienzo(w * 2, h * 2), c = l.getContext("2d");
+  c.scale(2, 2); c.fillStyle = "#1e1f22"; c.fillRect(0, 0, w, h); c.textBaseline = "middle"; c.textAlign = "left";
+  dibuja(c); return l;
+}
+const trozos = (c, x, y, partes) => { for (const [tx, col] of partes) { c.fillStyle = col; c.fillText(tx, x, y); x += c.measureText(tx).width; } };
+let CMDS = null, FLOWS = null;
+const CMD = () => CMDS ??= lienzoTexto(900, 140, (c) => {
+  c.font = `600 64px ${MONO}`;
+  trozos(c, 60, 72, [["insights> ", "#e6e6e6"], ["crewai run", "#d2e06a"]]);
+});
+const FLOW = () => FLOWS ??= lienzoTexto(940, 190, (c) => {
+  c.font = `600 40px ${MONO}`;
+  trozos(c, 32, 42, [["Flow Started", "#5aa4f5"]]);
+  trozos(c, 32, 95, [["Name: ", "#e6e6e6"], ["PromoInsightsFlow", "#5aa4f5"]]);
+  c.font = `600 34px ${MONO}`;
+  trozos(c, 32, 148, [["ID: ", "#e6e6e6"], ["7501c68d-75c6-4706-8f09-1514e7036fb6", "#5aa4f5"]]);
+});
+
 function recuadro(g, img, cx, cy, w, u, al) {
   if (al <= 0.01) return;
   const h = w * img.height / img.width, s = mez(0.35, 1, entra(u)), A = g.globalAlpha;
@@ -76,8 +96,8 @@ export function dibuja(g, t) {
   // «trabajar»: la orden que arranca el flujo; «CrewAI»: el flujo arrancado
   const sale = 1 - su(tr(t, Tgob - 0.25, Tgob + 0.1));
   const uA = tr(t, Ttrab - 0.05, Ttrab + 0.3), uB = tr(t, Tcrew + 0.35, Tcrew + 0.7);
-  recuadro(g, CMD, 540, 930, 900, uA, Math.min(uA * 3, 1) * sale);
-  recuadro(g, FLOW, 540, 1230, 940, uB, Math.min(uB * 3, 1) * sale);
+  recuadro(g, CMD(), 540, 930, 900, uA, Math.min(uA * 3, 1) * sale);
+  recuadro(g, FLOW(), 540, 1230, 940, uB, Math.min(uB * 3, 1) * sale);
 
   // el escudo de ASIMOV, por encima de todo (en pantalla, fuera del zoom)
   const es = entra(tr(t, Tasi - 0.25, Tasi + 0.25));
