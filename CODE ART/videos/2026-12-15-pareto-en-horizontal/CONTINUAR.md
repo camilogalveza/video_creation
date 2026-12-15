@@ -16,8 +16,8 @@ Versión horizontal (1920 × 1080) del video en inglés aprobado (`../2026-12-15
 - [x] escena 2 (02-montana): aprobada
 - [x] escena 3 (03-datos, 04-crewai): aprobada
 - [x] escena 4 (05-medidores, 06-recomendacion): aprobada
-- [ ] escena 5 (07-correo, 08-bees, 09-dashboard): borrador v1 enseñado
-- [ ] escena 6 (10-piloto, 11-pais, 12-cierre)
+- [x] escena 5 (07-correo, 08-bees, 09-dashboard): aprobada
+- [ ] escena 6 (10-piloto, 11-pais, 12-cierre): borrador v1 enseñado
 - [ ] sonido, render final, miniatura
 
 ## Para seguir en un chat nuevo

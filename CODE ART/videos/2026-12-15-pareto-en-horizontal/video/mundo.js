@@ -226,10 +226,10 @@ export function escudo(g, x, y, h, al = 1, brilla = 0) {
 
 // ---------------------------------------------------------------- monedas que llenan una forma
 // rejilla(dentro, semilla): monedas en rejilla hexagonal dentro de una forma (dentro(x, y) → sí o no), de abajo arriba.
-export function rejilla(dentro, semilla = 1, R = 23, DX = 50, DY = 43) {
+export function rejilla(dentro, semilla = 1, R = 23, DX = 50, DY = 43, x0 = 20, x1 = 1900, yArr = 20, yAb = 1060) {
   const az = k.azar(semilla), M = [];
-  for (let fy = 0, y = 1900; y > 300; y -= DY, fy++)
-    for (let x = 60 + (fy % 2) * DX / 2; x < 1040; x += DX) if (dentro(x, y)) M.push({ x: x + (az() - 0.5) * 6, y: y + (az() - 0.5) * 6, r: R * (0.9 + az() * 0.2), d: az() });
+  for (let fy = 0, y = yAb; y > yArr; y -= DY, fy++)
+    for (let x = x0 + (fy % 2) * DX / 2; x < x1; x += DX) if (dentro(x, y)) M.push({ x: x + (az() - 0.5) * 6, y: y + (az() - 0.5) * 6, r: R * (0.9 + az() * 0.2), d: az() });
   return M;
 }
 // las dos monedas (gris y dorada), dibujadas una vez

@@ -19,7 +19,7 @@ const Ti = f.inicio, Tdos = f.t("two"), Tpil = f.t("productive"), Tprod = f.t("p
   T74 = f.t("74"), Tinv = f.t("investment"), Tpro = f.t("promotions"), Tven = f.t("sell"), Tfin = f.fin;
 
 // la caja de vidrio
-const BX = 250, BY = 820, BW = 580, BH = 820;
+const BX = 330, BY = 90, BW = 620, BH = 700, CXB = BX + BW / 2; // (a pantalla ancha: la caja a la izquierda, la cifra a la derecha)
 const MON = rejilla((x, y) => x > BX + 24 && x < BX + BW - 24 && y > BY + 40 && y < BY + BH - 22, 11);
 const N74 = Math.round(MON.length * 0.74), NIVEL = MON[N74 - 1].y;
 
@@ -41,21 +41,21 @@ function medalla(g, x, y, s, n, ok, al) {
 }
 
 export function dibuja(g, t) {
-  boveda(g, 1200, 0.8);
+  boveda(g, 560, 0.8);
   // las medallas
   const sale = su(tr(t, Tcol - 0.3, Tcol + 0.2));
-  [[330, Tdos], [750, Tpil]].forEach(([x, tc], i) => {
+  [[760, Tdos], [1160, Tpil]].forEach(([x, tc], i) => {
     const u = tr(t, tc - 0.1, tc + 0.35);
     if (u <= 0 || sale >= 1) return;
-    const y = mez(-300, 1050, entra(u)) - sale * 900, ok = entra(tr(t, Tprod + i * 0.18, Tprod + i * 0.18 + 0.3));
+    const y = mez(-300, 430, entra(u)) - sale * 800, ok = entra(tr(t, Tprod + i * 0.18, Tprod + i * 0.18 + 0.3));
     medalla(g, x, y, 1.05, i + 1, ok, 1 - sale);
   });
   // la caja del piloto
   const ub = su(tr(t, Tcol - 0.1, Tcol + 0.4));
   if (ub > 0) {
     const Zc = mez(0.85, 1, ub) * mez(1, 1.06, su(tr(t, T74 + 1.2, Tfin)));
-    g.save(); g.globalAlpha = ub; g.translate(540, 1230); g.scale(Zc, Zc); g.translate(-540, -1230);
-    k.brillo(g, 540, 1230, 1200, "255,190,90", 0.3);
+    g.save(); g.globalAlpha = ub; g.translate(CXB, 450); g.scale(Zc, Zc); g.translate(-CXB, -450);
+    k.brillo(g, CXB, 450, 1100, "255,190,90", 0.3);
     g.save(); g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 50; g.shadowOffsetY = 24;
     k.redondo(g, BX, BY, BW, BH, 40); g.fillStyle = "rgba(20,14,10,0.92)"; g.fill(); g.restore();
     g.save(); k.redondo(g, BX, BY, BW, BH, 40); g.clip();
@@ -79,8 +79,8 @@ export function dibuja(g, t) {
     g.restore();
     k.redondo(g, BX, BY, BW, BH, 40); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 7; g.stroke();
     // la placa
-    k.redondo(g, 540 - 230, BY + BH - 6, 460, 84, 22); g.fillStyle = "#2a1a0a"; g.fill(); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 4; g.stroke();
-    g.fillStyle = "#ffe29a"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Colombia pilot", 540, BY + BH + 37);
+    k.redondo(g, CXB - 230, BY + BH - 6, 460, 84, 22); g.fillStyle = "#2a1a0a"; g.fill(); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 4; g.stroke();
+    g.fillStyle = "#ffe29a"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Colombia pilot", CXB, BY + BH + 37);
     g.restore();
   }
   // «promociones que sí venden»: etiquetas verdes sobre el oro
@@ -91,8 +91,8 @@ export function dibuja(g, t) {
   }
   // la cifra
   const n = Math.round(74 * su(tr(t, T74, T74 + 1.4))), al = su(tr(t, T74 - 0.15, T74 + 0.1));
-  k.pastilla(g, 540, 620, `${n} %`, "", "255,214,90", al, 150);
-  k.etiqueta(g, 540 - 330, 742, "of the investment that wasn't working", "255,226,150", al * su(tr(t, Tinv - 0.2, Tinv + 0.1)), 46);
+  k.pastilla(g, 1430, 380, `${n} %`, "", "255,214,90", al, 150);
+  k.etiqueta(g, 1430 - 380, 500, "of the investment that wasn't working", "255,226,150", al * su(tr(t, Tinv - 0.2, Tinv + 0.1)), 40);
   sombraSubtitulos(g, t);
 }
 

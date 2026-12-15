@@ -17,24 +17,24 @@ const f14 = v.frase(14), T14 = f14.inicio, Tpar = f14.t("pareto"), Tage = f14.t(
 const { suave: su, tramo: tr, mez, entra } = k;
 const Ti = f12.inicio, Tdat = f12.t("real"), Trea = f12.t("data"), Tno = f12.t("not"), Tint = f12.t("intuition"), Tfin = f12.fin;
 
-const X0 = 170, X1 = 880, BASE = 1560, TIP = { x: 880, y: 880 };
+const X0 = 560, X1 = 1360, BASE = 800, TIP = { x: 1360, y: 300 };
 const PUNTOS = [0.08, 0.18, 0.15, 0.36, 0.52, 0.7, 1].map((a, i, A) => ({ x: mez(X0, X1, i / (A.length - 1)), y: mez(BASE - 40, TIP.y, a) }));
 
 // dónde va la moneda lanzada: sube con su arco y casi se para arriba
 function lanzada(t) {
   const u = tr(t, Ti, Tdat);
-  const y = 1850 - 1000 * (1 - Math.pow(1 - Math.min(1, u * 1.25), 2)) + 60 * Math.max(0, u - 0.8) / 0.2 * 0;
-  return { x: 540 + 30 * Math.sin(u * 3), y };
+  const y = 1250 - 830 * (1 - Math.pow(1 - Math.min(1, u * 1.25), 2));
+  return { x: 960 + 30 * Math.sin(u * 3), y };
 }
 
 export function dibuja(g, t) {
   const fr = su(tr(t, Tdat - 0.1, Tdat + 0.6));
-  boveda(g, 1100, 0.8, fr);
+  boveda(g, 520, 0.8, fr);
   // la cuadrícula de datos, que se enciende en «datos»
   if (fr > 0) {
     g.save(); g.globalAlpha = 0.5 * fr; g.strokeStyle = "rgba(90,200,255,0.25)"; g.lineWidth = 2;
-    for (let x = 120; x <= 960; x += 84) { g.beginPath(); g.moveTo(x, 760); g.lineTo(x, BASE); g.stroke(); }
-    for (let y = BASE; y >= 760; y -= 100) { g.beginPath(); g.moveTo(120, y); g.lineTo(960, y); g.stroke(); }
+    for (let x = 480; x <= 1440; x += 80) { g.beginPath(); g.moveTo(x, 140); g.lineTo(x, BASE); g.stroke(); }
+    for (let y = BASE; y >= 140; y -= 100) { g.beginPath(); g.moveTo(480, y); g.lineTo(1440, y); g.stroke(); }
     g.restore();
   }
   // la gráfica: las barras y la línea crecen de izquierda a derecha
@@ -76,16 +76,16 @@ export function dibuja(g, t) {
   // «no por intuición»: una moneda gris cae girando y se va
   const uc = tr(t, Tno - 0.1, Tint + 0.9);
   if (uc > 0 && uc < 1) {
-    const x = mez(260, 150, uc), y = mez(760, 2100, uc * uc);
+    const x = mez(560, 440, uc), y = mez(260, 1300, uc * uc);
     moneda(g, x, y, 95, (t - Tno) * 11, uc * 2, 1, 0);
   }
   // «Esto es PARETO»: la gráfica se apaga detrás y entra el nombre en grande
   const os = su(tr(t, T14 - 0.1, Tpar));
-  if (os > 0) { g.fillStyle = `rgba(3,8,16,${0.72 * os})`; g.fillRect(0, 0, 1080, 1920); }
+  if (os > 0) { g.fillStyle = `rgba(3,8,16,${0.72 * os})`; g.fillRect(0, 0, 1920, 1080); }
   const up = tr(t, Tpar - 0.08, Tpar + 0.45);
   if (up > 0) {
     const s = mez(1.5, 1, entra(up));
-    g.save(); g.globalAlpha = Math.min(1, up * 3); g.translate(540, 1080); g.scale(s, s);
+    g.save(); g.globalAlpha = Math.min(1, up * 3); g.translate(960, 400); g.scale(s, s);
     k.brillo(g, 0, 0, 1100, "255,200,90", 0.55 + 0.35 * k.pulso(t, Tpar + 0.1, 0.2));
     g.font = "900 230px Figtree"; g.textAlign = "center"; g.textBaseline = "middle";
     g.fillStyle = "rgba(60,30,0,0.6)"; g.fillText("PARETO", 6, 12);
@@ -94,8 +94,8 @@ export function dibuja(g, t) {
     g.restore();
   }
   const ua = su(tr(t, Tage - 0.1, Tage + 0.3));
-  k.pastilla(g, 540, 1290, "Promotional agents", "", "150,220,255", ua, 70);
-  k.etiqueta(g, 540 - 60, 1385, "MAZ", "150,220,255", su(tr(t, Tmaz - 0.1, Tmaz + 0.2)), 46);
+  k.pastilla(g, 960, 620, "Promotional agents", "", "150,220,255", ua, 70);
+  k.etiqueta(g, 960 - 60, 715, "MAZ", "150,220,255", su(tr(t, Tmaz - 0.1, Tmaz + 0.2)), 46);
   sombraSubtitulos(g, t);
 }
 
