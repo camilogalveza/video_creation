@@ -8,6 +8,12 @@ import { v } from "#voz";
 import { fondo, telefono, pulgar, gesto, SW, SH } from "#piezas/celular.js";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
 import { etiquetaPromo } from "../mundo.js";
+import { loadImage } from "@napi-rs/canvas";
+import { readFileSync } from "node:fs";
+
+// el logo de BEES (lo dio el creador); su amarillo es el de la pantalla y el botón
+const LOGO = await loadImage(readFileSync(new URL("../../datos/bees.png", import.meta.url)));
+const AMARILLO = "#ffff01";
 
 const f9 = v.frase(9);
 export const desde = f9.inicio;
@@ -39,7 +45,7 @@ function pantalla(p, t) {
   // la estrategia del mes, que brilla en «estrategia»
   const pe = k.pulso(t, Test + 0.15, 0.25);
   p.save(); k.brillo(p, 200, 150, 320, "255,214,90", 0.5 * pe);
-  k.redondo(p, 30, 126, 380, 50, 25); p.fillStyle = `rgba(255,214,0,${0.85 + 0.15 * pe})`; p.fill();
+  k.redondo(p, 30, 126, 470, 50, 25); p.fillStyle = `rgba(255,214,0,${0.85 + 0.15 * pe})`; p.fill();
   p.fillStyle = "#141414"; p.font = "800 26px Figtree"; p.fillText("Strategy of the month: Volume", 50, 152); p.restore();
   // las tarjetas
   const vuela = tr(t, Tcar + 0.05, Tcar + 0.42);
@@ -75,23 +81,28 @@ function pantalla(p, t) {
   const ap = k.pulso(t, Tcar + 0.05, 0.12);
   p.save(); p.translate(SW / 2, BY + BH / 2); p.scale(1 - 0.05 * ap, 1 - 0.05 * ap);
   k.brillo(p, 0, 0, 500, "255,214,90", 0.25 + 0.6 * ap);
-  k.redondo(p, -(SW - 60) / 2, -BH / 2, SW - 60, BH, 30); p.fillStyle = "#ffd400"; p.fill();
-  p.fillStyle = "#141414"; p.font = "900 40px Figtree"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillText("Load into BEES", 0, 2);
+  k.redondo(p, -(SW - 60) / 2, -BH / 2, SW - 60, BH, 30); p.fillStyle = AMARILLO; p.fill();
+  p.drawImage(LOGO, -(SW - 60) / 2 + 14, -BH / 2 + 10, BH - 20, BH - 20);
+  p.fillStyle = "#141414"; p.font = "900 40px Figtree"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillText("Load into BEES", 45, 2);
   p.restore();
   // «BEES»: cargadas
   const ub = tr(t, Tbees - 0.1, Tbees + 0.25);
   if (ub > 0) {
     p.save(); p.globalAlpha = su(ub);
-    p.fillStyle = "#ffd400"; p.fillRect(0, 0, SW, SH);
-    p.translate(SW / 2, SH * 0.42);
+    p.fillStyle = AMARILLO; p.fillRect(0, 0, SW, SH);
+    p.translate(SW / 2, SH * 0.4);
     const s = entra(tr(t, Tbees, Tbees + 0.45));
-    p.save(); p.scale(s, s);
-    p.beginPath(); p.arc(0, 0, 150, 0, Math.PI * 2); p.fillStyle = "#141414"; p.fill();
-    p.strokeStyle = "#ffd400"; p.lineWidth = 26; p.lineCap = "round"; p.lineJoin = "round";
-    p.beginPath(); p.moveTo(-62, 4); p.lineTo(-18, 50); p.lineTo(70, -48); p.stroke(); p.restore();
-    p.fillStyle = "#141414"; p.textAlign = "center"; p.textBaseline = "middle";
-    p.font = "900 120px Figtree"; p.fillText("BEES", 0, 290);
-    p.font = "800 40px Figtree"; p.fillText("3 promotions loaded", 0, 390);
+    p.save(); p.scale(s, s); p.drawImage(LOGO, -230, -230, 460, 460); p.restore();
+    // cargadas: la palomita verde y el texto
+    const c = entra(tr(t, Tbees + 0.25, Tbees + 0.55));
+    if (c > 0) {
+      p.save(); p.translate(0, 330); p.scale(c, c);
+      p.beginPath(); p.arc(-190, 0, 32, 0, Math.PI * 2); p.fillStyle = "#1fbf5a"; p.fill();
+      p.strokeStyle = "#fff"; p.lineWidth = 8; p.lineCap = "round"; p.lineJoin = "round";
+      p.beginPath(); p.moveTo(-203, 1); p.lineTo(-194, 11); p.lineTo(-176, -10); p.stroke();
+      p.fillStyle = "#141414"; p.textAlign = "left"; p.textBaseline = "middle"; p.font = "800 40px Figtree"; p.fillText("3 promotions loaded", -142, 2);
+      p.restore();
+    }
     p.restore();
   }
 }
