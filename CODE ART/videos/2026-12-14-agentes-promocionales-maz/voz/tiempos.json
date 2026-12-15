@@ -1,62 +1,62 @@
 {
-  "firma": "d06e9a5ba5ad",
-  "duracion": 74.88,
+  "firma": "72c24b690f0b",
+  "duracion": 74.48,
   "frases": [
     {
       "n": 1,
       "texto": "¿Sabías que, de cada cinco dólares que invertimos en promociones, uno se pierde?",
       "clave": "pierde",
       "inicio": 0,
-      "fin": 4.56
+      "fin": 4.96
     },
     {
       "n": 2,
       "texto": "Unos agentes de inteligencia artificial ya lo están rescatando.",
       "clave": "agentes",
-      "inicio": 5.2,
-      "fin": 8.24
+      "inicio": 5.28,
+      "fin": 8.72
     },
     {
       "n": 3,
       "texto": "En la zona se crean unos 1.200 millones de promociones al año.",
       "clave": "1.200",
-      "inicio": 8.88,
-      "fin": 12.72
+      "inicio": 9.04,
+      "fin": 12.92
     },
     {
       "n": 4,
       "texto": "Nadie puede revisar eso a mano.",
       "clave": "mano",
       "inicio": 13.2,
-      "fin": 14.72
+      "fin": 14.8
     },
     {
       "n": 5,
       "texto": "Por eso, cada día, apenas se actualizan las bases de datos en Brewdat 4.0, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.",
       "clave": "día",
       "inicio": 15.2,
-      "fin": 24.64
+      "fin": 24.8
     },
     {
       "n": 6,
       "texto": "Miden cada promoción con dos preguntas: ¿subió el volumen? ¿Devolvió la inversión?",
       "clave": "miden",
-      "inicio": 25.2,
+      "inicio": 25.04,
       "fin": 29.84
     },
     {
       "n": 7,
       "texto": "A las que no, no las borran: buscan otra de la misma estrategia que ya funcionó con clientes que compran parecido.",
       "clave": "funcionó",
-      "inicio": 30.4,
-      "fin": 36.84
+      "inicio": 30.32,
+      "fin": 36.64
     },
     {
       "n": 8,
       "texto": "Luego arman un resumen de cada regional y se lo mandan por correo al equipo de negocio.",
       "clave": "correo",
       "inicio": 37.12,
-      "fin": 41.92
+      "fin": 41.6
     },
     {
       "n": 9,
@@ -70,35 +70,35 @@
       "texto": "Y en el dashboard de promociones se ve cuánto mejora el país.",
       "clave": "dashboard",
       "inicio": 45.947,
-      "fin": 49.6
+      "fin": 49.32
     },
     {
       "n": 11,
       "texto": "Ya van dos pilotos productivos. En el de Colombia, el 74 % de la inversión que no funcionaba pasó a promociones que sí venden.",
       "clave": "74 %",
-      "inicio": 49.68,
-      "fin": 57.84
+      "inicio": 49.6,
+      "fin": 57.92
     },
     {
       "n": 12,
       "texto": "En el país, el 30 % de las promociones no funciona, y la meta es mejorar un 30 % de ellas.",
       "clave": "meta",
-      "inicio": 57.88,
-      "fin": 64.8
+      "inicio": 57.96,
+      "fin": 64.16
     },
     {
       "n": 13,
       "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",
       "clave": "datos",
-      "inicio": 64.88,
-      "fin": 70.4
+      "inicio": 64.72,
+      "fin": 69.92
     },
     {
       "n": 14,
       "texto": "Esto es PARETO, los agentes promocionales de MAZ.",
       "clave": "PARETO",
-      "inicio": 70.56,
-      "fin": 74.08
+      "inicio": 70.24,
+      "fin": 73.68
     }
   ],
   "palabras": [
@@ -125,7 +125,7 @@
     },
     {
       "texto": "cada",
-      "inicio": 1.12,
+      "inicio": 1.08,
       "fin": 1.28,
       "frase": 1,
       "clave": false
@@ -133,7 +133,7 @@
     {
       "texto": "cinco",
       "inicio": 1.44,
-      "fin": 1.76,
+      "fin": 1.68,
       "frase": 1,
       "clave": false
     },
@@ -154,160 +154,160 @@
     {
       "texto": "invertimos",
       "inicio": 2.4,
-      "fin": 2.72,
+      "fin": 2.8,
       "frase": 1,
       "clave": false
     },
     {
       "texto": "en",
-      "inicio": 2.8,
-      "fin": 2.84,
+      "inicio": 2.84,
+      "fin": 2.88,
       "frase": 1,
       "clave": false
     },
     {
       "texto": "promociones,",
-      "inicio": 2.88,
-      "fin": 3.76,
+      "inicio": 2.96,
+      "fin": 3.84,
       "frase": 1,
       "clave": false
     },
     {
       "texto": "uno",
-      "inicio": 3.88,
-      "fin": 4,
+      "inicio": 3.96,
+      "fin": 4.08,
       "frase": 1,
       "clave": false
     },
     {
       "texto": "se",
-      "inicio": 4.08,
+      "inicio": 4.12,
       "fin": 4.16,
       "frase": 1,
       "clave": false
     },
     {
       "texto": "pierde?",
-      "inicio": 4.2,
-      "fin": 4.56,
+      "inicio": 4.32,
+      "fin": 4.96,
       "frase": 1,
       "clave": true
     },
     {
       "texto": "Unos",
-      "inicio": 5.2,
-      "fin": 5.36,
+      "inicio": 5.28,
+      "fin": 5.52,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "agentes",
-      "inicio": 5.44,
-      "fin": 5.76,
+      "inicio": 5.68,
+      "fin": 5.92,
       "frase": 2,
       "clave": true
     },
     {
       "texto": "de",
-      "inicio": 5.8,
-      "fin": 5.84,
+      "inicio": 5.947,
+      "fin": 5.973,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "inteligencia",
-      "inicio": 5.92,
-      "fin": 6.32,
+      "inicio": 6,
+      "fin": 6.48,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "artificial",
-      "inicio": 6.4,
-      "fin": 6.96,
+      "inicio": 6.56,
+      "fin": 7.12,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "ya",
-      "inicio": 7.12,
-      "fin": 7.28,
+      "inicio": 7.28,
+      "fin": 7.44,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "lo",
-      "inicio": 7.32,
-      "fin": 7.36,
+      "inicio": 7.48,
+      "fin": 7.52,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "están",
-      "inicio": 7.44,
-      "fin": 7.6,
+      "inicio": 7.6,
+      "fin": 7.76,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "rescatando.",
-      "inicio": 7.68,
-      "fin": 8.24,
+      "inicio": 7.84,
+      "fin": 8.72,
       "frase": 2,
       "clave": false
     },
     {
       "texto": "En",
-      "inicio": 8.88,
-      "fin": 8.96,
+      "inicio": 9.04,
+      "fin": 9.12,
       "frase": 3,
       "clave": false
     },
     {
       "texto": "la",
-      "inicio": 9.04,
-      "fin": 9.08,
+      "inicio": 9.2,
+      "fin": 9.24,
       "frase": 3,
       "clave": false
     },
     {
       "texto": "zona",
-      "inicio": 9.12,
-      "fin": 9.36,
+      "inicio": 9.28,
+      "fin": 9.6,
       "frase": 3,
       "clave": false
     },
     {
       "texto": "se",
-      "inicio": 9.4,
-      "fin": 9.44,
-      "frase": 3,
-      "clave": false
-    },
-    {
-      "texto": "crean",
-      "inicio": 9.52,
+      "inicio": 9.68,
       "fin": 9.76,
       "frase": 3,
       "clave": false
     },
     {
-      "texto": "unos",
-      "inicio": 9.88,
+      "texto": "crean",
+      "inicio": 9.84,
       "fin": 10,
       "frase": 3,
       "clave": false
     },
     {
+      "texto": "unos",
+      "inicio": 10.12,
+      "fin": 10.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
       "texto": "1.200",
-      "inicio": 10.24,
-      "fin": 10.96,
+      "inicio": 10.4,
+      "fin": 11.12,
       "frase": 3,
       "clave": true
     },
     {
       "texto": "millones",
-      "inicio": 11.12,
+      "inicio": 11.2,
       "fin": 11.6,
       "frase": 3,
       "clave": false
@@ -336,7 +336,7 @@
     {
       "texto": "año.",
       "inicio": 12.44,
-      "fin": 12.72,
+      "fin": 12.92,
       "frase": 3,
       "clave": false
     },
@@ -350,13 +350,13 @@
     {
       "texto": "puede",
       "inicio": 13.6,
-      "fin": 13.76,
+      "fin": 13.84,
       "frase": 4,
       "clave": false
     },
     {
       "texto": "revisar",
-      "inicio": 13.84,
+      "inicio": 13.88,
       "fin": 14.16,
       "frase": 4,
       "clave": false
@@ -370,15 +370,15 @@
     },
     {
       "texto": "a",
-      "inicio": 14.36,
-      "fin": 14.4,
+      "inicio": 14.4,
+      "fin": 14.44,
       "frase": 4,
       "clave": false
     },
     {
       "texto": "mano.",
       "inicio": 14.48,
-      "fin": 14.72,
+      "fin": 14.8,
       "frase": 4,
       "clave": true
     },
@@ -392,153 +392,153 @@
     {
       "texto": "eso,",
       "inicio": 15.36,
-      "fin": 15.76,
+      "fin": 15.84,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "cada",
-      "inicio": 15.8,
-      "fin": 16,
+      "inicio": 15.88,
+      "fin": 16.08,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "día,",
-      "inicio": 16.08,
-      "fin": 16.56,
+      "inicio": 16.16,
+      "fin": 16.64,
       "frase": 5,
       "clave": true
     },
     {
       "texto": "apenas",
-      "inicio": 16.68,
-      "fin": 16.96,
-      "frase": 5,
-      "clave": false
-    },
-    {
-      "texto": "se",
-      "inicio": 17.04,
+      "inicio": 16.76,
       "fin": 17.12,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "actualizan",
-      "inicio": 17.2,
-      "fin": 17.52,
+      "texto": "se",
+      "inicio": 17.16,
+      "fin": 17.2,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "las",
-      "inicio": 17.56,
+      "texto": "actualizan",
+      "inicio": 17.32,
       "fin": 17.6,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "bases",
+      "texto": "las",
       "inicio": 17.68,
-      "fin": 17.92,
+      "fin": 17.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "bases",
+      "inicio": 17.84,
+      "fin": 18.08,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 17.96,
-      "fin": 18,
+      "inicio": 18.12,
+      "fin": 18.16,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "datos",
-      "inicio": 18.16,
-      "fin": 18.32,
-      "frase": 5,
-      "clave": false
-    },
-    {
-      "texto": "en",
-      "inicio": 18.4,
+      "inicio": 18.32,
       "fin": 18.48,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "Brewdat",
+      "texto": "en",
       "inicio": 18.56,
-      "fin": 19.545,
+      "fin": 18.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Brewdat",
+      "inicio": 18.72,
+      "fin": 19.705,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "4.0,",
-      "inicio": 19.545,
-      "fin": 20.16,
-      "frase": 5,
-      "clave": false
-    },
-    {
-      "texto": "los",
-      "inicio": 20.24,
+      "inicio": 19.705,
       "fin": 20.32,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "agentes",
+      "texto": "los",
       "inicio": 20.4,
-      "fin": 20.72,
+      "fin": 20.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "agentes",
+      "inicio": 20.56,
+      "fin": 20.88,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "se",
-      "inicio": 20.76,
-      "fin": 20.8,
-      "frase": 5,
-      "clave": false
-    },
-    {
-      "texto": "ponen",
-      "inicio": 20.88,
+      "inicio": 20.96,
       "fin": 21.04,
       "frase": 5,
       "clave": false
     },
     {
-      "texto": "a",
+      "texto": "ponen",
       "inicio": 21.12,
-      "fin": 21.16,
+      "fin": 21.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 21.32,
+      "fin": 21.36,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "trabajar",
-      "inicio": 21.2,
-      "fin": 21.6,
+      "inicio": 21.44,
+      "fin": 21.84,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "dentro",
-      "inicio": 21.72,
-      "fin": 21.92,
+      "inicio": 21.96,
+      "fin": 22.16,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 22,
-      "fin": 22.08,
+      "inicio": 22.2,
+      "fin": 22.24,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "CrewAI,",
-      "inicio": 22.16,
+      "inicio": 22.4,
       "fin": 23.36,
       "frase": 5,
       "clave": false
@@ -574,98 +574,98 @@
     {
       "texto": "ASIMOV.",
       "inicio": 24.16,
-      "fin": 24.64,
+      "fin": 24.8,
       "frase": 5,
       "clave": false
     },
     {
       "texto": "Miden",
-      "inicio": 25.2,
-      "fin": 25.52,
+      "inicio": 25.04,
+      "fin": 25.36,
       "frase": 6,
       "clave": true
     },
     {
       "texto": "cada",
-      "inicio": 25.6,
-      "fin": 25.76,
+      "inicio": 25.44,
+      "fin": 25.6,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "promoción",
-      "inicio": 25.84,
-      "fin": 26.32,
+      "inicio": 25.68,
+      "fin": 26.16,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "con",
-      "inicio": 26.4,
-      "fin": 26.56,
+      "inicio": 26.24,
+      "fin": 26.4,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "dos",
-      "inicio": 26.64,
-      "fin": 26.72,
+      "inicio": 26.48,
+      "fin": 26.56,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "preguntas:",
-      "inicio": 26.8,
-      "fin": 27.56,
+      "inicio": 26.64,
+      "fin": 27.28,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "¿subió",
-      "inicio": 27.76,
-      "fin": 28,
+      "inicio": 27.6,
+      "fin": 27.88,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "el",
-      "inicio": 28.04,
-      "fin": 28.08,
+      "inicio": 27.92,
+      "fin": 27.96,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "volumen?",
-      "inicio": 28.12,
-      "fin": 28.56,
+      "inicio": 28,
+      "fin": 28.6,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "¿Devolvió",
-      "inicio": 28.88,
-      "fin": 29.24,
+      "inicio": 28.8,
+      "fin": 29.2,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "la",
-      "inicio": 29.28,
-      "fin": 29.32,
+      "inicio": 29.24,
+      "fin": 29.28,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "inversión?",
-      "inicio": 29.36,
+      "inicio": 29.32,
       "fin": 29.84,
       "frase": 6,
       "clave": false
     },
     {
       "texto": "A",
-      "inicio": 30.4,
-      "fin": 30.44,
+      "inicio": 30.32,
+      "fin": 30.4,
       "frase": 7,
       "clave": false
     },
@@ -686,7 +686,7 @@
     {
       "texto": "no,",
       "inicio": 30.8,
-      "fin": 31.12,
+      "fin": 31.2,
       "frase": 7,
       "clave": false
     },
@@ -714,41 +714,41 @@
     {
       "texto": "buscan",
       "inicio": 32.32,
-      "fin": 32.72,
+      "fin": 32.64,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "otra",
-      "inicio": 32.8,
-      "fin": 33.04,
+      "inicio": 32.72,
+      "fin": 32.96,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 33.12,
-      "fin": 33.16,
+      "inicio": 33.04,
+      "fin": 33.12,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "la",
-      "inicio": 33.2,
-      "fin": 33.28,
+      "inicio": 33.16,
+      "fin": 33.2,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "misma",
       "inicio": 33.36,
-      "fin": 33.6,
+      "fin": 33.52,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "estrategia",
-      "inicio": 33.72,
+      "inicio": 33.6,
       "fin": 34.16,
       "frase": 7,
       "clave": false
@@ -763,13 +763,13 @@
     {
       "texto": "ya",
       "inicio": 34.4,
-      "fin": 34.56,
+      "fin": 34.48,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "funcionó",
-      "inicio": 34.64,
+      "inicio": 34.56,
       "fin": 35.04,
       "frase": 7,
       "clave": true
@@ -783,7 +783,7 @@
     },
     {
       "texto": "clientes",
-      "inicio": 35.4,
+      "inicio": 35.28,
       "fin": 35.6,
       "frase": 7,
       "clave": false
@@ -804,127 +804,127 @@
     },
     {
       "texto": "parecido.",
-      "inicio": 36.16,
-      "fin": 36.84,
+      "inicio": 36.2,
+      "fin": 36.64,
       "frase": 7,
       "clave": false
     },
     {
       "texto": "Luego",
       "inicio": 37.12,
-      "fin": 37.44,
+      "fin": 37.52,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "arman",
-      "inicio": 37.52,
+      "inicio": 37.6,
       "fin": 37.84,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "un",
-      "inicio": 37.88,
-      "fin": 37.92,
+      "inicio": 37.92,
+      "fin": 38,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "resumen",
-      "inicio": 38.04,
-      "fin": 38.32,
+      "inicio": 38.08,
+      "fin": 38.4,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 38.4,
+      "inicio": 38.48,
       "fin": 38.56,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "cada",
-      "inicio": 38.613,
-      "fin": 38.72,
+      "inicio": 38.64,
+      "fin": 38.8,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "regional",
-      "inicio": 38.8,
-      "fin": 39.28,
+      "inicio": 38.88,
+      "fin": 39.36,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "y",
-      "inicio": 39.36,
-      "fin": 39.44,
-      "frase": 8,
-      "clave": false
-    },
-    {
-      "texto": "se",
-      "inicio": 39.48,
+      "inicio": 39.44,
       "fin": 39.52,
       "frase": 8,
       "clave": false
     },
     {
+      "texto": "se",
+      "inicio": 39.56,
+      "fin": 39.6,
+      "frase": 8,
+      "clave": false
+    },
+    {
       "texto": "lo",
-      "inicio": 39.6,
-      "fin": 39.64,
+      "inicio": 39.64,
+      "fin": 39.68,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "mandan",
-      "inicio": 39.68,
-      "fin": 39.92,
+      "inicio": 39.76,
+      "fin": 40,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "por",
-      "inicio": 40,
-      "fin": 40.08,
+      "inicio": 40.08,
+      "fin": 40.16,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "correo",
-      "inicio": 40.16,
-      "fin": 40.48,
+      "inicio": 40.24,
+      "fin": 40.56,
       "frase": 8,
       "clave": true
     },
     {
       "texto": "al",
-      "inicio": 40.52,
-      "fin": 40.56,
+      "inicio": 40.6,
+      "fin": 40.64,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "equipo",
-      "inicio": 40.64,
-      "fin": 40.88,
+      "inicio": 40.72,
+      "fin": 40.96,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 40.96,
-      "fin": 41,
+      "inicio": 41.04,
+      "fin": 41.12,
       "frase": 8,
       "clave": false
     },
     {
       "texto": "negocio.",
-      "inicio": 41.04,
-      "fin": 41.92,
+      "inicio": 41.2,
+      "fin": 41.6,
       "frase": 8,
       "clave": false
     },
@@ -986,7 +986,7 @@
     },
     {
       "texto": "estrategia",
-      "inicio": 43.64,
+      "inicio": 43.6,
       "fin": 44,
       "frase": 9,
       "clave": false
@@ -1015,27 +1015,27 @@
     {
       "texto": "las",
       "inicio": 44.64,
-      "fin": 44.72,
+      "fin": 44.8,
       "frase": 9,
       "clave": false
     },
     {
       "texto": "carga",
-      "inicio": 44.8,
+      "inicio": 44.84,
       "fin": 45.04,
       "frase": 9,
       "clave": false
     },
     {
       "texto": "en",
-      "inicio": 45.08,
-      "fin": 45.12,
+      "inicio": 45.12,
+      "fin": 45.2,
       "frase": 9,
       "clave": false
     },
     {
       "texto": "BEES.",
-      "inicio": 45.2,
+      "inicio": 45.24,
       "fin": 45.92,
       "frase": 9,
       "clave": true
@@ -1113,34 +1113,34 @@
     {
       "texto": "el",
       "inicio": 48.56,
-      "fin": 48.64,
+      "fin": 48.6,
       "frase": 10,
       "clave": false
     },
     {
       "texto": "país.",
-      "inicio": 48.72,
-      "fin": 49.6,
+      "inicio": 48.64,
+      "fin": 49.32,
       "frase": 10,
       "clave": false
     },
     {
       "texto": "Ya",
-      "inicio": 49.68,
-      "fin": 49.76,
+      "inicio": 49.6,
+      "fin": 49.68,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "van",
-      "inicio": 49.88,
-      "fin": 50,
+      "inicio": 49.76,
+      "fin": 49.84,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "dos",
-      "inicio": 50.08,
+      "inicio": 50,
       "fin": 50.16,
       "frase": 11,
       "clave": false
@@ -1155,27 +1155,27 @@
     {
       "texto": "productivos.",
       "inicio": 50.64,
-      "fin": 51.6,
+      "fin": 51.48,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "En",
-      "inicio": 51.64,
-      "fin": 51.68,
+      "inicio": 51.68,
+      "fin": 51.76,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "el",
-      "inicio": 51.76,
-      "fin": 51.8,
+      "inicio": 51.8,
+      "fin": 51.84,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 51.84,
+      "inicio": 51.88,
       "fin": 51.92,
       "frase": 11,
       "clave": false
@@ -1183,13 +1183,13 @@
     {
       "texto": "Colombia,",
       "inicio": 52,
-      "fin": 52.48,
+      "fin": 52.56,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "el",
-      "inicio": 52.56,
+      "inicio": 52.6,
       "fin": 52.64,
       "frase": 11,
       "clave": false
@@ -1225,7 +1225,7 @@
     {
       "texto": "que",
       "inicio": 54.64,
-      "fin": 54.72,
+      "fin": 54.8,
       "frase": 11,
       "clave": false
     },
@@ -1238,63 +1238,63 @@
     },
     {
       "texto": "funcionaba",
-      "inicio": 55.08,
+      "inicio": 55.04,
       "fin": 55.6,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "pasó",
-      "inicio": 55.68,
-      "fin": 55.867,
+      "inicio": 55.76,
+      "fin": 55.96,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "a",
-      "inicio": 55.893,
-      "fin": 55.92,
+      "inicio": 56,
+      "fin": 56.04,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "promociones",
-      "inicio": 56,
-      "fin": 56.56,
-      "frase": 11,
-      "clave": false
-    },
-    {
-      "texto": "que",
-      "inicio": 56.6,
+      "inicio": 56.08,
       "fin": 56.64,
       "frase": 11,
       "clave": false
     },
     {
+      "texto": "que",
+      "inicio": 56.72,
+      "fin": 56.8,
+      "frase": 11,
+      "clave": false
+    },
+    {
       "texto": "sí",
-      "inicio": 56.8,
-      "fin": 56.88,
+      "inicio": 56.88,
+      "fin": 57.04,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "venden.",
-      "inicio": 56.96,
-      "fin": 57.84,
+      "inicio": 57.08,
+      "fin": 57.92,
       "frase": 11,
       "clave": false
     },
     {
       "texto": "En",
-      "inicio": 57.88,
-      "fin": 57.92,
+      "inicio": 57.96,
+      "fin": 58,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "el",
-      "inicio": 58,
+      "inicio": 58.04,
       "fin": 58.08,
       "frase": 12,
       "clave": false
@@ -1308,267 +1308,267 @@
     },
     {
       "texto": "el",
-      "inicio": 58.76,
-      "fin": 58.88,
+      "inicio": 58.68,
+      "fin": 58.72,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "30",
-      "inicio": 58.92,
-      "fin": 59.6,
+      "inicio": 58.88,
+      "fin": 59.52,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 59.64,
-      "fin": 59.68,
+      "inicio": 59.6,
+      "fin": 59.64,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "las",
-      "inicio": 59.76,
-      "fin": 59.84,
+      "inicio": 59.68,
+      "fin": 59.76,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "promociones",
-      "inicio": 59.92,
-      "fin": 60.48,
+      "inicio": 59.84,
+      "fin": 60.4,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "no",
-      "inicio": 60.64,
-      "fin": 60.72,
+      "inicio": 60.48,
+      "fin": 60.56,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "funciona,",
-      "inicio": 60.8,
+      "inicio": 60.64,
+      "fin": 61.44,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 61.48,
       "fin": 61.52,
       "frase": 12,
       "clave": false
     },
     {
-      "texto": "y",
-      "inicio": 61.6,
-      "fin": 61.64,
-      "frase": 12,
-      "clave": false
-    },
-    {
       "texto": "la",
-      "inicio": 61.68,
-      "fin": 61.76,
+      "inicio": 61.56,
+      "fin": 61.6,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "meta",
-      "inicio": 61.84,
-      "fin": 62.16,
+      "inicio": 61.68,
+      "fin": 62,
       "frase": 12,
       "clave": true
     },
     {
       "texto": "es",
-      "inicio": 62.2,
-      "fin": 62.24,
+      "inicio": 62.08,
+      "fin": 62.16,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "mejorar",
-      "inicio": 62.32,
-      "fin": 62.64,
+      "inicio": 62.24,
+      "fin": 62.56,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "un",
-      "inicio": 62.76,
-      "fin": 62.88,
+      "inicio": 62.6,
+      "fin": 62.64,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "30",
-      "inicio": 62.96,
+      "inicio": 62.8,
+      "fin": 63.52,
+      "frase": 12,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 63.6,
       "fin": 63.68,
       "frase": 12,
       "clave": false
     },
     {
-      "texto": "de",
-      "inicio": 63.76,
-      "fin": 63.84,
-      "frase": 12,
-      "clave": false
-    },
-    {
       "texto": "ellas.",
-      "inicio": 63.92,
-      "fin": 64.8,
+      "inicio": 63.76,
+      "fin": 64.16,
       "frase": 12,
       "clave": false
     },
     {
       "texto": "Imagínense",
-      "inicio": 64.88,
-      "fin": 65.44,
+      "inicio": 64.72,
+      "fin": 65.28,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "si",
-      "inicio": 65.56,
-      "fin": 65.68,
+      "inicio": 65.36,
+      "fin": 65.44,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "todas",
-      "inicio": 65.76,
-      "fin": 66,
+      "inicio": 65.6,
+      "fin": 65.84,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "nuestras",
-      "inicio": 66.04,
-      "fin": 66.32,
+      "inicio": 65.92,
+      "fin": 66.16,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "decisiones",
-      "inicio": 66.56,
-      "fin": 66.88,
+      "inicio": 66.24,
+      "fin": 66.8,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "las",
-      "inicio": 66.96,
-      "fin": 67.04,
+      "inicio": 66.88,
+      "fin": 66.96,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "tomáramos",
-      "inicio": 67.12,
-      "fin": 67.52,
+      "inicio": 67.04,
+      "fin": 67.44,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "con",
-      "inicio": 67.6,
-      "fin": 67.68,
+      "inicio": 67.48,
+      "fin": 67.52,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "datos",
-      "inicio": 67.84,
-      "fin": 68,
+      "inicio": 67.6,
+      "fin": 67.84,
       "frase": 13,
       "clave": true
     },
     {
       "texto": "reales,",
-      "inicio": 68.08,
-      "fin": 68.8,
+      "inicio": 67.92,
+      "fin": 68.64,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "y",
-      "inicio": 68.88,
-      "fin": 68.96,
+      "inicio": 68.72,
+      "fin": 68.76,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "no",
-      "inicio": 69,
-      "fin": 69.04,
+      "inicio": 68.8,
+      "fin": 68.88,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "por",
-      "inicio": 69.12,
-      "fin": 69.2,
+      "inicio": 68.96,
+      "fin": 69.04,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "intuición.",
-      "inicio": 69.28,
-      "fin": 70.4,
+      "inicio": 69.12,
+      "fin": 69.92,
       "frase": 13,
       "clave": false
     },
     {
       "texto": "Esto",
-      "inicio": 70.56,
-      "fin": 70.88,
+      "inicio": 70.24,
+      "fin": 70.56,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "es",
-      "inicio": 70.96,
-      "fin": 71.04,
+      "inicio": 70.72,
+      "fin": 70.8,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "PARETO,",
-      "inicio": 71.12,
-      "fin": 71.84,
+      "inicio": 70.88,
+      "fin": 71.6,
       "frase": 14,
       "clave": true
     },
     {
       "texto": "los",
-      "inicio": 71.92,
-      "fin": 72,
+      "inicio": 71.68,
+      "fin": 71.76,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "agentes",
-      "inicio": 72.08,
-      "fin": 72.48,
+      "inicio": 71.84,
+      "fin": 72.16,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "promocionales",
-      "inicio": 72.56,
-      "fin": 73.2,
+      "inicio": 72.24,
+      "fin": 72.88,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "de",
-      "inicio": 73.28,
-      "fin": 73.36,
+      "inicio": 72.92,
+      "fin": 72.96,
       "frase": 14,
       "clave": false
     },
     {
       "texto": "MAZ.",
-      "inicio": 73.44,
-      "fin": 74.08,
+      "inicio": 73.04,
+      "fin": 73.68,
       "frase": 14,
       "clave": false
     }
