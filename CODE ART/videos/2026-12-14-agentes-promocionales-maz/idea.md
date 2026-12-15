@@ -16,7 +16,8 @@ Fuente de todo: el creador (proyecto interno, 2026-12-14). No hay fuente públic
   - Confirmado: es de toda la zona.
 - **Lo sorprendente:** en el piloto de Colombia se transformó el 74 % de la inversión que no generaba valor en
   promociones funcionales.
-  - Cuidado: es del piloto de Colombia, no de toda la zona. «Casi tres de cada cuatro» = 74 %.
+  - Cuidado: es de la inversión del piloto, no de todo Colombia ni de la zona («se vio potencial en el piloto», creador, 2026-12-15).
+- **La meta en el país:** el 30 % de las promociones no sirven; la meta es mejorar un 30 % de ellas, el «30 % del 30 %» (creador, 2026-12-15).
 - **Estado:** el proyecto ya está funcionando; se han hecho dos pilotos productivos.
 - **Por qué hace falta:** en la zona se crean alrededor de 1.200 millones de promociones al año; analizarlas a mano es
   insostenible.

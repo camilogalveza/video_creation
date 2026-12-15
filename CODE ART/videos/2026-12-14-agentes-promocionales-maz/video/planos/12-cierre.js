@@ -9,7 +9,7 @@ import { v } from "#voz";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
 import { boveda, moneda } from "../mundo.js";
 
-const f12 = v.frase(12);
+const f12 = v.frase(13);
 export const desde = f12.inicio;
 export const entrada = "corte";
 

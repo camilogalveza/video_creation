@@ -25,7 +25,7 @@
     {
       "texto": "Por eso, cada día, apenas se actualizan las bases de datos en Brewdat 4.0, los agentes se ponen a trabajar dentro de CrewAI, con el gobierno de ASIMOV.",
       "clave": "día",
-      "dicho": "Por eso, cada día, apenas se actualizan las bases de datos en Bru dat cuatro punto cero, los agentes se ponen a trabajar dentro de Cru ei ai, con el gobierno de Asímov."
+      "dicho": "Por eso, cada día, apenas se actualizan las bases de datos en Bru dat cuatro punto cero, los agentes se ponen a trabajar dentro de Crú-éi-ái, con el gobierno de Asímov."
     },
     {
       "texto": "Miden cada promoción con dos preguntas: ¿subió el volumen? ¿Devolvió la inversión?",
@@ -50,9 +50,14 @@
       "dicho": "Y en el dáshbord de promociones se ve cuánto mejora el país."
     },
     {
-      "texto": "Ya van dos pilotos productivos, y en Colombia el 74 % de lo que se perdía hoy está en promociones que sí venden.",
+      "texto": "Ya van dos pilotos productivos. En el de Colombia, el 74 % de la inversión que no funcionaba pasó a promociones que sí venden.",
       "clave": "74 %",
-      "dicho": "Ya van dos pilotos productivos, y en Colombia el setenta y cuatro por ciento de lo que se perdía hoy está en promociones que sí venden."
+      "dicho": "Ya van dos pilotos productivos. En el de Colombia, el setenta y cuatro por ciento de la inversión que no funcionaba pasó a promociones que sí venden."
+    },
+    {
+      "texto": "En el país, el 30 % de las promociones no funciona, y la meta es mejorar un 30 % de ellas.",
+      "clave": "meta",
+      "dicho": "En el país, el treinta por ciento de las promociones no funciona, y la meta es mejorar un treinta por ciento de ellas."
     },
     {
       "texto": "Imagínense si todas nuestras decisiones las tomáramos con datos reales, y no por intuición.",

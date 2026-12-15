@@ -222,3 +222,30 @@ export function escudo(g, x, y, h, al = 1, brilla = 0) {
   g.strokeStyle = "#ffffff"; g.beginPath(); g.moveTo(-w * 0.2, h * 0.02); g.lineTo(-w * 0.03, h * 0.17); g.lineTo(w * 0.24, -h * 0.14); g.stroke();
   g.restore();
 }
+
+// ---------------------------------------------------------------- monedas que llenan una forma
+// rejilla(dentro, semilla): monedas en rejilla hexagonal dentro de una forma (dentro(x, y) → sí o no), de abajo arriba.
+export function rejilla(dentro, semilla = 1, R = 23, DX = 50, DY = 43) {
+  const az = k.azar(semilla), M = [];
+  for (let fy = 0, y = 1900; y > 300; y -= DY, fy++)
+    for (let x = 60 + (fy % 2) * DX / 2; x < 1040; x += DX) if (dentro(x, y)) M.push({ x: x + (az() - 0.5) * 6, y: y + (az() - 0.5) * 6, r: R * (0.9 + az() * 0.2), d: az() });
+  return M;
+}
+// las dos monedas (gris y dorada), dibujadas una vez
+let SPRM = null;
+export function spritesMoneda() {
+  return SPRM ??= [1, 0].map((gris) => { const l = k.lienzo(80, 80); moneda(l.getContext("2d"), 40, 40, 30, 0, 0, gris, 0); return l; });
+}
+// una moneda de la rejilla: dorada (de 0 gris a 1 oro, volteándose), de tamaño ap
+export function monedita(g, m, oro, ap = 1) {
+  if (ap <= 0) return;
+  const sp = spritesMoneda(), sx = Math.abs(Math.cos(oro * Math.PI)), img = oro > 0.5 ? sp[1] : sp[0], r = m.r * ap, A = g.globalAlpha;
+  g.save(); g.translate(m.x, m.y); g.scale(Math.max(0.06, sx), 1); g.globalAlpha = A * (oro > 0.5 ? 1 : 0.85);
+  g.drawImage(img, -r * 4 / 3, -r * 4 / 3, r * 8 / 3, r * 8 / 3); g.restore();
+}
+// un punto dentro de un polígono [[x, y], …]
+export const enPoligono = (P) => (x, y) => {
+  let d = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d; }
+  return d;
+};
