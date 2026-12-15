@@ -14,7 +14,7 @@ export const desde = f10.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f10.inicio, Tdas = f10.t("dashboard"), Tpro = f10.t("promociones"), Tmej = f10.t("mejora"), Tfin = f10.fin;
+const Ti = f10.inicio, Tdas = f10.t("dashboard"), Tpro = f10.t("shows"), Tmej = f10.t("improves"), Tfin = f10.fin;
 const W = 960, H = 810, MX = 540, MY = 1120;
 const ALTO = [0.24, 0.3, 0.28, 0.45, 0.62, 0.86]; // las barras, de menos a más
 const VOL = [0.18, 0.22, 0.26, 0.4, 0.55, 0.74];
@@ -28,11 +28,11 @@ function pantalla(p, t) {
   // la barra de arriba
   p.fillStyle = "#141b28"; p.fillRect(0, 0, W, 96);
   p.fillStyle = "#ffffff"; p.font = "800 40px Figtree"; p.textAlign = "left"; p.textBaseline = "middle";
-  p.fillText("Dashboard de promociones", 36, 50);
+  p.fillText("Promotions dashboard", 36, 50);
   k.redondo(p, W - 210, 26, 176, 48, 24); p.fillStyle = "#ffd400"; p.fill();
   p.fillStyle = "#141414"; p.font = "800 26px Figtree"; p.textAlign = "center"; p.fillText("Colombia", W - 122, 51);
   // dos fichas: ROI y volumen, con su flecha
-  [["ROI promocional", "255,214,90"], ["Uplift de volumen", "90,220,255"]].forEach(([tx, c], i) => {
+  [["Promotional ROI", "255,214,90"], ["Volume uplift", "90,220,255"]].forEach(([tx, c], i) => {
     const x = 36 + i * 452, y = 124;
     k.redondo(p, x, y, 432, 120, 18); p.fillStyle = "#141b28"; p.fill();
     p.fillStyle = `rgb(${c})`; p.fillRect(x, y + 20, 6, 80);
@@ -47,7 +47,7 @@ function pantalla(p, t) {
     p.stroke();
   });
   // el gráfico
-  p.fillStyle = "#8a95a6"; p.font = "700 28px Figtree"; p.textAlign = "left"; p.fillText("ROI por mes", 36, 300);
+  p.fillStyle = "#8a95a6"; p.font = "700 28px Figtree"; p.textAlign = "left"; p.fillText("ROI by month", 36, 300);
   p.strokeStyle = "rgba(255,255,255,0.08)"; p.lineWidth = 2;
   for (let j = 0; j < 4; j++) { const yy = BASE - j * 120; p.beginPath(); p.moveTo(40, yy); p.lineTo(W - 40, yy); p.stroke(); }
   const brilla = su(tr(t, Tmej - 0.1, Tmej + 0.3));
@@ -67,7 +67,7 @@ function pantalla(p, t) {
   // la leyenda
   p.font = "700 26px Figtree"; p.textAlign = "left";
   p.fillStyle = "#ffd45a"; p.fillRect(40, 748, 26, 26); p.fillStyle = "#c9d2e0"; p.fillText("ROI", 78, 762);
-  p.fillStyle = "#5adcff"; p.fillRect(190, 758, 40, 6); p.fillStyle = "#c9d2e0"; p.fillText("Uplift de volumen", 242, 762);
+  p.fillStyle = "#5adcff"; p.fillRect(190, 758, 40, 6); p.fillStyle = "#c9d2e0"; p.fillText("Volume uplift", 242, 762);
   p.restore();
   k.brillo(p, W / 2, H / 2, 1100, "cian", 0.4 * k.pulso(t, Tdas, 0.1));
 }

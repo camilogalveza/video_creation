@@ -14,9 +14,9 @@ export const desde = f9.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f9.inicio, Tesc = f9.t("escoge"), Test = f9.t("estrategia"), Tcar = f9.t("carga"), Tbees = f9.t("bees"), Tfin = f9.fin;
+const Ti = f9.inicio, Tesc = f9.t("picks"), Test = f9.t("strategy"), Tcar = f9.t("loads"), Tbees = f9.t("bees"), Tfin = f9.fin;
 
-const TARJ = [["Costeña Bacana", "Volumen"], ["Pony Malta", "Trade"], ["Corona", "Volumen"], ["Águila", "Volumen"], ["Poker", "Trade"]];
+const TARJ = [["Costeña Bacana", "Volume"], ["Pony Malta", "Trade"], ["Corona", "Volume"], ["Águila", "Volume"], ["Poker", "Trade"]];
 const Y0 = 220, PASO = 168, TH = 150, BY = 1090, BH = 120;
 const cy = (i) => Y0 + i * PASO + TH / 2;
 // cuándo marca cada una el pulgar (las de «Volumen»)
@@ -35,12 +35,12 @@ function pantalla(p, t) {
   // la cabecera
   p.fillStyle = "#121620"; p.fillRect(0, 0, SW, 200);
   p.fillStyle = "#fff"; p.font = "800 38px Figtree"; p.textAlign = "left"; p.textBaseline = "middle";
-  p.fillText("Recomendaciones", 34, 92);
+  p.fillText("Recommendations", 34, 92);
   // la estrategia del mes, que brilla en «estrategia»
   const pe = k.pulso(t, Test + 0.15, 0.25);
   p.save(); k.brillo(p, 200, 150, 320, "255,214,90", 0.5 * pe);
   k.redondo(p, 30, 126, 380, 50, 25); p.fillStyle = `rgba(255,214,0,${0.85 + 0.15 * pe})`; p.fill();
-  p.fillStyle = "#141414"; p.font = "800 26px Figtree"; p.fillText("Estrategia del mes: Volumen", 50, 152); p.restore();
+  p.fillStyle = "#141414"; p.font = "800 26px Figtree"; p.fillText("Strategy of the month: Volume", 50, 152); p.restore();
   // las tarjetas
   const vuela = tr(t, Tcar + 0.05, Tcar + 0.42);
   TARJ.forEach(([marca, estr], i) => {
@@ -58,8 +58,8 @@ function pantalla(p, t) {
     etiquetaPromo(p, 80, TH / 2, 110, -0.12, "%", "verde");
     p.fillStyle = "#121a26"; p.font = "800 36px Figtree"; p.textAlign = "left"; p.textBaseline = "middle";
     p.fillText(marca, 160, TH / 2 - 22);
-    p.fillStyle = estr === "Volumen" ? "#1e8f4e" : "#6a7587"; p.font = "700 28px Figtree";
-    p.fillText(`Estrategia: ${estr}`, 160, TH / 2 + 24);
+    p.fillStyle = estr === "Volume" ? "#1e8f4e" : "#6a7587"; p.font = "700 28px Figtree";
+    p.fillText(`Strategy: ${estr}`, 160, TH / 2 + 24);
     // la casilla
     const cx = SW - 48 - 66, ccy = TH / 2;
     p.beginPath(); p.arc(cx, ccy, 30, 0, Math.PI * 2); p.lineWidth = 4; p.strokeStyle = "#b8c0cc"; p.stroke();
@@ -76,7 +76,7 @@ function pantalla(p, t) {
   p.save(); p.translate(SW / 2, BY + BH / 2); p.scale(1 - 0.05 * ap, 1 - 0.05 * ap);
   k.brillo(p, 0, 0, 500, "255,214,90", 0.25 + 0.6 * ap);
   k.redondo(p, -(SW - 60) / 2, -BH / 2, SW - 60, BH, 30); p.fillStyle = "#ffd400"; p.fill();
-  p.fillStyle = "#141414"; p.font = "900 40px Figtree"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillText("Cargar en BEES", 0, 2);
+  p.fillStyle = "#141414"; p.font = "900 40px Figtree"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillText("Load into BEES", 0, 2);
   p.restore();
   // «BEES»: cargadas
   const ub = tr(t, Tbees - 0.1, Tbees + 0.25);
@@ -91,7 +91,7 @@ function pantalla(p, t) {
     p.beginPath(); p.moveTo(-62, 4); p.lineTo(-18, 50); p.lineTo(70, -48); p.stroke(); p.restore();
     p.fillStyle = "#141414"; p.textAlign = "center"; p.textBaseline = "middle";
     p.font = "900 120px Figtree"; p.fillText("BEES", 0, 290);
-    p.font = "800 40px Figtree"; p.fillText("3 promociones cargadas", 0, 390);
+    p.font = "800 40px Figtree"; p.fillText("3 promotions loaded", 0, 390);
     p.restore();
   }
 }

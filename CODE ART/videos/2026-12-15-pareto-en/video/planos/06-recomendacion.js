@@ -16,11 +16,11 @@ const KPI201 = await loadImage(readFileSync(new URL("../../datos/kpi-201.png", i
 const KPIROI = await loadImage(readFileSync(new URL("../../datos/kpi-roi.png", import.meta.url)));
 
 const f7 = v.frase(7);
-export const desde = f7.t("buscan");
+export const desde = f7.t("find");
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Tb = f7.t("buscan"), Test = f7.t("estrategia"), Tfun = f7.t("funciono"), Tcli = f7.t("clientes"), Tfin = f7.fin;
+const Tb = f7.t("find"), Test = f7.t("strategy"), Tfun = f7.t("worked"), Tcli = f7.t("customers"), Tfin = f7.fin;
 const W = 960, H = 810, MX = 540, MY = 1120;
 
 function pantalla(p, t) {
@@ -70,7 +70,7 @@ export function dibuja(g, t) {
   tarjeta(g, KPI201, 540, 760, 900, u1, Math.min(1, u1 * 3));
   tarjeta(g, KPIROI, 540, 1040, 900, u2, Math.min(1, u2 * 3));
   // «compran parecido»: el 0,39 se enciende y sube una flecha verde a su lado
-  const Tcomp = f7.t("compran"), en = su(tr(t, Tcomp - 0.1, Tcomp + 0.4));
+  const Tcomp = f7.t("buy"), en = su(tr(t, Tcomp - 0.1, Tcomp + 0.4));
   if (en > 0) {
     k.brillo(g, 515, 1078, 420, "255,214,90", 0.55 * en + 0.35 * k.pulso(t, Tcomp + 0.2, 0.2));
     const fy = mez(1150, 1060, entra(tr(t, Tcomp, Tcomp + 0.6)));

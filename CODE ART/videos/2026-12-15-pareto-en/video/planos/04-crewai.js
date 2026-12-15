@@ -14,11 +14,11 @@ import { readFileSync } from "node:fs";
 await cargar("inicio");
 
 const f5 = v.frase(5);
-export const desde = f5.t("agentes");
+export const desde = f5.t("agents");
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Tag = f5.t("agentes"), Ttrab = f5.t("trabajar"), Tcrew = f5.t("crewai"), Tgob = f5.t("gobierno"), Tasi = f5.t("asimov"), Tfin = f5.fin;
+const Tag = f5.t("agents"), Ttrab = f5.t("work"), Tcrew = f5.t("crewai"), Tgob = f5.t("under"), Tasi = f5.t("asimov"), Tfin = f5.fin;
 const W = 960, H = 810, MX = 540, MY = 1110, X0 = MX - W / 2, Y0 = MY - H / 2;
 
 // La cámara: se acerca despacio al monitor mientras trabajan; se aleja en «gobierno» para el escudo.

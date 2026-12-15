@@ -15,7 +15,7 @@ export const desde = f6.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const T0 = f6.inicio, Tdos = f6.t("dos"), Tvol = f6.t("volumen"), Tinv = f6.t("inversion"), Tque = f7.t("que"), Tborran = f7.t("borran"), Tbuscan = f7.t("buscan");
+const T0 = f6.inicio, Tdos = f6.t("two"), Tvol = f6.t("volume"), Tinv = f6.t("investment"), Tque = f7.t("ones"), Tborran = f7.t("deleted"), Tbuscan = f7.t("find");
 
 // La cinta baja de arriba a abajo (vista desde arriba); dos arcos la cruzan; al final, las rojas resbalan por una
 // rampa a la papelera, abajo a la derecha.
@@ -100,14 +100,14 @@ export function dibuja(g, t) {
     if (y > 2050) continue;
     if (n === NR && t > Tborran - 0.05) { atrapada = [x, y]; continue; }
     // las rojas, paradas, tiemblan en «no»
-    if (!ok && color === "rojo") ang = 0.08 * Math.sin(t * 40) * k.pulso(t, f7.t("no") + 0.1, 0.25);
+    if (!ok && color === "rojo") ang = 0.08 * Math.sin(t * 40) * k.pulso(t, f7.t("didnt") + 0.1, 0.25);
     etiquetaPromo(g, x, y, TAM, ang - Math.PI / 2 * 0, "%", color, 1);
     // la luz del arco que la está midiendo
     for (const [gy, enc, bueno] of [[G1, en1, true], [G2, en2, ok]]) { const d = Math.abs(y - gy); if (enc > 0 && d < 90) k.brillo(g, CX, gy, 520, bueno ? "verde" : "roja", 0.75 * enc * (1 - d / 90)); }
   }
 
-  arco(g, G1, t, e1, en1, "¿Volumen ↑?", "90,220,255");
-  arco(g, G2, t, e2, en2, "¿ROI ↑?", "255,214,90");
+  arco(g, G1, t, e1, en1, "Volume ↑?", "90,220,255");
+  arco(g, G2, t, e2, en2, "ROI ↑?", "255,214,90");
 
   // el agente: baja en «que» y atrapa la roja en «borran»; la sube, ya verde
   const ua = entra(tr(t, Tque - 0.3, Tborran - 0.1)), sube = entra(tr(t, Tborran - 0.05, Tborran + 0.6));

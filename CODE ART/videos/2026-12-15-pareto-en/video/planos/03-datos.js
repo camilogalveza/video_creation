@@ -11,7 +11,7 @@ export const desde = f5.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Tdia = f5.t("dia"), Tfact = f5.t("bases"), Tbrew = f5.t("brewdat"), T40 = f5.t("brewdat") + 1.0, Tagentes = f5.t("agentes");
+const Tdia = f5.t("day"), Tfact = f5.t("databases"), Tbrew = f5.t("brewdat"), T40 = f5.t("brewdat") + 1.0, Tagentes = f5.t("agents");
 const HOR = 1330, TX = 540, TY = 1110, TW = 500, TH = 680, SX = 850; // el horizonte y el tanque (centro, ancho, alto)
 
 // Una tabla de datos (filas y columnas), dibujada una vez (lleva texto: se hace la primera vez que se dibuja).
@@ -105,7 +105,7 @@ export function dibuja(g, t) {
   tanque(g, t);
   const al = su(tr(t, Tbrew - 0.05, Tbrew + 0.3));
   k.pastilla(g, 540, 1600, "Brewdat 4.0", "", "150,220,255", al, 86);
-  k.etiqueta(g, 540 - 130, 1690, "en Databricks", "150,220,255", al * su(tr(t, Tbrew + 0.15, Tbrew + 0.45)), 42);
+  k.etiqueta(g, 540 - 130, 1690, "on Databricks", "150,220,255", al * su(tr(t, Tbrew + 0.15, Tbrew + 0.45)), 42);
 }
 
 export const momentos = { sol: Tdia, facturas: FACTS.map((f) => f.t0), lleno: Tbrew };

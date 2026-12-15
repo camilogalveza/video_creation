@@ -14,7 +14,7 @@ export const desde = f.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f.inicio, Tpais = f.t("pais"), T30 = f.t("30"), Tno = f.t("no"), Tmeta = f.t("meta"), Tmej = f.t("mejorar"), Tfin = f.fin;
+const Ti = f.inicio, Tpais = f.t("country"), T30 = f.t("30"), Tno = f.t("dont"), Tmeta = f.t("goal"), Tmej = f.t("improve"), Tfin = f.fin;
 
 // El contorno de Colombia (longitud, latitud), simplificado, desde la frontera con Panamá en el Caribe.
 const LL = [[-77.4, 8.6], [-76.8, 8.4], [-76.2, 9.3], [-75.6, 10.5], [-74.8, 11.1], [-74.2, 11.3], [-73.3, 11.3], [-72.2, 11.9],
@@ -69,7 +69,7 @@ export function dibuja(g, t) {
     g.save(); g.globalAlpha = um * um2; g.setLineDash([18, 12]); g.strokeStyle = "#6dff9a"; g.lineWidth = 6;
     g.beginPath(); g.moveTo(150, yl); g.lineTo(930, yl); g.stroke(); g.setLineDash([]);
     k.redondo(g, 820, yl - 30, 150, 60, 30); g.fillStyle = "#1fbf5a"; g.fill();
-    g.fillStyle = "#fff"; g.font = "900 34px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("META", 895, yl + 2);
+    g.fillStyle = "#fff"; g.font = "900 34px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("GOAL", 895, yl + 2);
     g.restore();
   }
   camino(g); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 7; g.lineJoin = "round"; g.stroke();
@@ -78,10 +78,10 @@ export function dibuja(g, t) {
   const c1 = su(tr(t, T30 - 0.15, T30 + 0.1)) * (1 - su(tr(t, Tmeta - 0.2, Tmeta + 0.1)));
   const n = Math.round(30 * su(tr(t, T30, T30 + 0.9)));
   k.pastilla(g, 540, 620, `${n} %`, "", "255,120,100", c1, 150);
-  k.etiqueta(g, 540 - 300, 742, "de las promociones no funciona", "255,160,140", c1 * su(tr(t, Tno - 0.2, Tno + 0.1)), 46);
+  k.etiqueta(g, 540 - 300, 742, "of promotions don't work", "255,160,140", c1 * su(tr(t, Tno - 0.2, Tno + 0.1)), 46);
   const c2 = su(tr(t, Tmeta - 0.05, Tmeta + 0.25));
-  k.pastilla(g, 540, 620, "Meta: 30 %", "", "110,255,160", c2, 130);
-  k.etiqueta(g, 540 - 170, 742, "de ellas, mejoradas", "150,255,180", c2 * su(tr(t, Tmej - 0.1, Tmej + 0.2)), 46);
+  k.pastilla(g, 540, 620, "Goal: 30 %", "", "110,255,160", c2, 130);
+  k.etiqueta(g, 540 - 170, 742, "of them, improved", "150,255,180", c2 * su(tr(t, Tmej - 0.1, Tmej + 0.2)), 46);
   sombraSubtitulos(g, t);
 }
 

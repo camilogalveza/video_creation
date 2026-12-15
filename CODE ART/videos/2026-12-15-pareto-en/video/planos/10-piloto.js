@@ -15,8 +15,8 @@ export const desde = f.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f.inicio, Tdos = f.t("dos"), Tpil = f.t("pilotos"), Tprod = f.t("productivos"), Tcol = f.t("colombia"),
-  T74 = f.t("74"), Tinv = f.t("inversion"), Tpro = f.t("promociones"), Tven = f.t("venden"), Tfin = f.fin;
+const Ti = f.inicio, Tdos = f.t("two"), Tpil = f.t("productive"), Tprod = f.t("pilots"), Tcol = f.t("colombias"),
+  T74 = f.t("74"), Tinv = f.t("investment"), Tpro = f.t("promotions"), Tven = f.t("sell"), Tfin = f.fin;
 
 // la caja de vidrio
 const BX = 250, BY = 820, BW = 580, BH = 820;
@@ -30,7 +30,7 @@ function medalla(g, x, y, s, n, ok, al) {
   for (const l of [-1, 1]) { g.fillStyle = l < 0 ? "#1f6fd1" : "#ffd400"; g.beginPath(); g.moveTo(l * 30, 60); g.lineTo(l * 95, 230); g.lineTo(l * 55, 210); g.lineTo(l * 30, 250); g.lineTo(l * -10, 90); g.closePath(); g.fill(); }
   moneda(g, 0, 0, 130, 0, 0, 0, 0);
   g.fillStyle = "rgba(255,246,200,0.95)"; g.fillRect(-105, -30, 210, 60);
-  g.fillStyle = "#3a2204"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(`Piloto ${n}`, 0, 2);
+  g.fillStyle = "#3a2204"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(`Pilot ${n}`, 0, 2);
   if (ok > 0) {
     g.save(); g.translate(92, -92); g.scale(ok, ok);
     g.fillStyle = "#1fbf5a"; g.beginPath(); g.arc(0, 0, 48, 0, Math.PI * 2); g.fill();
@@ -80,7 +80,7 @@ export function dibuja(g, t) {
     k.redondo(g, BX, BY, BW, BH, 40); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 7; g.stroke();
     // la placa
     k.redondo(g, 540 - 230, BY + BH - 6, 460, 84, 22); g.fillStyle = "#2a1a0a"; g.fill(); g.strokeStyle = "rgba(255,226,150,0.95)"; g.lineWidth = 4; g.stroke();
-    g.fillStyle = "#ffe29a"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Piloto Colombia", 540, BY + BH + 37);
+    g.fillStyle = "#ffe29a"; g.font = "900 46px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Colombia pilot", 540, BY + BH + 37);
     g.restore();
   }
   // «promociones que sí venden»: etiquetas verdes sobre el oro
@@ -92,7 +92,7 @@ export function dibuja(g, t) {
   // la cifra
   const n = Math.round(74 * su(tr(t, T74, T74 + 1.4))), al = su(tr(t, T74 - 0.15, T74 + 0.1));
   k.pastilla(g, 540, 620, `${n} %`, "", "255,214,90", al, 150);
-  k.etiqueta(g, 540 - 330, 742, "de la inversión que no funcionaba", "255,226,150", al * su(tr(t, Tinv - 0.2, Tinv + 0.1)), 46);
+  k.etiqueta(g, 540 - 330, 742, "of the investment that wasn't working", "255,226,150", al * su(tr(t, Tinv - 0.2, Tinv + 0.1)), 46);
   sombraSubtitulos(g, t);
 }
 

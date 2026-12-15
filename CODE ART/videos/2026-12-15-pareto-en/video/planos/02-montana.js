@@ -8,12 +8,12 @@ import { v } from "#voz";
 import { etiquetaPromo } from "../mundo.js";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
 
-export const desde = "zona";
+export const desde = "zone";
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
 const f3 = v.frase(3), f4 = v.frase(4);
-const T0 = f3.t("zona"), Tcifra = f3.t("1.200"), Tano = f3.t("ano"), Tnadie = f4.t("nadie"), Tmano = f4.t("mano"), Tfin = f4.fin;
+const T0 = f3.t("zone"), Tcifra = f3.t("1.2"), Tano = f3.t("year"), Tnadie = f4.t("no"), Tmano = f4.t("hand"), Tfin = f4.fin;
 
 // Las etiquetas, dibujadas una vez (la primera vez que hacen falta: llevan texto).
 const TEXTOS = ["%", "2x1", "-20%", "%", "-10%", "3x2", "%", "-15%"];
@@ -115,8 +115,8 @@ export function dibuja(g, t) {
   const n = Math.round(1200 * su(tr(t, T0 + 0.2, Tcifra + 0.6)));
   if (al > 0) { g.save(); g.globalAlpha = 0.6 * al; const vg = g.createRadialGradient(540, 680, 20, 540, 680, 520); vg.addColorStop(0, "rgba(8,4,20,1)"); vg.addColorStop(1, "rgba(8,4,20,0)"); g.fillStyle = vg; g.fillRect(0, 300, 1080, 760); g.restore(); }
   if (al > 0) { g.save(); g.globalAlpha = 0.85 * al; k.redondo(g, 120, 560, 840, 160, 44); g.fillStyle = "#0b0718"; g.fill(); g.restore(); }
-  k.pastilla(g, 540, 640, k.fmt(n), "millones", "255,120,100", al, 130);
-  k.etiqueta(g, 540 - 150, 740, "promociones al año", "255,150,130", al * su(tr(t, Tano - 0.3, Tano)), 40);
+  k.pastilla(g, 540, 640, (n / 1000).toFixed(1), "billion", "255,120,100", al, 130);
+  k.etiqueta(g, 540 - 150, 740, "promotions a year", "255,150,130", al * su(tr(t, Tano - 0.3, Tano)), 40);
   sombraSubtitulos(g, t);
 }
 

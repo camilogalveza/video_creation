@@ -14,8 +14,8 @@ export const desde = 0;
 
 const { suave: su, tramo: tr, mez, entra, sale } = k;
 const f1 = v.frase(1), f2 = v.frase(2);
-const Tcinco = f1.t("cinco"), Tpromo = f1.t("promociones"), Tuno = f1.t("uno"), Tpierde = f1.t("pierde");
-const Tagentes = f2.t("agentes"), Tresc = f2.t("rescatando"), Tfin = f2.fin;
+const Tcinco = f1.t("five"), Tpromo = f1.t("promotions"), Tuno = f1.t("one"), Tpierde = f1.t("lost");
+const Tagentes = f2.t("agents"), Tresc = f2.t("rescuing"), Tfin = f2.fin;
 
 const FILA = 1060, R = 100, XS = [135, 337, 540, 743, 945];
 const DX = 700, DY = 1580; // el desagüe

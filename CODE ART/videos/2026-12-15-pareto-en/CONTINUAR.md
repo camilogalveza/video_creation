@@ -15,8 +15,8 @@ en inglés a directores. Mismos planos y escenas; la voz, las anclas de los plan
 
 - [x] 1. La idea y los datos (los del español: idea.md)
 - [x] 2. El guion en inglés, aprobado
-- [ ] 3. La voz en inglés: muestras de 7 voces enviadas (revisar/voces/); falta que elija
-- [ ] 4. Planos: cambiar las anclas (palabras en español) y los textos en pantalla a inglés
+- [ ] 3. La voz en inglés: Antonio (la misma del español, «Voz 7 Antonio»). Muestras de CrewAI/ASIMOV enviadas (revisar/pronunciacion/); falta que elija
+- [x] 4. Planos: anclas y textos en pantalla pasados a inglés (falta comprobarlos con la voz)
 - [ ] 5. El video entero, con sonido, aprobado
 - [ ] 6. Render final, miniatura y descripciones
 

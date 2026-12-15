@@ -20,8 +20,8 @@ export const desde = f8.inicio;
 export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f8.inicio, Tres = f8.t("resumen"), Treg = f8.t("regional"), Tman = f8.t("mandan"), Tco = f8.t("correo"),
-  Teq = f8.t("equipo"), Tneg = f8.t("negocio"), Tfin = f8.fin;
+const Ti = f8.inicio, Tres = f8.t("summary"), Treg = f8.t("region"), Tman = f8.t("and"), Tco = f8.t("email"),
+  Teq = f8.t("business"), Tneg = f8.t("team"), Tfin = f8.fin;
 const W = 960, H = 810, MX = 540, MY = 1120;
 
 function pantalla(p, t) {
@@ -80,7 +80,7 @@ function correo(g, t, al) {
   g.save(); k.redondo(g, x, y, w, h, 30); g.clip();
   // la barra de arriba: bandeja de entrada, con su aviso
   g.fillStyle = "#1f6fd1"; g.fillRect(x, y, w, 96);
-  g.fillStyle = "#fff"; g.font = "800 40px Figtree"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("Bandeja de entrada", x + 40, y + 50);
+  g.fillStyle = "#fff"; g.font = "800 40px Figtree"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("Inbox", x + 40, y + 50);
   const b = entra(tr(t, Tco + 0.4, Tco + 0.7));
   if (b > 0) {
     g.save(); g.translate(x + w - 70, y + 48); g.scale(b, b);
@@ -88,17 +88,17 @@ function correo(g, t, al) {
     g.fillStyle = "#fff"; g.font = "900 34px Figtree"; g.textAlign = "center"; g.fillText("1", 0, 2); g.restore();
   }
   // el asunto, en grande (el del correo real)
-  g.fillStyle = "#6a7587"; g.font = "700 30px Figtree"; g.textAlign = "left"; g.fillText("Para: equipo de negocio · CO Norte", x + 40, y + 140);
+  g.fillStyle = "#6a7587"; g.font = "700 30px Figtree"; g.textAlign = "left"; g.fillText("To: business team · CO Norte", x + 40, y + 140);
   g.fillStyle = "#121a26"; g.font = "800 46px Figtree";
-  g.fillText("Reporte de desempeño promocional", x + 40, y + 205);
+  g.fillText("Promotional performance report", x + 40, y + 205);
   g.fillText("Colombia CO Norte · 12/2026", x + 40, y + 262);
   g.fillStyle = "rgba(20,30,50,0.12)"; g.fillRect(x + 40, y + 305, w - 80, 3);
   // el cuerpo real
   const sw = CUERPO.width - 14, cw = w - 80, ch = CUERPO.height * cw / sw;
   g.drawImage(CUERPO, 0, 0, sw, CUERPO.height, x + 40, y + 325, cw, ch);
   // los tres entregables, en grande
-  g.fillStyle = "#121a26"; g.font = "800 36px Figtree"; g.fillText("Entregables", x + 40, y + 610);
-  const F = [["HTML", "Informe de gestión", "#e0662b"], ["XLSX", "Recomendaciones finales", "#1e8f4e"], ["HTML", "Resumen de recomendaciones", "#e0662b"]];
+  g.fillStyle = "#121a26"; g.font = "800 36px Figtree"; g.fillText("Deliverables", x + 40, y + 610);
+  const F = [["HTML", "Management report", "#e0662b"], ["XLSX", "Final recommendations", "#1e8f4e"], ["HTML", "Recommendations summary", "#e0662b"]];
   F.forEach(([tp, nm, c], i) => {
     const ui = entra(tr(t, Teq + i * 0.14, Teq + i * 0.14 + 0.35));
     ficha(g, x + 60 + (1 - ui) * 120, y + 650 + i * 96, tp, nm, c, ui);

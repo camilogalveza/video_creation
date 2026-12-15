@@ -12,10 +12,10 @@ import { boveda, moneda } from "../mundo.js";
 const f12 = v.frase(13);
 export const desde = f12.inicio;
 export const entrada = "corte";
-const f14 = v.frase(14), T14 = f14.inicio, Tpar = f14.t("pareto"), Tage = f14.t("agentes"), Tmaz = f14.t("maz");
+const f14 = v.frase(14), T14 = f14.inicio, Tpar = f14.t("pareto"), Tage = f14.t("promotional"), Tmaz = f14.t("mazs");
 
 const { suave: su, tramo: tr, mez, entra } = k;
-const Ti = f12.inicio, Tdat = f12.t("datos"), Trea = f12.t("reales"), Tno = f12.t("no"), Tint = f12.t("intuicion"), Tfin = f12.fin;
+const Ti = f12.inicio, Tdat = f12.t("real"), Trea = f12.t("data"), Tno = f12.t("not"), Tint = f12.t("intuition"), Tfin = f12.fin;
 
 const X0 = 170, X1 = 880, BASE = 1560, TIP = { x: 880, y: 880 };
 const PUNTOS = [0.08, 0.18, 0.15, 0.36, 0.52, 0.7, 1].map((a, i, A) => ({ x: mez(X0, X1, i / (A.length - 1)), y: mez(BASE - 40, TIP.y, a) }));
@@ -94,7 +94,7 @@ export function dibuja(g, t) {
     g.restore();
   }
   const ua = su(tr(t, Tage - 0.1, Tage + 0.3));
-  k.pastilla(g, 540, 1290, "Agentes promocionales", "", "150,220,255", ua, 70);
+  k.pastilla(g, 540, 1290, "Promotional agents", "", "150,220,255", ua, 70);
   k.etiqueta(g, 540 - 60, 1385, "MAZ", "150,220,255", su(tr(t, Tmaz - 0.1, Tmaz + 0.2)), 46);
   sombraSubtitulos(g, t);
 }
