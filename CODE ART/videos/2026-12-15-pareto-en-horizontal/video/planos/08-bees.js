@@ -5,9 +5,9 @@
 // - «BEES»: la pantalla se pone amarilla con la palomita: cargadas. Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
-import { fondo, telefono, pulgar, gesto, SW, SH } from "#piezas/celular.js";
+import { telefono, pulgar, gesto, SW, SH } from "#piezas/celular.js";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
-import { etiquetaPromo } from "../mundo.js";
+import { etiquetaPromo, fondoAncho } from "../mundo.js";
 import { loadImage } from "@napi-rs/canvas";
 import { readFileSync } from "node:fs";
 
@@ -107,11 +107,34 @@ function pantalla(p, t) {
   }
 }
 
+// A pantalla ancha: el celular en el centro y, a sus lados, lo que importa en grande: la estrategia del mes (izquierda)
+// y BEES con las promociones cargadas (derecha).
+function lado(g, x, y, al, dibujo) {
+  if (al <= 0.01) return;
+  const A = g.globalAlpha; g.save(); g.globalAlpha = A * al; g.translate(x, y); g.scale(mez(0.6, 1, entra(al)), mez(0.6, 1, entra(al))); dibujo(); g.restore();
+}
+
 export function dibuja(g, t) {
-  fondo(g, 540, 1150, 0.3);
-  k.brillo(g, 540, 1180, 1500, "255,214,90", 0.5 * su(tr(t, Tbees - 0.1, Tbees + 0.3)));
-  const esc = mez(0.93, 0.97, su(tr(t, Ti, Tfin)));
-  telefono(g, 540, 1200, esc, 0, (p) => pantalla(p, t), 1, (p) => {
+  fondoAncho(g, 960, 520, 0.3);
+  k.brillo(g, 960, 470, 1500, "255,214,90", 0.5 * su(tr(t, Tbees - 0.1, Tbees + 0.3)));
+  // la estrategia del mes, a la izquierda
+  lado(g, 400, 330, su(tr(t, Test - 0.1, Test + 0.3)), () => {
+    k.brillo(g, 0, 0, 640, "255,214,90", 0.4 + 0.3 * k.pulso(t, Test + 0.15, 0.25));
+    g.fillStyle = "#e9edf5"; g.font = "700 40px Figtree"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Strategy of the month", 0, -70);
+    k.redondo(g, -190, -20, 380, 100, 50); g.fillStyle = "#ffd400"; g.fill();
+    g.fillStyle = "#141414"; g.font = "900 56px Figtree"; g.fillText("Volume", 0, 32);
+  });
+  // BEES, cargadas, a la derecha
+  lado(g, 1530, 400, su(tr(t, Tbees + 0.1, Tbees + 0.5)), () => {
+    k.brillo(g, 0, 0, 700, "255,214,90", 0.5);
+    g.save(); k.redondo(g, -150, -260, 300, 300, 66); g.clip(); g.drawImage(LOGO, -150, -260, 300, 300); g.restore();
+    g.beginPath(); g.arc(-200, 120, 30, 0, Math.PI * 2); g.fillStyle = "#1fbf5a"; g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 8; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(-213, 121); g.lineTo(-204, 131); g.lineTo(-186, 110); g.stroke();
+    g.fillStyle = "#ffffff"; g.font = "800 46px Figtree"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("3 promotions loaded", -152, 122);
+  });
+  const esc = mez(0.62, 0.65, su(tr(t, Ti, Tfin)));
+  telefono(g, 960, 470, esc, 0, (p) => pantalla(p, t), 1, (p) => {
     const d = gesto(t, G, TOQUES);
     if (d) pulgar(p, d.x, d.y, -0.45, d.ap);
   });

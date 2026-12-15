@@ -5,9 +5,8 @@
 //   (su asunto, el cuerpo real y los tres entregables en grande). Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
-import { fondo } from "#piezas/celular.js";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
-import { monitor, cargar, clip } from "../mundo.js";
+import { monitor, cargar, clip, fondoAncho } from "../mundo.js";
 import { loadImage } from "@napi-rs/canvas";
 import { readFileSync } from "node:fs";
 
@@ -74,6 +73,8 @@ function correo(g, t, al) {
   const u = tr(t, Tco + 0.05, Tco + 0.55), e = entra(u), A = g.globalAlpha;
   const x = 30, y = mez(1250, 640, e), w = 1020, h = 960;
   g.save(); g.globalAlpha = A * al;
+  // (a pantalla ancha, el correo entero a 0.82, centrado y por encima de los subtítulos)
+  g.translate(960, 470); g.scale(0.82, 0.82); g.translate(-540, -1120);
   k.brillo(g, 540, y + h / 2, 1400, "90,170,255", 0.35);
   g.save(); g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 70; g.shadowOffsetY = 30;
   k.redondo(g, x, y, w, h, 30); g.fillStyle = "#ffffff"; g.fill(); g.restore();
@@ -108,12 +109,12 @@ function correo(g, t, al) {
 }
 
 export function dibuja(g, t) {
-  fondo(g, 540, 1000, 0.25);
+  fondoAncho(g, 960, 450, 0.25);
   // el monitor con el reporte; se aleja y se apaga cuando sale el sobre
   const ap = su(tr(t, Tman, Tco + 0.4));
   const Z = mez(0.9, 0.97, su(tr(t, Ti, Tman))) * mez(1, 0.8, ap);
   g.save(); g.globalAlpha = 1 - 0.75 * ap;
-  g.save(); g.translate(540, 1000); g.scale(Z, Z); g.translate(-MX, -MY - 40);
+  g.save(); g.translate(960, 450); g.scale(Z * 0.85, Z * 0.85); g.translate(-MX, -MY - 40);
   monitor(g, MX, MY, W, H, (p) => {
     pantalla(p, t);
     // el reporte se dobla: la pantalla se queda en blanco que se encoge hacia el centro
@@ -126,7 +127,7 @@ export function dibuja(g, t) {
   const uk = tr(t, Treg - 0.1, Treg + 0.3), salk = 1 - su(tr(t, Tman - 0.2, Tman + 0.1));
   if (uk > 0 && salk > 0) {
     const s = mez(0.5, 1, entra(uk)), w = 1000, h = KPI.height * w / KPI.width;
-    g.save(); g.globalAlpha = Math.min(1, uk * 3) * salk; g.translate(540, 1000); g.scale(s, s);
+    g.save(); g.globalAlpha = Math.min(1, uk * 3) * salk; g.translate(960, 420); g.scale(s, s);
     k.brillo(g, 0, 0, w * 1.3, "255,214,90", 0.3);
     g.save(); g.shadowColor = "rgba(0,0,0,0.7)"; g.shadowBlur = 60; g.shadowOffsetY = 24;
     k.redondo(g, -w / 2 - 14, -h / 2 - 14, w + 28, h + 28, 22); g.fillStyle = "#ffffff"; g.fill(); g.restore();
@@ -138,7 +139,7 @@ export function dibuja(g, t) {
   const us = tr(t, Tman - 0.05, Tco + 0.05);
   const fueraS = 1 - su(tr(t, Tco + 0.3, Tco + 0.6));
   if (us > 0 && fueraS > 0) {
-    const e = su(us), x = mez(540, 540, e) + Math.sin(e * Math.PI) * 160, y = mez(1060, 1180, e) - Math.sin(e * Math.PI) * 260;
+    const e = su(us), x = 960 + Math.sin(e * Math.PI) * 220, y = mez(440, 470, e) - Math.sin(e * Math.PI) * 220;
     sobre(g, x, y, mez(120, 520, e), mez(0.4, 0, e), su(tr(t, Tco - 0.05, Tco + 0.25)), Math.min(1, us * 4) * fueraS);
   }
   // el correo

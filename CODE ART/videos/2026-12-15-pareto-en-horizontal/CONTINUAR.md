@@ -15,8 +15,8 @@ Versión horizontal (1920 × 1080) del video en inglés aprobado (`../2026-12-15
 - [x] escena 1 (01-hook): aprobada
 - [x] escena 2 (02-montana): aprobada
 - [x] escena 3 (03-datos, 04-crewai): aprobada
-- [ ] escena 4 (05-medidores, 06-recomendacion): borrador v1 enseñado
-- [ ] escena 5 (07-correo, 08-bees, 09-dashboard)
+- [x] escena 4 (05-medidores, 06-recomendacion): aprobada
+- [ ] escena 5 (07-correo, 08-bees, 09-dashboard): borrador v1 enseñado
 - [ ] escena 6 (10-piloto, 11-pais, 12-cierre)
 - [ ] sonido, render final, miniatura
 

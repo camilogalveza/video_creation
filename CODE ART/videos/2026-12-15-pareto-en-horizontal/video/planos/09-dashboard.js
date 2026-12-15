@@ -5,9 +5,8 @@
 // - «mejora»: la última barra brilla, sale la flecha verde y la cámara se acerca a ella. Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
-import { fondo } from "#piezas/celular.js";
 import { sombraSubtitulos } from "#piezas/subtitulos.js";
-import { monitor } from "../mundo.js";
+import { monitor, fondoAncho } from "../mundo.js";
 
 const f10 = v.frase(10);
 export const desde = f10.inicio;
@@ -73,13 +72,13 @@ function pantalla(p, t) {
 }
 
 export function dibuja(g, t) {
-  fondo(g, 540, 1000, 0.25);
+  fondoAncho(g, 960, 450, 0.25);
   // la cámara: quieta y, en «mejora», se acerca a la última barra
   const ac = su(tr(t, Tmej - 0.1, Tmej + 0.7));
   const bx = MX - W / 2 + CX0 + 5 * CPASO + BW / 2, by = MY - H / 2 + BASE - ALTO[5] * TOPE * 0.5;
-  const Z = mez(0.92, 0.96, su(tr(t, Ti, Tmej))) * mez(1, 1.35, ac);
+  const Z = mez(0.92, 0.96, su(tr(t, Ti, Tmej))) * mez(1, 1.22, ac);
   const fx = mez(MX, bx, ac * 0.6), fy = mez(MY + 40, by, ac * 0.6);
-  g.save(); g.translate(540, mez(1000, 1060, ac)); g.scale(Z, Z); g.translate(-fx, -fy);
+  g.save(); g.translate(960, mez(450, 470, ac)); g.scale(Z * 0.85, Z * 0.85); g.translate(-fx, -fy);
   monitor(g, MX, MY, W, H, (p) => pantalla(p, t));
   // «mejora»: la flecha verde grande junto a la última barra
   const fl = tr(t, Tmej, Tmej + 0.5);
