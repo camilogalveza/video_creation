@@ -12,7 +12,7 @@ export const entrada = "corte";
 
 const { suave: su, tramo: tr, mez, entra } = k;
 const Tdia = f5.t("day"), Tfact = f5.t("databases"), Tbrew = f5.t("brewdat"), T40 = f5.t("brewdat") + 1.0, Tagentes = f5.t("agents");
-const HOR = 1330, TX = 540, TY = 1110, TW = 500, TH = 680, SX = 850; // el horizonte y el tanque (centro, ancho, alto)
+const HOR = 760, TX = 960, TY = 520, TW = 460, TH = 560, SX = 1260; // el horizonte y el tanque (centro, ancho, alto)
 
 // Una tabla de datos (filas y columnas), dibujada una vez (lleva texto: se hace la primera vez que se dibuja).
 let FACT = null;
@@ -28,7 +28,7 @@ function factura() {
   })();
 }
 const az = k.azar(515);
-const FACTS = Array.from({ length: 46 }, (_, i) => ({ lado: i % 2 ? 1 : -1, t0: mez(Tfact - 0.15, T40 + 0.1, az()), y: 760 + az() * 520, giro: (az() - 0.5) * 6, d: 0.65 + az() * 0.25 }));
+const FACTS = Array.from({ length: 46 }, (_, i) => ({ lado: i % 2 ? 1 : -1, t0: mez(Tfact - 0.15, T40 + 0.1, az()), y: 300 + az() * 500, giro: (az() - 0.5) * 6, d: 0.65 + az() * 0.25 }));
 
 const nivel = (t) => mez(0.08, 0.92, su(tr(t, Tfact, T40 + 0.4)));
 
@@ -36,22 +36,22 @@ function cielo(g, t) {
   const amanece = su(tr(t, Tdia - 0.5, Tfact + 0.6));
   const fg = g.createLinearGradient(0, 0, 0, HOR);
   fg.addColorStop(0, k.mezColor("#040716", "#1d3d7a", amanece)); fg.addColorStop(0.6, k.mezColor("#0b1230", "#e7795a", amanece)); fg.addColorStop(1, k.mezColor("#1b1440", "#ffc46b", amanece));
-  g.fillStyle = fg; g.fillRect(0, 0, 1080, HOR);
+  g.fillStyle = fg; g.fillRect(0, 0, 1920, HOR);
   // las estrellas se apagan
   const ae = 1 - amanece;
-  if (ae > 0.02) { const a2 = k.azar(9); g.fillStyle = `rgba(255,255,255,${0.7 * ae})`; for (let i = 0; i < 120; i++) { const x = a2() * 1080, y = a2() * HOR * 0.7, r = 0.8 + a2() * 1.8; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  if (ae > 0.02) { const a2 = k.azar(9); g.fillStyle = `rgba(255,255,255,${0.7 * ae})`; for (let i = 0; i < 120; i++) { const x = a2() * 1920, y = a2() * HOR * 0.7, r = 0.8 + a2() * 1.8; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
   // el sol, que sube detrás del tanque
-  const sy = mez(HOR + 160, HOR - 560, entra(tr(t, Tdia - 0.3, Tbrew)));
+  const sy = mez(HOR + 160, HOR - 480, entra(tr(t, Tdia - 0.3, Tbrew)));
   k.brillo(g, SX, sy, 1500, "255,190,110", 0.9 * amanece);
-  g.save(); g.beginPath(); g.rect(0, 0, 1080, HOR); g.clip();
+  g.save(); g.beginPath(); g.rect(0, 0, 1920, HOR); g.clip();
   const sg = g.createRadialGradient(SX, sy, 10, SX, sy, 150); sg.addColorStop(0, "#fffbe8"); sg.addColorStop(0.7, "#ffd98a"); sg.addColorStop(1, "#ffb05a");
   g.fillStyle = sg; g.beginPath(); g.arc(SX, sy, 150, 0, Math.PI * 2); g.fill();
   g.restore();
   // el suelo: una llanura oscura que recoge el reflejo
-  const sg2 = g.createLinearGradient(0, HOR, 0, 1920);
+  const sg2 = g.createLinearGradient(0, HOR, 0, 1080);
   sg2.addColorStop(0, k.mezColor("#120d22", "#5a3a3a", amanece)); sg2.addColorStop(1, "#06050c");
-  g.fillStyle = sg2; g.fillRect(0, HOR, 1080, 1920 - HOR);
-  g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.4; g.drawImage(k.manchas, 0, HOR, 1080, 1920 - HOR); g.restore();
+  g.fillStyle = sg2; g.fillRect(0, HOR, 1920, 1080 - HOR);
+  g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.4; g.drawImage(k.manchas, 0, HOR, 1920, 1080 - HOR); g.restore();
 }
 
 function tanque(g, t) {
@@ -99,13 +99,13 @@ export function dibuja(g, t) {
   for (const f of FACTS) {
     const u = tr(t, f.t0 - f.d, f.t0);
     if (u <= 0 || u >= 1) continue;
-    const x = mez(TX + f.lado * 760, TX + f.lado * 40, entra(u)), y = mez(f.y, TY - TH / 2 - 30, u) - 140 * Math.sin(Math.PI * u), s = mez(1.2, 0.6, u);
+    const x = mez(TX + f.lado * 1050, TX + f.lado * 40, entra(u)), y = mez(f.y, TY - TH / 2 - 30, u) - 140 * Math.sin(Math.PI * u), s = mez(1.2, 0.6, u);
     g.save(); g.translate(x, y); g.rotate(f.giro * (1 - u)); k.brillo(g, 0, 0, 160 * s, "255,255,255", 0.25); g.drawImage(F, -45 * s, -60 * s, 90 * s, 120 * s); g.restore();
   }
   tanque(g, t);
   const al = su(tr(t, Tbrew - 0.05, Tbrew + 0.3));
-  k.pastilla(g, 540, 1600, "Brewdat 4.0", "", "150,220,255", al, 86);
-  k.etiqueta(g, 540 - 130, 1690, "on Databricks", "150,220,255", al * su(tr(t, Tbrew + 0.15, Tbrew + 0.45)), 42);
+  k.pastilla(g, 1640, 470, "Brewdat 4.0", "", "150,220,255", al, 86);
+  k.etiqueta(g, 1640 - 130, 560, "on Databricks", "150,220,255", al * su(tr(t, Tbrew + 0.15, Tbrew + 0.45)), 42);
 }
 
 export const momentos = { sol: Tdia, facturas: FACTS.map((f) => f.t0), lleno: Tbrew };

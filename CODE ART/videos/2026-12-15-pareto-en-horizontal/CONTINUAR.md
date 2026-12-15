@@ -13,8 +13,8 @@ Versión horizontal (1920 × 1080) del video en inglés aprobado (`../2026-12-15
 ## Escenas (cada una, su borrador aprobado)
 
 - [x] escena 1 (01-hook): aprobada
-- [ ] escena 2 (02-montana): borrador v1 enseñado
-- [ ] escena 3 (03-datos, 04-crewai)
+- [x] escena 2 (02-montana): aprobada
+- [ ] escena 3 (03-datos, 04-crewai): borrador v1 enseñado
 - [ ] escena 4 (05-medidores, 06-recomendacion)
 - [ ] escena 5 (07-correo, 08-bees, 09-dashboard)
 - [ ] escena 6 (10-piloto, 11-pais, 12-cierre)

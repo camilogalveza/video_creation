@@ -6,8 +6,7 @@
 //   rodea. Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
-import { fondo } from "#piezas/celular.js";
-import { agente, monitor, escudo, cargar, clip } from "../mundo.js";
+import { agente, monitor, escudo, cargar, clip, fondoAncho } from "../mundo.js";
 import { loadImage } from "@napi-rs/canvas";
 import { readFileSync } from "node:fs";
 
@@ -60,9 +59,10 @@ function recuadro(g, img, cx, cy, w, u, al) {
 }
 
 export function dibuja(g, t) {
-  fondo(g, 540, 1000, 0.25);
+  fondoAncho(g, 960, 470, 0.25);
   const [Z, px, py] = cam(t);
-  g.save(); g.translate(540, 1000); g.scale(Z, Z); g.translate(-px, -py);
+  // (a pantalla ancha, el monitor entero cabe por encima de los subtítulos: todo el mundo a 0.8)
+  g.save(); g.translate(960, 440); g.scale(Z * 0.8, Z * 0.8); g.translate(-px, -py);
 
   // el anillo de ASIMOV, detrás del monitor
   const anillo = su(tr(t, Tasi - 0.2, Tasi + 0.3));
@@ -96,13 +96,13 @@ export function dibuja(g, t) {
   // «trabajar»: la orden que arranca el flujo; «CrewAI»: el flujo arrancado
   const sale = 1 - su(tr(t, Tgob - 0.25, Tgob + 0.1));
   const uA = tr(t, Ttrab - 0.05, Ttrab + 0.3), uB = tr(t, Tcrew + 0.35, Tcrew + 0.7);
-  recuadro(g, CMD(), 540, 930, 900, uA, Math.min(uA * 3, 1) * sale);
-  recuadro(g, FLOW(), 540, 1230, 940, uB, Math.min(uB * 3, 1) * sale);
+  recuadro(g, CMD(), 960, 300, 900, uA, Math.min(uA * 3, 1) * sale);
+  recuadro(g, FLOW(), 960, 570, 940, uB, Math.min(uB * 3, 1) * sale);
 
   // el escudo de ASIMOV, por encima de todo (en pantalla, fuera del zoom)
   const es = entra(tr(t, Tasi - 0.25, Tasi + 0.25));
-  escudo(g, 830, 730, mez(520, 300, es), es, k.pulso(t, Tasi + 0.3, 0.2));
-  k.etiqueta(g, 830 - 125, 900, "ASIMOV", "255,210,120", su(tr(t, Tasi + 0.1, Tasi + 0.4)), 46);
+  escudo(g, 1620, 380, mez(520, 300, es), es, k.pulso(t, Tasi + 0.3, 0.2));
+  k.etiqueta(g, 1620 - 125, 560, "ASIMOV", "255,210,120", su(tr(t, Tasi + 0.1, Tasi + 0.4)), 46);
 }
 
 export const momentos = { entran: Tag + 0.55, cmd: Ttrab, flow: Tcrew + 0.35, escudo: Tasi };

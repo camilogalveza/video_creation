@@ -250,3 +250,15 @@ export const enPoligono = (P) => (x, y) => {
   for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d; }
   return d;
 };
+
+// El fondo morado de piezas/celular.js, a pantalla ancha (1920 × 1080).
+export function fondoAncho(g, cx = 960, cy = 520, luz = 0.3) {
+  const fg = g.createLinearGradient(0, 0, 0, H);
+  fg.addColorStop(0, "#0d0a24"); fg.addColorStop(0.5, "#1c1238"); fg.addColorStop(1, "#0a0718");
+  g.fillStyle = fg; g.fillRect(0, 0, W, H);
+  g.save(); g.globalCompositeOperation = "lighter";
+  const l = g.createRadialGradient(cx, cy, 60, cx, cy, 1000);
+  l.addColorStop(0, `rgba(255,170,90,${luz})`); l.addColorStop(0.5, `rgba(255,110,70,${luz * 0.35})`); l.addColorStop(1, "rgba(255,110,70,0)");
+  g.fillStyle = l; g.fillRect(0, 0, W, H);
+  g.restore();
+}
