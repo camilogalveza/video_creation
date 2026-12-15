@@ -85,4 +85,4 @@ export function dibuja(g, t) {
   k.etiqueta(g, 830 - 125, 900, "ASIMOV", "255,210,120", su(tr(t, Tasi + 0.1, Tasi + 0.4)), 46);
 }
 
-export const momentos = { entran: Tag + 0.55, escudo: Tasi };
+export const momentos = { entran: Tag + 0.55, cmd: Ttrab, flow: Tcrew + 0.35, escudo: Tasi };

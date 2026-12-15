@@ -107,4 +107,4 @@ export function dibuja(g, t) {
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { celular: Ti + 0.3, marca1: MARCA[0] + 0.3, marca3: MARCA[3] + 0.3, carga: Tcar + 0.3, bees: Tbees + 0.4, reposo: Tfin };
+export const momentos = { celular: Ti + 0.3, toques: [MARCA[0], MARCA[2], MARCA[3]], marca1: MARCA[0] + 0.3, marca3: MARCA[3] + 0.3, carga: Tcar + 0.3, bees: Tbees + 0.4, reposo: Tfin };

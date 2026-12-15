@@ -146,4 +146,4 @@ export function dibuja(g, t) {
   }
 }
 
-export const momentos = { cae: [0, 1, 2, 3, 4].map((i) => cae(i) + 0.42), pierde: Tpierde + 0.05, hunde: Tpierde + 0.6, agentes: Tagentes, rescate: Tresc - 0.25, vuelve: Tresc + 0.75 };
+export const momentos = { cae: [0, 1, 2, 3, 4].map((i) => cae(i) + 0.42), pierde: Tpierde + 0.05, hunde: Tpierde + 0.6, agentes: Tagentes, rescate: Tresc - 0.25, promo: Tpromo, uno: Tuno, vuelve: Tresc + 0.75 };

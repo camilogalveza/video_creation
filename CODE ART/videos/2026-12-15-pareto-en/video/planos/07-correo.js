@@ -146,4 +146,4 @@ export function dibuja(g, t) {
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { reporte: Ti + 0.4, cifras: Treg + 0.3, sobre: Tman + 0.2, correo: Tco + 0.6, entregables: Tneg + 0.3, reposo: Tfin };
+export const momentos = { reporte: Ti + 0.4, cifras: Treg + 0.3, sobre: Tman + 0.2, correo: Tco + 0.6, entregables: Tneg + 0.3, fichas: [0, 1, 2].map((i) => Teq + i * 0.14 + 0.2), reposo: Tfin };

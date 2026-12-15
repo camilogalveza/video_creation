@@ -82,4 +82,4 @@ export function dibuja(g, t) {
   }
 }
 
-export const momentos = { entra: Tb + 0.6, excel: Test, resumen: Tfun, tarjeta1: Tfun + 0.15, tarjeta2: Tcli - 0.05 };
+export const momentos = { entra: Tb + 0.6, excel: Test, resumen: Tfun, tarjeta1: Tfun + 0.15, tarjeta2: Tcli - 0.05, flecha: f7.t("compran") };

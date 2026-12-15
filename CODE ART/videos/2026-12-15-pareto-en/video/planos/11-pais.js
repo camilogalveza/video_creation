@@ -85,4 +85,4 @@ export function dibuja(g, t) {
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { mapa: Ti + 0.7, gris: T30 + 1.2, rojo: Tno + 0.4, meta: Tmeta + 0.4, mejora: Tmej + 1.0, reposo: Tfin };
+export const momentos = { mapa: Ti + 0.7, cuenta: T30, gris: T30 + 1.2, rojo: Tno + 0.4, meta: Tmeta + 0.4, mejora: Tmej + 1.0, reposo: Tfin };

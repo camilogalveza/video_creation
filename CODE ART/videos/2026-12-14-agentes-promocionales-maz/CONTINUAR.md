@@ -37,3 +37,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 ## Para seguir en un chat nuevo
 
 Abre una conversación nueva en la carpeta CODE ART y escribe: **«continúa el proyecto 2026-12-14-agentes-promocionales-maz»**.
+
+## Sonido (2026-12-15)
+
+- sonidos.js común a las dos versiones (solo momentos de los planos y el inicio de cada frase). Borrador «PARETO ES con sonido v1» enseñado.

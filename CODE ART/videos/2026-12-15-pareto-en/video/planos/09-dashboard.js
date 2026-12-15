@@ -95,4 +95,4 @@ export function dibuja(g, t) {
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { dashboard: Tdas + 0.3, barras: Tpro + 1.3, mejora: Tmej + 0.5, reposo: Tfin };
+export const momentos = { dashboard: Tdas + 0.3, sube: ALTO.map((a, i) => Tpro + 0.2 + i * 0.16), barras: Tpro + 1.3, mejora: Tmej + 0.5, reposo: Tfin };

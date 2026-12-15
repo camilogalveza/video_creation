@@ -96,4 +96,4 @@ export function dibuja(g, t) {
   sombraSubtitulos(g, t);
 }
 
-export const momentos = { medallas: Tpil + 0.4, productivos: Tprod + 0.6, caja: Tcol + 0.5, cifra: T74 + 1.5, inversion: Tinv + 0.4, venden: Tven + 0.3, reposo: Tfin };
+export const momentos = { medallas: Tpil + 0.4, caen: [Tdos + 0.3, Tpil + 0.3], cuenta: T74, productivos: Tprod + 0.6, caja: Tcol + 0.5, cifra: T74 + 1.5, inversion: Tinv + 0.4, venden: Tven + 0.3, reposo: Tfin };

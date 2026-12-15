@@ -23,3 +23,7 @@ en inglés a directores. Mismos planos y escenas; la voz, las anclas de los plan
 ## Para seguir en un chat nuevo
 
 «continúa el proyecto 2026-12-15-pareto-en»
+
+## Sonido (2026-12-15)
+
+- sonidos.js común a las dos versiones (solo momentos de los planos y el inicio de cada frase). Borrador «PARETO EN con sonido v1» enseñado.
