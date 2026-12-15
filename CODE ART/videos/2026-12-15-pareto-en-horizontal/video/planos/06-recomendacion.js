@@ -6,8 +6,7 @@
 //   el ROI de hoy contra el esperado (−11,01 → 0,39). Reposa antes del corte.
 import * as k from "#kit";
 import { v } from "#voz";
-import { fondo } from "#piezas/celular.js";
-import { agente, monitor, cargar, clip, etiquetaPromo } from "../mundo.js";
+import { agente, monitor, cargar, clip, etiquetaPromo, fondoAncho } from "../mundo.js";
 import { loadImage } from "@napi-rs/canvas";
 import { readFileSync } from "node:fs";
 
@@ -53,9 +52,9 @@ function tarjeta(g, img, cx, cy, w, u, al) {
 }
 
 export function dibuja(g, t) {
-  fondo(g, 540, 1000, 0.25);
+  fondoAncho(g, 960, 450, 0.25);
   const Z = mez(0.88, 0.95, su(tr(t, Tb, Tfin)));
-  g.save(); g.translate(540, 1000); g.scale(Z, Z); g.translate(-MX, -MY - 40);
+  g.save(); g.translate(960, 450); g.scale(Z * 0.85, Z * 0.85); g.translate(-MX, -MY - 40);
   monitor(g, MX, MY, W, H, (p) => pantalla(p, t));
   // el agente con la etiqueta roja entra en la pantalla
   const u = tr(t, Tb - 0.05, Tb + 0.7);
@@ -67,14 +66,14 @@ export function dibuja(g, t) {
   g.restore();
   // «funcionó»: las dos tarjetas del resumen, en grande
   const u1 = tr(t, Tfun + 0.15, Tfun + 0.5), u2 = tr(t, Tcli - 0.05, Tcli + 0.3);
-  tarjeta(g, KPI201, 540, 760, 900, u1, Math.min(1, u1 * 3));
-  tarjeta(g, KPIROI, 540, 1040, 900, u2, Math.min(1, u2 * 3));
+  tarjeta(g, KPI201, 960, 300, 900, u1, Math.min(1, u1 * 3));
+  tarjeta(g, KPIROI, 960, 580, 900, u2, Math.min(1, u2 * 3));
   // «compran parecido»: el 0,39 se enciende y sube una flecha verde a su lado
   const Tcomp = f7.t("buy"), en = su(tr(t, Tcomp - 0.1, Tcomp + 0.4));
   if (en > 0) {
-    k.brillo(g, 515, 1078, 420, "255,214,90", 0.55 * en + 0.35 * k.pulso(t, Tcomp + 0.2, 0.2));
-    const fy = mez(1150, 1060, entra(tr(t, Tcomp, Tcomp + 0.6)));
-    g.save(); g.globalAlpha = en; g.translate(790, fy);
+    k.brillo(g, 935, 618, 420, "255,214,90", 0.55 * en + 0.35 * k.pulso(t, Tcomp + 0.2, 0.2));
+    const fy = mez(690, 600, entra(tr(t, Tcomp, Tcomp + 0.6)));
+    g.save(); g.globalAlpha = en; g.translate(1210, fy);
     k.brillo(g, 0, 0, 260, "verde", 0.6);
     g.fillStyle = "#3ddc78"; g.beginPath(); g.moveTo(0, -70); g.lineTo(55, -5); g.lineTo(22, -5); g.lineTo(22, 60); g.lineTo(-22, 60); g.lineTo(-22, -5); g.lineTo(-55, -5); g.closePath(); g.fill();
     g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 3; g.stroke();
