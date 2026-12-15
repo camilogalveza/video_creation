@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createCanvas } from "@napi-rs/canvas";
-import { ALTO, ANCHO, RAIZ, argumentos, ayuda, carpetaProyecto, fallo } from "./lib/comun.mjs";
+import { ALTO, ANCHO, HORIZONTAL, RAIZ, argumentos, ayuda, carpetaProyecto, fallo } from "./lib/comun.mjs";
 import { abrir } from "./lib/proyecto.mjs";
 import { ajusta, contraste, etiqueta, fotograma, legible, marca, preparar, redondeado, rgb, rgba, titular, velo, zonas } from "./lib/rotulos.mjs";
 
@@ -55,7 +55,9 @@ mkdirSync(carpeta, { recursive: true });
 
 // La zona verde (libre en TikTok, Reels y Shorts) va de x 60 a 900: los botones de la derecha la estrechan. Todo el
 // texto se centra en ella (x 480) y no pasa de 800 px de ancho, con margen para la sombra.
-const Y0 = 300, CX = 480, ANCHO_T = 800;
+// En un video horizontal (16:9), el texto va en la columna izquierda (centrado en x 560, hasta 940 px de ancho) y la
+// banda oscura se funde hacia la derecha: lo importante de la imagen, a la derecha.
+const Y0 = 300, CX = HORIZONTAL ? 560 : 480, ANCHO_T = HORIZONTAL ? 940 : 800;
 
 // Una frase en líneas que caben en `ancho`: lo más grande posible (de max a min). Si ni al mínimo cabe, se parte por
 // palabras en dos; una palabra sola que no cabe se encoge lo que haga falta.
@@ -101,12 +103,19 @@ function flyer(t) {
     const claves = enLineas(g, clave, 236, 100, ANCHO_T), tc = Math.min(...claves.map((l) => l.t)); // la clave, toda del mismo tamaño
     for (const l of claves) lineas.push({ txt: l.txt, t: tc, clave: true });
     blanca(post);
-    let y = 270;
+    const altoT = lineas.reduce((a, l) => a + l.t * (l.clave ? 1.02 : 1.18), 0);
+    let y = HORIZONTAL ? Math.max(60, (ALTO - altoT - (tiene ? 230 : 0)) / 2) : 270;
     const pos = lineas.map((l) => { const base = y + l.t * 0.82; y += l.t * (l.clave ? 1.02 : 1.18); return base; });
     const fin = y;
-    const banda = fin + 300, gr = g.createLinearGradient(0, 0, 0, banda);
-    gr.addColorStop(0, rgba(M.oscuro, 1)); gr.addColorStop((fin + 40) / banda, rgba(M.oscuro, 1)); gr.addColorStop(1, rgba(M.oscuro, 0));
-    g.fillStyle = gr; g.fillRect(0, 0, ANCHO, banda);
+    if (HORIZONTAL) {
+      const borde = CX + ANCHO_T / 2, gr = g.createLinearGradient(0, 0, borde + 380, 0);
+      gr.addColorStop(0, rgba(M.oscuro, 1)); gr.addColorStop(borde / (borde + 380), rgba(M.oscuro, 0.92)); gr.addColorStop(1, rgba(M.oscuro, 0));
+      g.fillStyle = gr; g.fillRect(0, 0, borde + 380, ALTO);
+    } else {
+      const banda = fin + 300, gr = g.createLinearGradient(0, 0, 0, banda);
+      gr.addColorStop(0, rgba(M.oscuro, 1)); gr.addColorStop((fin + 40) / banda, rgba(M.oscuro, 1)); gr.addColorStop(1, rgba(M.oscuro, 0));
+      g.fillStyle = gr; g.fillRect(0, 0, ANCHO, banda);
+    }
     g.save(); g.textAlign = "center"; g.textBaseline = "alphabetic";
     try { g.letterSpacing = "-2px"; } catch {}
     const [r, gg, b] = rgb(M.acento);
@@ -119,7 +128,7 @@ function flyer(t) {
       } else { g.fillStyle = M.texto; g.fillText(l.txt, CX, pos[i]); }
     });
     g.restore();
-    if (tiene) { const E = prepEtiqueta(g, op.etiqueta, 64); etiqueta(g, E.texto, { x: CX, y: Math.max(fin + 80, 1290), tam: E.tam, fondo: M.sticker, tinta: M.sticker_texto, giro: -0.035, sombraColor: M.sticker_texto }); }
+    if (tiene) { const E = prepEtiqueta(g, op.etiqueta, 64); etiqueta(g, E.texto, { x: CX, y: HORIZONTAL ? fin + 90 : Math.max(fin + 80, 1290), tam: E.tam, fondo: M.sticker, tinta: M.sticker_texto, giro: -0.035, sombraColor: M.sticker_texto }); }
   } else if (M.estilo === "limpio") {
     velo(g, 0, fin + 60, M.oscuro, 0.45);
     g.save(); g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 60; g.shadowOffsetY = 24;
@@ -151,7 +160,8 @@ const W = 360, H = 480, sep = 12;
 const r = createCanvas(hechas.length * W + (hechas.length + 1) * sep, H + 2 * sep + 50), gr = r.getContext("2d");
 gr.fillStyle = "#0B0B0F"; gr.fillRect(0, 0, r.width, r.height);
 hechas.forEach((h, i) => {
-  gr.drawImage(h.c, 0, (ALTO - 1440) / 2, ANCHO, 1440, sep + i * (W + sep), sep, W, H);
+  if (HORIZONTAL) gr.drawImage(h.c, sep + i * (W + sep), sep + (H - W * ALTO / ANCHO) / 2, W, W * ALTO / ANCHO);
+  else gr.drawImage(h.c, 0, (ALTO - 1440) / 2, ANCHO, 1440, sep + i * (W + sep), sep, W, H);
   gr.fillStyle = "#D2C9EE"; gr.font = "700 26px Figtree";
   gr.fillText(`${i + 1} · ${h.t.toFixed(1)} s`, sep + i * (W + sep) + 8, H + sep + 36);
 });
