@@ -5,7 +5,19 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const ANCHO = 1080, ALTO = 1920;
+// El formato: vertical (1080 × 1920, el de siempre) u horizontal (1920 × 1080), si el guion.json del proyecto que se
+// le pasa a la herramienta dice "formato": "horizontal".
+function formato() {
+  for (const a of process.argv.slice(1)) { // (en los hilos de render.mjs, el proyecto llega en su argv)
+    if (a.startsWith("--")) continue;
+    for (const c of [resolve(a), join(RAIZ, "videos", a), join(RAIZ, a)]) {
+      const f = join(c, "guion.json");
+      if (existsSync(f)) { try { return JSON.parse(readFileSync(f, "utf8")).formato; } catch { return undefined; } }
+    }
+  }
+}
+export const HORIZONTAL = formato() === "horizontal";
+export const ANCHO = HORIZONTAL ? 1920 : 1080, ALTO = HORIZONTAL ? 1080 : 1920;
 
 export function fallo(msg) {
   console.error(`\n✗ ${msg}\n`);

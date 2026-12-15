@@ -6,12 +6,13 @@
 import * as k from "#kit";
 import { v } from "#voz";
 import { bloques, dibujarSubtitulos } from "../motor/lib/subtitulos.mjs";
+import { ANCHO, ALTO, HORIZONTAL } from "../motor/lib/comun.mjs";
 
-const BLOQUES = bloques(v.palabras, v.duracion), SUBS = k.fijar(k.lienzo(1080, 1920));
+const BLOQUES = bloques(v.palabras, v.duracion), SUBS = k.fijar(k.lienzo(ANCHO, ALTO));
 export function sombraSubtitulos(g, t) {
   const c = SUBS.getContext("2d");
-  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920);
-  dibujarSubtitulos(c, t, BLOQUES, "arriba");
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, ANCHO, ALTO);
+  dibujarSubtitulos(c, t, BLOQUES, HORIZONTAL ? "abajo" : "arriba");
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none";
   for (const [blur, al, dy] of [[28, 0.9, 6], [10, 0.85, 3]]) {
     g.shadowColor = `rgba(0,0,0,${al})`; g.shadowBlur = blur; g.shadowOffsetX = 4000; g.shadowOffsetY = dy;

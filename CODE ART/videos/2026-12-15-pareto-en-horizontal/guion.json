@@ -1,0 +1,69 @@
+{
+  "titulo": "PARETO: MAZ promotional agents (horizontal)",
+  "idioma": "en",
+  "formato": "horizontal",
+  "subtitulos": "abajo",
+  "frases": [
+    {
+      "texto": "Did you know that, of every five dollars we invest in promotions, one is lost?",
+      "clave": "lost",
+      "hook": true
+    },
+    {
+      "texto": "AI agents are already rescuing it.",
+      "clave": "agents",
+      "hook": true
+    },
+    {
+      "texto": "Our zone creates about 1.2 billion promotions a year.",
+      "clave": "1.2",
+      "dicho": "Our zone creates about one point two billion promotions a year."
+    },
+    {
+      "texto": "No one can review that by hand.",
+      "clave": "hand"
+    },
+    {
+      "texto": "So every day, as soon as the databases are updated in Brewdat 4.0, the agents get to work inside CrewAI, under ASIMOV governance.",
+      "clave": "day"
+    },
+    {
+      "texto": "They measure every promotion with two questions: did volume go up? Did it pay back the investment?",
+      "clave": "measure"
+    },
+    {
+      "texto": "The ones that didn't aren't deleted: the agents find another one from the same strategy that already worked with customers who buy alike.",
+      "clave": "worked"
+    },
+    {
+      "texto": "Then they build a summary for each region and email it to the business team.",
+      "clave": "email"
+    },
+    {
+      "texto": "The team picks the ones that fit their monthly strategy and loads them into BEES.",
+      "clave": "BEES"
+    },
+    {
+      "texto": "And the promotions dashboard shows how much the country improves.",
+      "clave": "dashboard"
+    },
+    {
+      "texto": "We've already run two productive pilots. In Colombia's, 74% of the investment that wasn't working moved into promotions that actually sell.",
+      "clave": "74%",
+      "dicho": "We've already run two productive pilots. In Colombia's, seventy-four percent of the investment that wasn't working moved into promotions that actually sell."
+    },
+    {
+      "texto": "Across the country, 30% of promotions don't work, and the goal is to improve 30% of them.",
+      "clave": "goal",
+      "dicho": "Across the country, thirty percent of promotions don't work, and the goal is to improve thirty percent of them."
+    },
+    {
+      "texto": "Imagine if we made all our decisions with real data, not intuition.",
+      "clave": "data"
+    },
+    {
+      "texto": "This is PARETO, MAZ's promotional agents.",
+      "clave": "PARETO"
+    }
+  ]
+}

@@ -61,7 +61,7 @@ let avisado = 0;
 const trozos = [];
 for (let i = 0; i < nh; i++) {
   const a = primero + Math.floor((total * i) / nh), b = primero + Math.floor((total * (i + 1)) / nh), seg = join(tmp, `trozo-${String(i).padStart(2, "0")}.mp4`);
-  const w = new Worker(new URL("./lib/hilo.mjs", import.meta.url), { workerData: { dir, primero: a, ultimo: b, fps, salida: seg, calidad: borrador ? "borrador" : "final" } });
+  const w = new Worker(new URL("./lib/hilo.mjs", import.meta.url), { argv: [dir], workerData: { dir, primero: a, ultimo: b, fps, salida: seg, calidad: borrador ? "borrador" : "final" } });
   trozos.push({ seg, fin: new Promise((ok, mal) => {
     w.on("message", (m) => {
       hechos[i] = m.hechos;

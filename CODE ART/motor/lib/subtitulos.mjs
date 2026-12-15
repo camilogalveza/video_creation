@@ -4,12 +4,13 @@
 // Las palabras no se mueven al pasar de negrita a gris: cada una tiene su sitio desde que aparece el bloque.
 import { GlobalFonts } from "@napi-rs/canvas";
 import { join } from "node:path";
-import { RAIZ } from "./comun.mjs";
+import { HORIZONTAL, RAIZ } from "./comun.mjs";
 
 for (const p of ["Medium", "Bold", "ExtraBold"]) GlobalFonts.registerFromPath(join(RAIZ, "letra", `Figtree-${p}.ttf`), "Figtree");
 
 export const ESTILO = {
-  tam: 74, linea: 82, izq: 170, ancho: 740, arriba: 318, abajo: 1200, hueco: 19,
+  // en horizontal (1920 × 1080), más pequeños y abajo, centrados en una franja de 1200
+  ...(HORIZONTAL ? { tam: 56, linea: 64, izq: 360, ancho: 1200, arriba: 70, abajo: 925, hueco: 15 } : { tam: 74, linea: 82, izq: 170, ancho: 740, arriba: 318, abajo: 1200, hueco: 19 }),
   tinta: "#ffffff", dicha: "#7b818a", marca: "#2f7cf6",
   anticipo: 0.08, // la palabra aparece un poco antes de oírse, para que se lea a tiempo
 };
