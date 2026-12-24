@@ -49,7 +49,7 @@ function tierra(g, lon0, calor) {
 }
 
 // ---------------------------------------------------------------- las chimeneas, en el borde del planeta
-const FAB = [-152, -118, -84, -50, -20].map((a, i) => ({ a: a * rad, t: Tgases - 0.35 + i * 0.13, i }));
+export const FAB = [-152, -118, -84, -50, -20].map((a, i) => ({ a: a * rad, t: Tgases - 0.35 + i * 0.13, i }));
 function fabrica(g, e, i) {
   g.save(); g.scale(e, e);
   const cuerpo = (x, y, w, h, a, b) => { const c = g.createLinearGradient(x, 0, x + w, 0); c.addColorStop(0, a); c.addColorStop(1, b); g.fillStyle = c; g.fillRect(x, y, w, h); };
