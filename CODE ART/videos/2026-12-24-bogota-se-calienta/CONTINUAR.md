@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 4.
+- Aprobar la escena 5.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -22,8 +22,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 1 (el hook, 0–8,2 s): v1 aprobada («Apruebo»), y la voz también
   - [x] escena 2 (el termómetro y el teleférico, hasta 19,7 s): v1 aprobada («Apruebo»)
   - [x] escena 3 (la cobija y el ladrillo, hasta 30,8 s): v1 aprobada («Apruebo»)
-  - [ ] escena 4 (los barrios y el árbol, hasta 39,5 s): borrador v1 enseñado
-  - [ ] escena 5 (el remate y el cierre)
+  - [x] escena 4 (los barrios y el árbol, hasta 39,5 s): v1 aprobada («Apruebo»)
+  - [ ] escena 5 (el remate y el cierre): borrador v1 enseñado
 - [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
