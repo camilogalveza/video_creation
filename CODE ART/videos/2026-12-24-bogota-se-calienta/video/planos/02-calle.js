@@ -83,7 +83,7 @@ function senorRuana(g, x, y, e, paso) {
   const h = g.createLinearGradient(-60, 0, 60, 0); h.addColorStop(0, "#4b4f5a"); h.addColorStop(1, "#1d1f27"); g.fillStyle = h; g.beginPath(); g.ellipse(0, -416, 62, 13, 0, 0, 6.28); g.fill(); g.beginPath(); g.moveTo(-36, -418); g.quadraticCurveTo(-36, -474, -12, -466); g.quadraticCurveTo(0, -460, 12, -466); g.quadraticCurveTo(36, -474, 36, -418); g.fill(); g.fillStyle = "#0f1016"; g.fillRect(-36, -430, 72, 10);
   g.restore();
 }
-function senoraHoy(g, x, y, e, paso) {
+export function senoraHoy(g, x, y, e, paso) {
   g.save(); g.translate(x, y); g.scale(e, e);
   g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(14, 0, 78, 13, 0, 0, 6.28); g.fill();
   piernas(g, paso, "#3b67a8", -200, "#f4f4f4"); g.translate(0, -Math.abs(Math.cos(paso)) * 5);

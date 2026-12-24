@@ -88,7 +88,7 @@ export function dibuja(g, t) {
   }
   // las ondas que salen: rizos naranjas que suben y se separan del muro
   for (const o of ondas) {
-    const u = (t - o.t0) / 1.25; if (u < 0 || u > 1) continue; const a = Math.sin(Math.PI * u), N = 26;
+    const u = (t - o.t0) / 1.25; if (u < 0 || u > 1) continue; const a = Math.sin(Math.PI * u) * (1 - tr(t, f.fin - 0.2, f.fin + 0.06)), N = 26;
     for (const [lw, col] of [[15, `rgba(255,90,20,${0.32 * a})`], [6, `rgba(255,205,120,${0.85 * a})`]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let i = 0; i <= N; i++) { const s = i / N, yy = o.p[1] - 60 - 260 * u - s * o.h * 0.75, xx = o.p[0] + o.dx * u + Math.sin(s * 9 + o.f - t * 7) * o.w; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); } g.stroke(); }
   }
   g.restore(); g.restore();
