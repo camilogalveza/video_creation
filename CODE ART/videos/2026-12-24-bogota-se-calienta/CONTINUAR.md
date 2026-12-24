@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar la escena 1 (revisar/escena 1 v1 (borrador).mp4).
+- Aprobar la escena 2.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -19,8 +19,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz (una sola vez, con el guion cerrado)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook, 0–8,2 s): borrador v1 enseñado
-  - [ ] escena 2 (el termómetro y el teleférico, hasta 19,7 s)
+  - [x] escena 1 (el hook, 0–8,2 s): v1 aprobada («Apruebo»), y la voz también
+  - [ ] escena 2 (el termómetro y el teleférico, hasta 19,7 s): borrador v1 enseñado
   - [ ] escena 3 (la cobija y el ladrillo, hasta 30,8 s)
   - [ ] escena 4 (los barrios y el árbol, hasta 39,5 s)
   - [ ] escena 5 (el remate y el cierre)
