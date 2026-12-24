@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Aprobar el video completo (completo v1 enseñado; miniatura y descripciones ya en final/).
+- Nada: video aprobado. Queda decidir si se guarda lo aprendido.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -24,9 +24,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
   - [x] escena 3 (la cobija y el ladrillo, hasta 30,8 s): v1 aprobada («Apruebo»)
   - [x] escena 4 (los barrios y el árbol, hasta 39,5 s): v1 aprobada («Apruebo»)
   - [x] escena 5 (el remate y el cierre): v1 aprobada («Apruebo, ponle los efectos de sonido»)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
       miniatura y las descripciones)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo
