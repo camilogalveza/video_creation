@@ -10,7 +10,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Nada: video aprobado. Queda decidir si se guarda lo aprendido.
+- Nada: video entregado y lo aprendido, guardado («Guárdalo»).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
