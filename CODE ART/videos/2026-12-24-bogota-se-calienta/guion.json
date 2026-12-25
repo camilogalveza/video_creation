@@ -1,0 +1,50 @@
+{
+  "titulo": "Bogotá se calienta",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "texto": "¿Por qué en Bogotá ya no hace tanto frío como antes?",
+      "clave": "frío",
+      "hook": true
+    },
+    {
+      "texto": "Es como si la ciudad entera se hubiera deslizado doscientos metros montaña abajo.",
+      "clave": "abajo",
+      "hook": true
+    },
+    {
+      "texto": "En los años sesenta, el promedio era de 12,6 grados; hoy ronda los 14.",
+      "clave": "14",
+      "dicho": "En los años sesenta, el promedio era de doce coma seis grados; hoy ronda los catorce."
+    },
+    {
+      "texto": "Parece poquito, pero en la montaña cada grado cuenta: bajas, y hace más calor.",
+      "clave": "grado"
+    },
+    {
+      "texto": "Una parte viene de todo el planeta: los gases que quemamos lo envuelven como una cobija.",
+      "clave": "cobija"
+    },
+    {
+      "texto": "La otra la ponemos en la ciudad: el asfalto y el ladrillo se tragan el sol de día y lo sueltan de noche.",
+      "clave": "ladrillo"
+    },
+    {
+      "texto": "Por eso hay barrios hasta dos grados más calientes que otros.",
+      "clave": "barrios"
+    },
+    {
+      "texto": "Y donde hay árboles, pasa al revés: su sombra enfría el suelo casi dos grados.",
+      "clave": "árboles"
+    },
+    {
+      "texto": "Así que Bogotá no bajó de la montaña: fue el calor el que subió hasta ella.",
+      "clave": "calor"
+    },
+    {
+      "texto": "Envíaselo a ese amigo que todavía sale con chaqueta, por si acaso.",
+      "clave": "chaqueta"
+    }
+  ]
+}

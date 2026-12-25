@@ -31,9 +31,12 @@ entregar un video, propón en 2-3 líneas qué añadir aquí o a `piezas/`; entr
   - Nada se solapa: las cifras, libres y fuera de la franja de los subtítulos; el texto en pantalla, con sombra.
   - Fondo neutro, sin tintes.
   - Pantalla partida: una cámara por mitad, en un solo eje y alineadas, con el objeto centrado.
+- **El calor** se dibuja como un resplandor naranja suave que deja ver lo que envuelve; muy intenso, parece un incendio.
 
 ## Técnica (el motor y el kit)
 
+- **`k.mezColor` nunca dentro de otro `k.mezColor`:** solo entiende «#rrggbb» y devuelve «rgb()»; anidado, no pinta nada y
+  el dibujo desaparece sin avisar.
 - **Nunca `fillText` al cargar un módulo** (texturas con letras): los subtítulos del render salen sin tildes. Las
   texturas con texto se hacen la primera vez que se dibujan (`hecha ??= hacer()`).
 - `ellipse` con un barrido de 2π o más se queda en un arco pequeño: para un círculo que se dibuja de un trazo, como
