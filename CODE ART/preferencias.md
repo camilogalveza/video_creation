@@ -5,8 +5,17 @@ Respondió «úsalas por defecto» al configurar (4 de diciembre de 2026).
 ## Público
 - Español de Latinoamérica. Voz latina (Antonio).
 
+## Marca
+- **Código Fit** (aprobada el 31 de diciembre de 2026). Eslogan: «Descifra cómo funciona tu cuerpo».
+- Símbolo `</>` con una mancuerna en medio. Imágenes en `marca/codigo-fit/` (`generar.cjs` las vuelve a dibujar).
+- Colores: verde lima #C8FF3E, verde casi negro #0C1712, crema #FFF6E3.
+- Más adelante quiere vender algo relacionado; todavía no decidió qué.
+
 ## Mi nicho
-- Sin nicho fijo: temas de curiosidad general. Si elige uno, se copia aquí su ficha de `packs/nichos.md`.
+- Fitness y nutrición, con videos animados que despierten curiosidad.
+- **Para quién:** principiantes que quieren verse y sentirse mejor (propuesto por la IA; falta que lo confirme).
+- **Tono y límites (propuestos por la IA):** cercano y curioso. Se explica cómo funciona el cuerpo, con fuente fiable. Sin
+  dietas milagro, promesas de resultados, consejos médicos ni burlas sobre el peso.
 
 ## Cierre
 - «Envíaselo a ese amigo que...» (adaptado a cada tema).
@@ -15,7 +24,7 @@ Respondió «úsalas por defecto» al configurar (4 de diciembre de 2026).
 - Con efectos de sonido.
 
 ## Portadas
-- Color: el rojo de CODE ART (#FF3B30), estilo impacto. Sin nombre ni @ en el flyer.
+- Color: el verde lima de Código Fit (#C8FF3E), estilo impacto. Sin nombre ni @ en el flyer.
 
 ## Descripciones
 - CTA: enviar a un amigo y una pregunta para comentar.
