@@ -152,7 +152,7 @@ function manga(E, giro) {
   const torso = poli([...suaves([[12, -190], [-96, -230], [-300, -282], [-620, -340], [-1000, -390]], false, 6), ba(-900, 1700), ...suaves([ba(-120, 1700), ba(-110, 900), ba(-74, 420), ba(-22, 130), [-176, 196], [-120, 120], [0, -60]], false, 6)]);
   const X0 = dob[0][0], X1 = dob[dob.length - 1][0], yd = new Float32Array(65); for (let i = 0, j = 0; i < 65; i++) { const x = mez(X0, X1, Math.min(1, i / 63)); while (j < dob.length - 2 && dob[j + 1][0] < x) j++; yd[i] = mez(dob[j][1], dob[j + 1][1], acota((x - dob[j][0]) / (dob[j + 1][0] - dob[j][0] || 1))); }
   E.dob = { x0: X0, q: 63 / (X1 - X0), y: yd };                                  // la altura del dobladillo, para su sombra en la piel
-  return { dob, sisa, torso, m, M, tras: tabla(() => 166, -240, 330), del: tabla(xs, -240, 330, 120), forma: poli([...dob, ...arriba, ...sisa, p0]) };
+  return { dob, sisa, torso, m, M, tras: tabla(() => 166, -240, 330, 120), del: tabla(xs, -240, 330, 120), forma: poli([...dob, ...arriba, ...sisa, p0]) };
 }
 function iluminaTela(E, S, v, forma, nombre) {
   const l = luzDe(v), { B } = E, { m } = S, sueltos = 1 - 0.45 * acota(m / 1.2), suya = nombre === "manga";
@@ -245,7 +245,7 @@ function agua(g, E, v, t, op) {
   const globo = poli(contornoBola({ ...B, a: B.a * k1, b: B.b * k1 }, 0, 6.2832, 72)), h = k1 * Math.hypot(B.b * gx, B.a * gy), w = k1 * Math.hypot(B.b * ax, B.a * ay), s0 = h * (1 - 2 * acota(nivel)), en = (p, q) => [B.x + p * ax + q * gx, B.y + p * ay + q * gy];
   const onda = (p, f) => ola * h * (0.1 * Math.sin((p / w) * 2.6 - t * 7.2 + f) + 0.055 * Math.sin((p / w) * 5.3 + t * 9.1 + f * 1.7) + 0.16 * (p / w) * Math.sin(t * 5.4 + f * 0.4)), N = 30, del = [], tra = [], fondo = 0.13 * Math.sqrt(Math.max(0.05, 1 - (s0 / h) ** 2)) * w;
   for (let i = 0; i <= N; i++) { const p = w * 1.05 * (2 * (i / N) - 1), c = Math.sqrt(Math.max(0, 1 - (p / w) ** 2)); del.push(en(p, s0 + fondo * c * 0.6 + onda(p, 0))); tra.push(en(p, s0 - fondo * c * 0.6 + onda(p, 1.1) * 0.7)); }
-  const abajo = [en(w * 1.4, h * 1.5), en(-w * 1.4, h * 1.5)], cuerpo = globo.op(poli([...del, ...abajo]), PathOp.Intersect), cara = globo.op(poli([...tra, ...del.slice().reverse()]), PathOp.Intersect), vb = ventana(g, globo.getBounds());
+  const abajo = [en(w * 1.4, h * 1.5), en(-w * 1.4, h * 1.5)], cuerpo = new Path2D(globo).op(poli([...del, ...abajo]), PathOp.Intersect), cara = new Path2D(globo).op(poli([...tra, ...del.slice().reverse()]), PathOp.Intersect) /* op() cambia el propio camino: sobre copias */, vb = ventana(g, globo.getBounds());
   // el aire del globo y su membrana
   g.save(); g.clip(globo); g.fillStyle = "rgba(120,200,255,0.13)"; g.fill(globo);
   const d = g.createLinearGradient(...en(0, s0 - fondo), ...en(0, s0 + fondo * 1.4)); d.addColorStop(0, "rgba(60,140,240,0.75)"); d.addColorStop(1, "rgba(196,236,255,0.95)"); g.fillStyle = d; g.fill(cara);
@@ -267,8 +267,8 @@ function agua(g, E, v, t, op) {
 // ---------------------------------------------------------------- el nudo del globo y el chorro
 // Sale de (x, y) hacia el ángulo a (radianes, en la pantalla). En píxeles de la pantalla y con su gravedad.
 function chorrito(g, x, y, a, e, f, t) {
-  if (f <= 0.01) return; const V = (900 + 900 * f) * Math.sqrt(e), G = 2300, N = 34, dur = 0.9, P = (u, da = 0, kv = 1) => { const s = t - u, an = a + 0.1 * Math.sin(s * 23) + 0.06 * Math.sin(s * 37 + 1) + da, v = V * kv * (0.9 + 0.1 * Math.sin(s * 31)); return [x + Math.cos(an) * v * u, y + Math.sin(an) * v * u + 0.5 * G * u * u]; };
-  const C = [], W = []; for (let i = 0; i <= N; i++) { const u = (i / N) * dur; C.push(P(u)); W.push(e * f * (8 + 34 * u) * (1 + 0.24 * Math.sin((t - u) * 52) * rampa(u, 0.05, 0.3)) * (1 - 0.55 * rampa(u, 0.45, dur))); }
+  if (f <= 0.01) return; const V = (900 + 900 * f) * Math.sqrt(e), G = 2300, N = 34, dur = 0.9, P = (u, da = 0, kv = 1) => { const s = t - u, an = a + 0.035 * Math.sin(s * 19) + 0.02 * Math.sin(s * 31 + 1) + da, v = V * kv * (0.9 + 0.1 * Math.sin(s * 31)); return [x + Math.cos(an) * v * u, y + Math.sin(an) * v * u + 0.5 * G * u * u]; };
+  const C = [], W = []; for (let i = 0; i <= N; i++) { const u = (i / N) * dur; C.push(P(u)); W.push(e * f * (8 + 34 * u) * (1 + 0.2 * Math.sin((t - u) * 40) * rampa(u, 0.05, 0.3)) * (1 - 0.55 * rampa(u, 0.45, dur))); }
   const cinta = (q, dx) => { const o = [], i1 = []; C.forEach(([X, Y], i) => { const p = C[Math.max(0, i - 1)], n = C[Math.min(N, i + 1)], l = Math.hypot(n[0] - p[0], n[1] - p[1]) || 1, nx = -(n[1] - p[1]) / l, ny = (n[0] - p[0]) / l; o.push([X + nx * W[i] * (q + dx), Y + ny * W[i] * (q + dx)]); i1.push([X - nx * W[i] * (q - dx), Y - ny * W[i] * (q - dx)]); }); return poli([...o, ...i1.reverse()]); };
   g.save(); g.fillStyle = "rgba(74,155,255,0.25)"; g.fill(cinta(1.9, 0)); g.fillStyle = "#2F7BE8"; g.fill(cinta(1, 0)); g.fillStyle = "#6CB6FF"; g.fill(cinta(0.66, 0.22)); g.fillStyle = "rgba(240,250,255,0.95)"; g.fill(cinta(0.2, 0.4));
   const r = k.azar(9); for (let i = 0; i < 64; i++) { const p = 0.5 + 0.5 * r(), u = ((t / p + r()) % 1) * p * 1.05, da = (r() - 0.5) * 0.5, kv = 0.7 + 0.5 * r(), z = e * (3 + 11 * r() * r()) * (0.5 + 0.5 * f), [X, Y] = P(u, da, kv), [X2, Y2] = P(u + 0.012, da, kv), an = Math.atan2(Y2 - Y, X2 - X); if (r() > 0.35 + 0.65 * f) continue; g.save(); g.translate(X, Y); g.rotate(an); g.fillStyle = "#3F90F5"; g.beginPath(); g.ellipse(0, 0, z * 1.5, z, 0, 0, 6.28); g.fill(); g.rotate(-an); g.fillStyle = "rgba(235,248,255,0.9)"; g.beginPath(); g.arc(-z * 0.3, -z * 0.34, z * 0.34, 0, 6.28); g.fill(); g.restore(); }
@@ -277,7 +277,7 @@ function chorrito(g, x, y, a, e, f, t) {
 function nudo(g, x, y, a, e, piel, sale, t) { // la boquilla atada del globo: cuello, nudo y labio
   if (sale <= 0.01) return; g.save(); g.translate(x, y); g.rotate(a); g.scale(e * sale * (1 + 0.04 * Math.sin(t * 40)), e * sale); g.lineJoin = "round";
   const tona = (A1, B1) => `rgb(${k.mezRgb(B1, A1, piel)})`, d = g.createLinearGradient(0, -34, 0, 34); d.addColorStop(0, tona("250,196,160", "214,244,255")); d.addColorStop(0.45, tona("214,128,92", "88,168,240")); d.addColorStop(1, tona("120,58,36", "20,70,150"));
-  const p = poli([...suaves([[-46, -52], [-16, -34], [10, -15], [22, -11], [34, -17], [52, -30], [60, -27]], false, 6), ...suaves([[60, 27], [52, 30], [34, 17], [22, 11], [10, 15], [-16, 34], [-46, 52]], false, 6)]); g.fillStyle = d; g.fill(p);
+  const p = poli([...suaves([[-26, -30], [-10, -24], [10, -15], [22, -11], [34, -17], [52, -30], [60, -27]], false, 6), ...suaves([[60, 27], [52, 30], [34, 17], [22, 11], [10, 15], [-10, 24], [-26, 30]], false, 6)]); g.fillStyle = d; g.fill(p);
   for (const [X, w, h] of [[16, 9, 15], [25, 9, 14]]) { g.fillStyle = tona("196,104,72", "70,150,230"); g.beginPath(); g.ellipse(X, 0, w * 0.62, h, 0.12, 0, 6.28); g.fill(); g.strokeStyle = tona("255,214,184", "224,246,255"); g.lineWidth = 2.4; g.beginPath(); g.ellipse(X - 1, 0, w * 0.5, h * 0.86, 0.12, 3.4, 4.9); g.stroke(); }
   g.fillStyle = tona("232,150,112", "130,200,255"); g.beginPath(); g.ellipse(58, 0, 10, 31, 0, 0, 6.28); g.fill(); g.fillStyle = tona("92,36,24", "12,44,110"); g.beginPath(); g.ellipse(60, 0, 5, 19, 0, 0, 6.28); g.fill(); g.strokeStyle = "rgba(255,255,255,0.6)"; g.lineWidth = 2.6; g.beginPath(); g.ellipse(58, 0, 8.5, 28, 0, 3.5, 5.2); g.stroke(); g.restore();
 }

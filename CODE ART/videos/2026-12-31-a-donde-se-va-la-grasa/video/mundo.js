@@ -4,7 +4,7 @@ import * as k from "#kit";
 import { v } from "#voz";
 import { bola, burbuja, celulaGrasa, resplandor, tejidoGraso } from "#piezas/celulas.js";
 
-const { mez, suave, tramo } = k, { abs, cos, exp, hypot, max, min, sin } = Math, TAU = 6.2832;
+const { mez, suave, tramo } = k, { PI, abs, cos, exp, hypot, max, min, sin } = Math, TAU = 6.2832;
 export const lim = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 
 // ---------------------------------------------------------------- resortes
@@ -15,22 +15,24 @@ export const golpe = (t, t0, fre = 3, freno = 5) => { const u = t - t0; return u
 
 // ---------------------------------------------------------------- la bola de oro
 // Los ojos, en el marco de la bola (un círculo de radio r en el origen). mira: [x, y] de −1 a 1; abre: 0 cerrados, 1, 1,2 de susto;
-// parpado: 0 a 1, a media asta; cejas: −1 pena, 1 empeño; aprieta: 0 a 1, los cierra con fuerza (> <).
-export function ojos(g, r, { mira = [0, 0], abre = 1, parpado = 0, cejas = 0, aprieta = 0, guina = 0 } = {}) {
+// parpado: 0 a 1, a media asta; cejas: −1 pena, 1 empeño; aprieta: 0 a 1, los cierra con fuerza (> <); rie: 0 a 1, de gusto (^ ^);
+// giro: un ángulo: cada pupila da vueltas por su lado (mareo).
+export function ojos(g, r, { mira = [0, 0], abre = 1, parpado = 0, cejas = 0, aprieta = 0, rie = 0, giro } = {}) {
   const R = r * 0.285, sep = r * 0.325, X = mira[0] * r * 0.19, Y = -r * 0.06 + mira[1] * r * 0.24;
   for (const l of [-1, 1]) {
-    const x = X + l * sep * (1 - 0.1 * abs(mira[0])), e = R * (1 + 0.07 * l * mira[0]), a = abre * (1 - aprieta);
+    const x = X + l * sep * (1 - 0.1 * abs(mira[0])), e = R * (1 + 0.07 * l * mira[0]), a = abre * (1 - aprieta) * (1 - rie), mx = giro === undefined ? mira[0] : 0.85 * cos(giro * l), my = giro === undefined ? mira[1] : 0.85 * sin(giro * l);
     g.save(); g.translate(x, Y);
     if (a < 0.16) {
       g.strokeStyle = "#3A1703"; g.lineWidth = r * 0.075; g.lineCap = g.lineJoin = "round"; g.beginPath();
       if (aprieta > 0.5) { g.moveTo(l * e * 0.7, -e * 0.62); g.lineTo(-l * e * 0.62, 0); g.lineTo(l * e * 0.7, e * 0.55); }
+      else if (rie > 0.5) { g.moveTo(-e * 0.85, e * 0.34); g.quadraticCurveTo(0, -e * 1.15, e * 0.85, e * 0.34); }
       else { g.moveTo(-e * 0.8, 0); g.quadraticCurveTo(0, e * 0.5, e * 0.8, 0); }
       g.stroke(); g.restore(); continue;
     }
     const rx = e * (0.94 + 0.06 * a), ry = e * 1.2 * a;
     g.fillStyle = "rgba(92,38,2,0.42)"; g.beginPath(); g.ellipse(r * 0.012, r * 0.025, rx * 1.12, ry * 1.1, 0, 0, TAU); g.fill();
     g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, TAU); const b = g.createRadialGradient(-rx * 0.3, -ry * 0.4, 0, 0, 0, max(rx, ry) * 1.1); b.addColorStop(0, "#FFFFFF"); b.addColorStop(0.66, "#FFFBEF"); b.addColorStop(1, "#D9B98A"); g.fillStyle = b; g.fill(); g.clip();
-    const p = e * 0.62, px = mira[0] * rx * 0.42 - l * rx * 0.08, py = mira[1] * ry * 0.42;
+    const p = e * 0.62, px = mx * rx * 0.42 - l * rx * 0.08, py = my * ry * 0.42;
     g.fillStyle = "#6B2E05"; g.beginPath(); g.arc(px, py, p, 0, TAU); g.fill(); g.fillStyle = "#160802"; g.beginPath(); g.arc(px, py, p * 0.8, 0, TAU); g.fill();
     const c = g.createRadialGradient(px + p * 0.2, py + p * 0.5, 0, px + p * 0.2, py + p * 0.5, p * 0.7); c.addColorStop(0, "rgba(255,166,40,0.75)"); c.addColorStop(1, "rgba(255,150,30,0)"); g.fillStyle = c; g.beginPath(); g.arc(px, py, p * 0.8, 0, TAU); g.fill();
     g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(px - p * 0.32, py - p * 0.36, p * 0.3, 0, TAU); g.fill(); g.beginPath(); g.arc(px + p * 0.34, py + p * 0.3, p * 0.13, 0, TAU); g.fill();
@@ -95,7 +97,7 @@ export function cuarto(g, cam, { t = 0, oro: L = 1, mece = 0 } = {}) {
 const T2 = v.frase(2).fin;
 export const Tpiel = T2 + 0.3;                          // cuándo se atraviesa la piel
 export const POR_E = 0.036;                             // escala del mar por cada unidad de escala del cuerpo de vidrio
-export const caida = k.curva([[T2 - 0.06, Math.log(1.36 * POR_E)], [T2 + 0.06, Math.log(1.47 * POR_E)], [T2 + 0.18, Math.log(3 * POR_E)], [T2 + 0.3, Math.log(8.5 * POR_E)], [T2 + 0.42, Math.log(15 * POR_E)], [T2 + 0.68, Math.log(18.5 * POR_E)], [v.frase(3).t("globos"), Math.log(1.5)]], 0, 0.3);
+export const caida = k.curva([[T2 - 0.06, Math.log(1.36 * POR_E)], [T2 + 0.06, Math.log(1.47 * POR_E)], [T2 + 0.18, Math.log(3 * POR_E)], [T2 + 0.3, Math.log(8.5 * POR_E)], [T2 + 0.42, Math.log(15 * POR_E)], [T2 + 0.68, Math.log(18.5 * POR_E)], [v.frase(3).t("globos"), Math.log(1.22)]], 0, 0.3);
 const TROZO = k.fijar(k.lienzo(1080, 1920));
 // Alrededor del tejido vivo, más globos con su misma trama (352 × 296), cada uno una foto: así no hay costuras.
 let FOTOS; const fotos = () => (FOTOS ??= Array.from({ length: 6 }, (_, i) => { const l = k.lienzo(330), c = l.getContext("2d"); celulaGrasa(c, { x: 165, y: 165, r: 148, t: 1.7 * i, semilla: i + 3 }); return k.fijar(l); }));
@@ -109,11 +111,11 @@ const ORLA = 130; function borde(c) { c.globalCompositeOperation = "destination-
 const SUELTOS = (() => { const r = k.azar(91); return Array.from({ length: 13 }, (_, i) => { const a = i * 2.4 + r() * 0.7, d = 430 + 480 * r(); return { x: cos(a) * d * 0.85, y: sin(a) * d * 1.3, h: 0.5 + 1.9 * ((i * 0.618) % 1), r: 110 + 90 * r() }; }).sort((a, b) => a.h - b.h); })();
 // El mar visto desde la altura que toque: en el centro, el mismo tejido de la escena 2, vivo.
 export function marDeGlobos(g, t, { escala = exp(caida(t)), x = 540, y = 960, op = {}, sueltos = 1 } = {}) {
-  g.save(); g.fillStyle = "#3a1a03"; g.fillRect(-40, -40, 1160, 2000); g.translate(x, y); g.scale(escala, escala); const lejos = escala < 1.2, F = fotos();
-  if (lejos) for (const c of LEJOS) { const R = c.r * 1.115; if (abs(c.x) - R > 560 / escala || abs(c.y) - R > 1000 / escala) continue; g.drawImage(F[c.n], c.x - R, c.y - R, R * 2, R * 2); }
+  g.save(); g.fillStyle = "#3a1a03"; g.fillRect(-300, -300, 1680, 2520); g.translate(x, y); g.scale(escala, escala); const lejos = escala < 1.3, F = fotos();
+  if (lejos) for (const c of LEJOS) { const R = c.r * 1.115; if (abs(c.x) - R > 700 / escala || abs(c.y) - R > 1080 / escala) continue; g.drawImage(F[c.n], c.x - R, c.y - R, R * 2, R * 2); }
   const c = TROZO.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, 1080, 1920); tejidoGraso(c, { t, vena: false, velo: 0, ...op }); if (lejos) borde(c); g.drawImage(TROZO, -540, -960); g.restore();
   // hondo: la luz está en el centro y los bordes se pierden
-  const q = g.createRadialGradient(x, y, 160, x, y, 1080); q.addColorStop(0, "rgba(255,200,90,0.16)"); q.addColorStop(0.35, "rgba(70,26,0,0.06)"); q.addColorStop(1, "rgba(34,12,0,0.86)"); g.fillStyle = q; g.fillRect(-40, -40, 1160, 2000);
+  const q = g.createRadialGradient(x, y, 160, x, y, 1080); q.addColorStop(0, "rgba(255,200,90,0.16)"); q.addColorStop(0.35, "rgba(70,26,0,0.06)"); q.addColorStop(1, "rgba(34,12,0,0.86)"); g.fillStyle = q; g.fillRect(-300, -300, 1680, 2520);
   if (sueltos) for (const s of SUELTOS) { const d = 1 / escala - s.h * 0.8; if (d < 0.1 || d > 2.6) continue; const R = s.r / d, X = x + s.x / d, Y = y + s.y / d; if (X < -R || X > 1080 + R || Y < -R || Y > 1920 + R) continue; const al = lim((2.6 - d) * 3) * lim((d - 0.1) * 8) * sueltos; g.save(); g.globalAlpha *= al; g.drawImage(sombra(), X - R * 1.3, Y - R * 1.2, R * 3, R * 3); g.restore(); bola(g, X, Y, R, "grasa", al); }
 }
 
@@ -127,6 +129,27 @@ export function gas(g, { x = 0, y = 0, r = 60, ang = 0, sx = 1, sy = 1, cara = {
   if (cara) ojos(g, r, cara); g.restore();
 }
 // La sombra cálida de arriba en las escenas de oro: ahí van los subtítulos. hondo: 1, cuando el oro lo baña todo.
-export function techo(g, al = 1, hondo = 0) { if (al <= 0) return; const q = g.createLinearGradient(0, 0, 0, 860), A = [[0, 0.8, 0.94], [0.45, 0.66, 0.9], [0.58, 0.52, 0.84], [0.72, 0.28, 0.42], [0.86, 0.09, 0.1], [1, 0, 0]]; for (const [u, a, b] of A) q.addColorStop(u, `rgba(30,10,0,${mez(a, b, hondo) * al})`); g.fillStyle = q; g.fillRect(-40, -40, 1160, 900); }
+export function techo(g, al = 1, hondo = 0) { if (al <= 0) return; const q = g.createLinearGradient(0, 0, 0, 980); for (const [u, a, b] of [[0, 0.8, 0.94], [0.4, 0.66, 0.89], [0.51, 0.52, 0.8], [0.62, 0.3, 0.52], [0.74, 0.12, 0.24], [0.87, 0.03, 0.07], [1, 0, 0]]) q.addColorStop(u, `rgba(30,10,0,${mez(a, b, hondo) * al})`); g.fillStyle = q; g.fillRect(-40, -40, 1160, 1020); }
+
+// ---------------------------------------------------------------- donde vive la bola: un globo de grasa, y ella dentro, en su aceite
+const F3 = v.frase(3), T3 = F3.inicio - 0.04, Tglo = F3.t("globos");
+// lo que mide en pantalla mientras caemos hacia él
+export const radioCasa = (t) => (t < T3 ? 165 * (exp(caida(t)) / exp(caida(T3))) ** 1.15 : 455 / (1 + 1.758 * (1 - tramo(t, T3, Tglo))));
+// lo que se inclina la superficie del aceite (lo mismo que hace celulaGrasa con semilla 1)
+export const inclina = (t, mece = 1) => mece * (0.13 * sin(t * 2.3 + 2.399) + 0.05 * sin(t * 3.9 + 4.798));
+// b: la bola, en radios del globo: x, y (desde el centro), r, sx, sy, ang, cara
+export function casa(g, { x = 540, y = 1000, r = 430, t = 0, lleno = 1, hunde = 0, mece = 1, sx = 1, sy = 1, al = 1, b = {}, encima } = {}) {
+  if (al <= 0.003 || r < 3) return; g.save(); g.globalAlpha *= al; g.drawImage(sombra(), x - r * 1.3, y - r * 1.15, r * 2.85, r * 2.85); g.translate(x, y); g.scale(sx, sy); g.translate(-x, -y);
+  const c = celulaGrasa(g, { x, y, r: r / (0.29 + 0.71 * lleno ** 0.75), lleno, hunde, mece, t, semilla: 1 }), q = (b.r ?? 0.4) * r, X = x + (b.x ?? 0) * r, Y = y + (b.y ?? 0.06) * r;
+  g.save(); g.clip(c.contorno); dentroDe(g, { ...b, x: X, y: Y, r: q, t }); encima?.(g, { x, y, r, nivel: (u) => y + r * (mez(-0.18, -0.66, lleno) + hunde * 0.12 + inclina(t, mece) * u) }); g.restore();
+  g.restore();
+}
+// Mientras caemos: ella, tan tranquila en su globo, hasta que nos ve venir
+export function caeCasa(g, t, { b = {}, ...o } = {}) { const u = tramo(t, T3, Tglo), R = radioCasa(t); casa(g, { x: 540 + 30 * sin(t * 2.1) * (1 - u), y: 985 + 25 * u + 16 * sin(t * 1.7) * (1 - u), r: R, t, al: tramo(t, Tpiel + 0.06, Tpiel + 0.2), b: { x: 0.07 * sin(t * 1.9), y: 0.1 + 0.05 * sin(t * 2.7), ang: 0.3, sx: 1 + 0.03 * sin(t * 5), sy: 1 - 0.03 * sin(t * 5), cara: { mira: [0.5 * sin(t * 1.3 + 2), 0.1], abre: 1, parpado: 0.3 }, ...b }, ...o }); }
+// la bola metida en aceite: una sombra de oro oscuro la separa, y el aceite la tiñe por debajo
+export function dentroDe(g, { x, y, r, t = 0, sx = 1, sy = 1, ang = 0, cara = {}, al = 1 }) {
+  g.save(); g.globalAlpha *= al; const S = g.createRadialGradient(x, y + r * 0.1, r * 0.7, x, y + r * 0.1, r * 1.5); S.addColorStop(0, "rgba(120,48,0,0.62)"); S.addColorStop(0.45, "rgba(130,56,0,0.3)"); S.addColorStop(1, "rgba(140,60,0,0)"); g.fillStyle = S; g.fillRect(x - r * 1.6, y - r * 1.5, r * 3.2, r * 3.2);
+  oro(g, { x, y, r, t, sx, sy, ang, cara: false, halo: 0 }); g.translate(x, y); g.rotate(ang); g.scale(sx, sy); g.rotate(-ang); g.lineWidth = r * 0.035; g.strokeStyle = "rgba(255,244,196,0.75)"; g.beginPath(); g.arc(0, 0, r * 0.985, 0, TAU); g.stroke(); if (cara) ojos(g, r, cara); g.restore();
+}
 
 export { mez, suave, tramo };

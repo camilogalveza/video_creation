@@ -8,7 +8,7 @@ import { v } from "#voz";
 import { bola as bolaOro, resplandor } from "#piezas/celulas.js";
 import { RUTAS, cuerpoVidrio, enRuta, organos } from "#piezas/organos.js";
 import { fondoDentro } from "#piezas/pintura.js";
-import { POR_E, Tpiel, caida, estela, golpe, lim, llega, marDeGlobos, ojos, oro, techo } from "../mundo.js";
+import { POR_E, Tpiel, caeCasa, caida, estela, golpe, lim, llega, marDeGlobos, ojos, oro, techo } from "../mundo.js";
 
 export const desde = "no";
 const { mez, suave, tramo } = k, { PI, abs, atan2, cos, exp, hypot, log, max, min, sin, sqrt } = Math;
@@ -113,7 +113,7 @@ export function dibuja(g, t) {
     g.save(); g.globalAlpha *= 1 - tramo(t, Tpiel - 0.2, Tpiel - 0.08); g.translate(b.x, b.y); g.rotate(b.ang); g.scale(mez(1, b.sx, 0.6), mez(1, b.sy, 0.6)); g.rotate(-b.ang); ojos(g, min(b.r, cabe(b.x, b.y) * 1.12), b.cara); g.restore(); g.restore();
   }
   if (dive && t > Tpiel - 0.16) {   // dentro de lo dorado: el mar de globos, del tamaño que toca
-    const R = b.r * c.e * 1.02, a = suave(w); g.save(); if (R < 1250) { g.beginPath(); g.arc(c.x + b.x * c.e, c.y + b.y * c.e, R, 0, 6.28); g.clip(); } g.globalAlpha *= a; marDeGlobos(g, t, {}); g.restore();
+    const R = b.r * c.e * 1.02, a = suave(w); g.save(); if (R < 1250) { g.beginPath(); g.arc(c.x + b.x * c.e, c.y + b.y * c.e, R, 0, 6.28); g.clip(); } g.globalAlpha *= a; marDeGlobos(g, t, {}); caeCasa(g, t); g.restore();
   }
   if (dive) {   // la piel: un aro de vidrio que se abre y pasa de largo
     const q = tramo(t, lanza + 0.1, Tpiel + 0.1); if (q > 0 && q < 1) { const R = b.r * c.e * (1.2 + 0.35 * q) + 60 * q, a = sin(q * PI) ** 0.7; g.save(); g.globalCompositeOperation = "screen"; for (const [o, l, al, col] of [[0, 150, 0.16, "120,220,255"], [30, 60, 0.3, "150,240,255"], [-26, 26, 0.4, "200,255,110"], [8, 7, 0.95, "255,255,255"]]) { g.lineWidth = l * (0.4 + q); g.strokeStyle = `rgba(${col},${al * a})`; g.beginPath(); for (let i = 0; i <= 60; i++) { const f = (i / 60) * 6.2832, ro = (R + o * (1 + q)) * (1 + 0.025 * sin(3 * f + t * 9) + 0.014 * sin(7 * f - t * 13)); g.lineTo(540 + cos(f) * ro, 960 + sin(f) * ro * 1.06); } g.closePath(); g.stroke(); } g.restore(); }

@@ -15,7 +15,7 @@ export const momentos = { gota: TG + 0.1, cae: TC, aire: TA - 0.12, sopla: TO };
 const LUCES = (() => { const r = k.azar(12); return Array.from({ length: 16 }, () => [r() * 1180 - 50, 620 + r() * 620, 34 + r() * 62, r() < 0.68 ? "255,196,110" : "150,220,210", r()]); })();
 export function dibuja(g, t) {
   const sop = suave(tramo(t, TO - 0.05, TO + 0.12)), toma = suave(tramo(t, TA - 0.12, TO - 0.12)) * (1 - sop), golpe = t > TO ? Math.exp(-(t - TO) * 7) * Math.sin((t - TO) * 40) : 0, luz = suave(tramo(t, TO + 0.05, TO + 0.6));
-  const z = mez(1, 1.07, suave(tramo(t, T0, TO))) - 0.15 * suave(tramo(t, TO - 0.16, TO + 0.3)), sigue = 560 * suave(tramo(t, TO + 0.1, F.fin + 0.5));   // en «sopla» la cámara se abre y se va detrás del oro
+  const z = mez(1, 1.07, suave(tramo(t, T0, TO))) - 0.15 * suave(tramo(t, TO - 0.16, TO + 0.3)), sigue = 560 * suave(tramo(t, TO + 0.1, F.fin + 0.28));   // en «sopla» la cámara se abre y se va detrás del oro
   g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540 + golpe * 9 - sigue, -960 + golpe * 5);
   g.save(); g.translate(540 + sigue, 960); g.scale(1.42, 1.42); g.translate(-540, -960); fondoNoche(g, t, 300 + (t - T0) * 40 + sigue * 0.5, 1, "lado"); g.restore();
   // las luces de la ciudad, desenfocadas

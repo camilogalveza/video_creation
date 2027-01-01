@@ -18,7 +18,7 @@ const fase = (t) => { const u = t - T0 + 0.24; return u * 2.15 + u * u * 0.42; }
 export const SOPLOS = []; for (let t = T0 - 0.4, n = -1; t < TM + 0.1; t += 0.005) { const m = Math.floor(fase(t) - 0.5); if (m > n) { if (n > -1 || t > T0 - 0.35) SOPLOS.push(t); n = m; } }
 // el trote: una vuelta son dos pasos; en «mueves» cae un pie
 const P = 0.7; export const paso = (t) => (t - TV) / P + 10;
-export const PASOS = [0, 1, 2].map((n) => TV + n * P - 0.02);           // cada vuelta, una bocanada de oro: a un lado y al otro
+export const PASOS = [0, 1, 2].map((n) => TV + n * P - 0.02).filter((t) => t + 0.5 < v.frase(9).inicio);           // cada vuelta, una bocanada de oro: a un lado y al otro
 const AV = (() => { const L = [0]; for (let i = 1; i < 400; i++) L.push(L[i - 1] + 0.02 * 1150 * suave(tramo(i * 0.02, 0.05, 1))); return (t) => { const u = Math.max(0, (t - TS + 0.1) / 0.02), i = Math.min(398, Math.floor(u)); return mez(L[i], L[i + 1], u - i); }; })();
 
 const MINI = k.fijar(k.lienzo(216, 384));
