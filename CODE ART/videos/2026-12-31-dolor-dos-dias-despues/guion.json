@@ -3,14 +3,15 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    {
-      "texto": "",
-      "clave": "",
-      "hook": true
-    },
-    {
-      "texto": "",
-      "clave": ""
-    }
+    { "texto": "¿Por qué te duele todo dos días después de entrenar?", "clave": "duele", "hook": true },
+    { "texto": "Te dijeron que es ácido láctico, pero a las dos horas ya se fue.", "clave": "láctico", "hook": true },
+    { "texto": "En un experimento, una pierna solo subía escalones y la otra solo bajaba.", "clave": "escalones" },
+    { "texto": "Subir cuesta y bajar es facilísimo. ¿Y qué muslo dolió después? ¡El que bajaba!", "clave": "bajaba" },
+    { "texto": "Es que al bajar, tu músculo frena la caída con menos fibras: cargan de más y se dañan un poquito.", "clave": "frena" },
+    { "texto": "Mientras se repara, tu músculo fabrica una alarma, y eso tarda uno o dos días.", "clave": "alarma" },
+    { "texto": "Cuando suena, tus nervios quedan tan sensibles que duele hasta sentarte en el baño.", "clave": "nervios" },
+    { "texto": "Así que no es ácido: es la alarma de un músculo en reparación.", "clave": "reparación" },
+    { "texto": "Es normal, se apaga sola, y la próxima vez suena más bajito.", "clave": "normal" },
+    { "texto": "Envíaselo a ese amigo que entrenó pierna y hoy baja las escaleras como cangrejo.", "clave": "cangrejo" }
   ]
 }

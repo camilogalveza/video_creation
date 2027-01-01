@@ -1,0 +1,714 @@
+{
+  "firma": "709b9c949153",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "htFfPSZGJwjBv1CL0aMD",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicio": 0,
+      "fin": 0.16
+    },
+    {
+      "texto": "pasa",
+      "inicio": 0.24,
+      "fin": 0.4
+    },
+    {
+      "texto": "en",
+      "inicio": 0.44,
+      "fin": 0.48
+    },
+    {
+      "texto": "tu",
+      "inicio": 0.56,
+      "fin": 0.64
+    },
+    {
+      "texto": "cuerpo",
+      "inicio": 0.72,
+      "fin": 0.96
+    },
+    {
+      "texto": "cuando",
+      "inicio": 1.04,
+      "fin": 1.2
+    },
+    {
+      "texto": "te",
+      "inicio": 1.28,
+      "fin": 1.36
+    },
+    {
+      "texto": "tomas",
+      "inicio": 1.44,
+      "fin": 1.68
+    },
+    {
+      "texto": "un",
+      "inicio": 1.72,
+      "fin": 1.76
+    },
+    {
+      "texto": "refresco?",
+      "inicio": 1.84,
+      "fin": 2.6
+    },
+    {
+      "texto": "Entran",
+      "inicio": 2.88,
+      "fin": 3.2
+    },
+    {
+      "texto": "hasta",
+      "inicio": 3.24,
+      "fin": 3.52
+    },
+    {
+      "texto": "diez",
+      "inicio": 3.68,
+      "fin": 3.92
+    },
+    {
+      "texto": "cucharaditas",
+      "inicio": 4,
+      "fin": 4.64
+    },
+    {
+      "texto": "de",
+      "inicio": 4.68,
+      "fin": 4.72
+    },
+    {
+      "texto": "azúcar,",
+      "inicio": 4.8,
+      "fin": 5.44
+    },
+    {
+      "texto": "y",
+      "inicio": 5.52,
+      "fin": 5.68
+    },
+    {
+      "texto": "parte",
+      "inicio": 5.8,
+      "fin": 5.96
+    },
+    {
+      "texto": "de",
+      "inicio": 6,
+      "fin": 6.08
+    },
+    {
+      "texto": "ti",
+      "inicio": 6.16,
+      "fin": 6.32
+    },
+    {
+      "texto": "casi",
+      "inicio": 6.56,
+      "fin": 6.8
+    },
+    {
+      "texto": "ni",
+      "inicio": 6.88,
+      "fin": 6.96
+    },
+    {
+      "texto": "se",
+      "inicio": 7,
+      "fin": 7.04
+    },
+    {
+      "texto": "entera.",
+      "inicio": 7.12,
+      "fin": 7.84
+    },
+    {
+      "texto": "Antes",
+      "inicio": 8.16,
+      "fin": 8.36
+    },
+    {
+      "texto": "de",
+      "inicio": 8.4,
+      "fin": 8.44
+    },
+    {
+      "texto": "que",
+      "inicio": 8.48,
+      "fin": 8.52
+    },
+    {
+      "texto": "acabes",
+      "inicio": 8.56,
+      "fin": 8.8
+    },
+    {
+      "texto": "la",
+      "inicio": 8.88,
+      "fin": 8.96
+    },
+    {
+      "texto": "lata,",
+      "inicio": 9,
+      "fin": 9.44
+    },
+    {
+      "texto": "las",
+      "inicio": 9.52,
+      "fin": 9.6
+    },
+    {
+      "texto": "bacterias",
+      "inicio": 9.68,
+      "fin": 10
+    },
+    {
+      "texto": "de",
+      "inicio": 10.08,
+      "fin": 10.16
+    },
+    {
+      "texto": "tus",
+      "inicio": 10.213,
+      "fin": 10.32
+    },
+    {
+      "texto": "dientes",
+      "inicio": 10.48,
+      "fin": 10.8
+    },
+    {
+      "texto": "ya",
+      "inicio": 10.88,
+      "fin": 10.96
+    },
+    {
+      "texto": "lo",
+      "inicio": 11.04,
+      "fin": 11.12
+    },
+    {
+      "texto": "convierten",
+      "inicio": 11.2,
+      "fin": 11.52
+    },
+    {
+      "texto": "en",
+      "inicio": 11.6,
+      "fin": 11.68
+    },
+    {
+      "texto": "ácido.",
+      "inicio": 11.76,
+      "fin": 12.28
+    },
+    {
+      "texto": "En",
+      "inicio": 12.48,
+      "fin": 12.64
+    },
+    {
+      "texto": "media",
+      "inicio": 12.76,
+      "fin": 12.88
+    },
+    {
+      "texto": "hora,",
+      "inicio": 12.96,
+      "fin": 13.28
+    },
+    {
+      "texto": "tu",
+      "inicio": 13.36,
+      "fin": 13.44
+    },
+    {
+      "texto": "sangre",
+      "inicio": 13.48,
+      "fin": 13.76
+    },
+    {
+      "texto": "está",
+      "inicio": 13.84,
+      "fin": 13.96
+    },
+    {
+      "texto": "en",
+      "inicio": 14,
+      "fin": 14.08
+    },
+    {
+      "texto": "su",
+      "inicio": 14.16,
+      "fin": 14.24
+    },
+    {
+      "texto": "punto",
+      "inicio": 14.4,
+      "fin": 14.72
+    },
+    {
+      "texto": "más",
+      "inicio": 14.76,
+      "fin": 14.96
+    },
+    {
+      "texto": "dulce.",
+      "inicio": 15,
+      "fin": 15.76
+    },
+    {
+      "texto": "La",
+      "inicio": 15.8,
+      "fin": 15.84
+    },
+    {
+      "texto": "insulina",
+      "inicio": 15.92,
+      "fin": 16.32
+    },
+    {
+      "texto": "es",
+      "inicio": 16.4,
+      "fin": 16.48
+    },
+    {
+      "texto": "la",
+      "inicio": 16.52,
+      "fin": 16.56
+    },
+    {
+      "texto": "llave:",
+      "inicio": 16.64,
+      "fin": 17.2
+    },
+    {
+      "texto": "abre",
+      "inicio": 17.28,
+      "fin": 17.44
+    },
+    {
+      "texto": "tus",
+      "inicio": 17.52,
+      "fin": 17.6
+    },
+    {
+      "texto": "músculos",
+      "inicio": 17.68,
+      "fin": 18.32
+    },
+    {
+      "texto": "y",
+      "inicio": 18.36,
+      "fin": 18.4
+    },
+    {
+      "texto": "el",
+      "inicio": 18.44,
+      "fin": 18.48
+    },
+    {
+      "texto": "azúcar",
+      "inicio": 18.56,
+      "fin": 18.88
+    },
+    {
+      "texto": "entra.",
+      "inicio": 18.96,
+      "fin": 19.6
+    },
+    {
+      "texto": "Y",
+      "inicio": 19.64,
+      "fin": 19.68
+    },
+    {
+      "texto": "el",
+      "inicio": 19.72,
+      "fin": 19.76
+    },
+    {
+      "texto": "hígado",
+      "inicio": 19.84,
+      "fin": 20.16
+    },
+    {
+      "texto": "se",
+      "inicio": 20.2,
+      "fin": 20.24
+    },
+    {
+      "texto": "lleva",
+      "inicio": 20.32,
+      "fin": 20.48
+    },
+    {
+      "texto": "su",
+      "inicio": 20.56,
+      "fin": 20.64
+    },
+    {
+      "texto": "tajada:",
+      "inicio": 20.693,
+      "fin": 21.36
+    },
+    {
+      "texto": "con",
+      "inicio": 21.48,
+      "fin": 21.6
+    },
+    {
+      "texto": "dos",
+      "inicio": 21.68,
+      "fin": 21.76
+    },
+    {
+      "texto": "latas",
+      "inicio": 21.84,
+      "fin": 22.08
+    },
+    {
+      "texto": "diarias,",
+      "inicio": 22.16,
+      "fin": 22.6
+    },
+    {
+      "texto": "fabrica",
+      "inicio": 22.64,
+      "fin": 23
+    },
+    {
+      "texto": "grasa",
+      "inicio": 23.04,
+      "fin": 23.44
+    },
+    {
+      "texto": "al",
+      "inicio": 23.6,
+      "fin": 23.76
+    },
+    {
+      "texto": "doble",
+      "inicio": 23.867,
+      "fin": 24.08
+    },
+    {
+      "texto": "de",
+      "inicio": 24.12,
+      "fin": 24.16
+    },
+    {
+      "texto": "velocidad.",
+      "inicio": 24.24,
+      "fin": 25.2
+    },
+    {
+      "texto": "¿Y",
+      "inicio": 25.227,
+      "fin": 25.28
+    },
+    {
+      "texto": "tu",
+      "inicio": 25.36,
+      "fin": 25.44
+    },
+    {
+      "texto": "hambre?",
+      "inicio": 25.547,
+      "fin": 26.16
+    },
+    {
+      "texto": "Bien,",
+      "inicio": 26.28,
+      "fin": 26.64
+    },
+    {
+      "texto": "gracias.",
+      "inicio": 26.68,
+      "fin": 27.36
+    },
+    {
+      "texto": "Tu",
+      "inicio": 27.6,
+      "fin": 27.68
+    },
+    {
+      "texto": "cerebro",
+      "inicio": 27.76,
+      "fin": 28.16
+    },
+    {
+      "texto": "anota",
+      "inicio": 28.24,
+      "fin": 28.48
+    },
+    {
+      "texto": "lo",
+      "inicio": 28.56,
+      "fin": 28.6
+    },
+    {
+      "texto": "que",
+      "inicio": 28.64,
+      "fin": 28.72
+    },
+    {
+      "texto": "masticas;",
+      "inicio": 28.76,
+      "fin": 29.6
+    },
+    {
+      "texto": "lo",
+      "inicio": 29.64,
+      "fin": 29.68
+    },
+    {
+      "texto": "que",
+      "inicio": 29.76,
+      "fin": 29.84
+    },
+    {
+      "texto": "bebes,",
+      "inicio": 29.92,
+      "fin": 30.56
+    },
+    {
+      "texto": "a",
+      "inicio": 30.6,
+      "fin": 30.64
+    },
+    {
+      "texto": "medias.",
+      "inicio": 30.72,
+      "fin": 31.6
+    },
+    {
+      "texto": "Con",
+      "inicio": 31.64,
+      "fin": 31.68
+    },
+    {
+      "texto": "las",
+      "inicio": 31.76,
+      "fin": 31.84
+    },
+    {
+      "texto": "mismas",
+      "inicio": 31.92,
+      "fin": 32.16
+    },
+    {
+      "texto": "calorías",
+      "inicio": 32.24,
+      "fin": 32.56
+    },
+    {
+      "texto": "en",
+      "inicio": 32.6,
+      "fin": 32.64
+    },
+    {
+      "texto": "gomitas,",
+      "inicio": 32.72,
+      "fin": 33.28
+    },
+    {
+      "texto": "la",
+      "inicio": 33.36,
+      "fin": 33.44
+    },
+    {
+      "texto": "gente",
+      "inicio": 33.52,
+      "fin": 33.76
+    },
+    {
+      "texto": "comió",
+      "inicio": 33.84,
+      "fin": 34.16
+    },
+    {
+      "texto": "menos",
+      "inicio": 34.24,
+      "fin": 34.4
+    },
+    {
+      "texto": "después;",
+      "inicio": 34.52,
+      "fin": 35.2
+    },
+    {
+      "texto": "en",
+      "inicio": 35.24,
+      "fin": 35.28
+    },
+    {
+      "texto": "refresco,",
+      "inicio": 35.36,
+      "fin": 36.16
+    },
+    {
+      "texto": "no.",
+      "inicio": 36.24,
+      "fin": 36.8
+    },
+    {
+      "texto": "Así",
+      "inicio": 36.88,
+      "fin": 37
+    },
+    {
+      "texto": "que",
+      "inicio": 37.04,
+      "fin": 37.12
+    },
+    {
+      "texto": "te",
+      "inicio": 37.28,
+      "fin": 37.36
+    },
+    {
+      "texto": "tomas",
+      "inicio": 37.44,
+      "fin": 37.68
+    },
+    {
+      "texto": "un",
+      "inicio": 37.72,
+      "fin": 37.76
+    },
+    {
+      "texto": "refresco",
+      "inicio": 37.84,
+      "fin": 38.16
+    },
+    {
+      "texto": "con",
+      "inicio": 38.24,
+      "fin": 38.32
+    },
+    {
+      "texto": "la",
+      "inicio": 38.36,
+      "fin": 38.4
+    },
+    {
+      "texto": "comida,",
+      "inicio": 38.48,
+      "fin": 38.96
+    },
+    {
+      "texto": "y",
+      "inicio": 39,
+      "fin": 39.04
+    },
+    {
+      "texto": "tu",
+      "inicio": 39.12,
+      "fin": 39.2
+    },
+    {
+      "texto": "hambre",
+      "inicio": 39.28,
+      "fin": 39.6
+    },
+    {
+      "texto": "cree",
+      "inicio": 39.64,
+      "fin": 39.84
+    },
+    {
+      "texto": "que",
+      "inicio": 39.92,
+      "fin": 40
+    },
+    {
+      "texto": "fue",
+      "inicio": 40.04,
+      "fin": 40.16
+    },
+    {
+      "texto": "agua.",
+      "inicio": 40.32,
+      "fin": 40.88
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 41,
+      "fin": 41.44
+    },
+    {
+      "texto": "a",
+      "inicio": 41.48,
+      "fin": 41.52
+    },
+    {
+      "texto": "ese",
+      "inicio": 41.56,
+      "fin": 41.6
+    },
+    {
+      "texto": "amigo",
+      "inicio": 41.68,
+      "fin": 41.92
+    },
+    {
+      "texto": "que",
+      "inicio": 41.96,
+      "fin": 42
+    },
+    {
+      "texto": "dice",
+      "inicio": 42.08,
+      "fin": 42.24
+    },
+    {
+      "texto": "que",
+      "inicio": 42.32,
+      "fin": 42.4
+    },
+    {
+      "texto": "un",
+      "inicio": 42.44,
+      "fin": 42.48
+    },
+    {
+      "texto": "almuerzo",
+      "inicio": 42.56,
+      "fin": 42.88
+    },
+    {
+      "texto": "sin",
+      "inicio": 42.96,
+      "fin": 43.12
+    },
+    {
+      "texto": "refresco",
+      "inicio": 43.2,
+      "fin": 43.76
+    },
+    {
+      "texto": "no",
+      "inicio": 43.92,
+      "fin": 44
+    },
+    {
+      "texto": "es",
+      "inicio": 44.08,
+      "fin": 44.16
+    },
+    {
+      "texto": "almuerzo.",
+      "inicio": 44.28,
+      "fin": 44.96
+    }
+  ]
+}

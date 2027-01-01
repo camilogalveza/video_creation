@@ -1,0 +1,689 @@
+{
+  "firma": "94ebc037a3b0",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "htFfPSZGJwjBv1CL0aMD",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "Cuando",
+      "inicio": 0,
+      "fin": 0.24
+    },
+    {
+      "texto": "adelgazas,",
+      "inicio": 0.36,
+      "fin": 1.2
+    },
+    {
+      "texto": "¿a",
+      "inicio": 1.227,
+      "fin": 1.28
+    },
+    {
+      "texto": "dónde",
+      "inicio": 1.36,
+      "fin": 1.6
+    },
+    {
+      "texto": "se",
+      "inicio": 1.68,
+      "fin": 1.76
+    },
+    {
+      "texto": "va",
+      "inicio": 1.8,
+      "fin": 1.84
+    },
+    {
+      "texto": "la",
+      "inicio": 1.88,
+      "fin": 1.92
+    },
+    {
+      "texto": "grasa?",
+      "inicio": 2,
+      "fin": 2.56
+    },
+    {
+      "texto": "No",
+      "inicio": 2.8,
+      "fin": 2.88
+    },
+    {
+      "texto": "se",
+      "inicio": 2.96,
+      "fin": 3.04
+    },
+    {
+      "texto": "vuelve",
+      "inicio": 3.12,
+      "fin": 3.36
+    },
+    {
+      "texto": "músculo,",
+      "inicio": 3.4,
+      "fin": 4.24
+    },
+    {
+      "texto": "casi",
+      "inicio": 4.28,
+      "fin": 4.56
+    },
+    {
+      "texto": "no",
+      "inicio": 4.6,
+      "fin": 4.64
+    },
+    {
+      "texto": "se",
+      "inicio": 4.72,
+      "fin": 4.8
+    },
+    {
+      "texto": "suda...",
+      "inicio": 4.88,
+      "fin": 5.76
+    },
+    {
+      "texto": "y",
+      "inicio": 5.84,
+      "fin": 5.92
+    },
+    {
+      "texto": "por",
+      "inicio": 6,
+      "fin": 6.16
+    },
+    {
+      "texto": "algún",
+      "inicio": 6.24,
+      "fin": 6.4
+    },
+    {
+      "texto": "lado",
+      "inicio": 6.44,
+      "fin": 6.64
+    },
+    {
+      "texto": "tiene",
+      "inicio": 6.72,
+      "fin": 6.88
+    },
+    {
+      "texto": "que",
+      "inicio": 6.96,
+      "fin": 7
+    },
+    {
+      "texto": "salir.",
+      "inicio": 7.04,
+      "fin": 7.44
+    },
+    {
+      "texto": "Tu",
+      "inicio": 8.16,
+      "fin": 8.24
+    },
+    {
+      "texto": "grasa",
+      "inicio": 8.28,
+      "fin": 8.56
+    },
+    {
+      "texto": "vive",
+      "inicio": 8.6,
+      "fin": 8.8
+    },
+    {
+      "texto": "en",
+      "inicio": 8.88,
+      "fin": 8.96
+    },
+    {
+      "texto": "células",
+      "inicio": 9,
+      "fin": 9.36
+    },
+    {
+      "texto": "que",
+      "inicio": 9.44,
+      "fin": 9.52
+    },
+    {
+      "texto": "parecen",
+      "inicio": 9.6,
+      "fin": 9.92
+    },
+    {
+      "texto": "globos",
+      "inicio": 10,
+      "fin": 10.4
+    },
+    {
+      "texto": "llenos",
+      "inicio": 10.48,
+      "fin": 10.72
+    },
+    {
+      "texto": "de",
+      "inicio": 10.76,
+      "fin": 10.8
+    },
+    {
+      "texto": "aceite.",
+      "inicio": 10.92,
+      "fin": 11.28
+    },
+    {
+      "texto": "Si",
+      "inicio": 11.76,
+      "fin": 11.84
+    },
+    {
+      "texto": "gastas",
+      "inicio": 11.92,
+      "fin": 12.32
+    },
+    {
+      "texto": "más",
+      "inicio": 12.4,
+      "fin": 12.48
+    },
+    {
+      "texto": "de",
+      "inicio": 12.56,
+      "fin": 12.6
+    },
+    {
+      "texto": "lo",
+      "inicio": 12.64,
+      "fin": 12.72
+    },
+    {
+      "texto": "que",
+      "inicio": 12.76,
+      "fin": 12.8
+    },
+    {
+      "texto": "comes,",
+      "inicio": 12.88,
+      "fin": 13.44
+    },
+    {
+      "texto": "se",
+      "inicio": 13.52,
+      "fin": 13.6
+    },
+    {
+      "texto": "desinflan:",
+      "inicio": 13.68,
+      "fin": 14.56
+    },
+    {
+      "texto": "la",
+      "inicio": 14.6,
+      "fin": 14.64
+    },
+    {
+      "texto": "grasa",
+      "inicio": 14.72,
+      "fin": 15.04
+    },
+    {
+      "texto": "sale",
+      "inicio": 15.2,
+      "fin": 15.44
+    },
+    {
+      "texto": "a",
+      "inicio": 15.48,
+      "fin": 15.52
+    },
+    {
+      "texto": "tu",
+      "inicio": 15.6,
+      "fin": 15.68
+    },
+    {
+      "texto": "sangre,",
+      "inicio": 15.72,
+      "fin": 16.24
+    },
+    {
+      "texto": "rumbo",
+      "inicio": 16.32,
+      "fin": 16.56
+    },
+    {
+      "texto": "a",
+      "inicio": 16.587,
+      "fin": 16.613
+    },
+    {
+      "texto": "tus",
+      "inicio": 16.64,
+      "fin": 16.8
+    },
+    {
+      "texto": "músculos.",
+      "inicio": 16.88,
+      "fin": 17.6
+    },
+    {
+      "texto": "Ahí",
+      "inicio": 17.84,
+      "fin": 18
+    },
+    {
+      "texto": "se",
+      "inicio": 18.08,
+      "fin": 18.16
+    },
+    {
+      "texto": "junta",
+      "inicio": 18.2,
+      "fin": 18.4
+    },
+    {
+      "texto": "con",
+      "inicio": 18.48,
+      "fin": 18.56
+    },
+    {
+      "texto": "el",
+      "inicio": 18.64,
+      "fin": 18.72
+    },
+    {
+      "texto": "oxígeno",
+      "inicio": 18.8,
+      "fin": 19.16
+    },
+    {
+      "texto": "que",
+      "inicio": 19.2,
+      "fin": 19.28
+    },
+    {
+      "texto": "respiras",
+      "inicio": 19.36,
+      "fin": 19.92
+    },
+    {
+      "texto": "y",
+      "inicio": 19.96,
+      "fin": 20
+    },
+    {
+      "texto": "se",
+      "inicio": 20.04,
+      "fin": 20.08
+    },
+    {
+      "texto": "vuelve",
+      "inicio": 20.16,
+      "fin": 20.4
+    },
+    {
+      "texto": "un",
+      "inicio": 20.52,
+      "fin": 20.64
+    },
+    {
+      "texto": "poco",
+      "inicio": 20.68,
+      "fin": 20.88
+    },
+    {
+      "texto": "de",
+      "inicio": 20.96,
+      "fin": 21.04
+    },
+    {
+      "texto": "agua",
+      "inicio": 21.2,
+      "fin": 21.36
+    },
+    {
+      "texto": "y",
+      "inicio": 21.52,
+      "fin": 21.6
+    },
+    {
+      "texto": "mucho",
+      "inicio": 21.76,
+      "fin": 22.08
+    },
+    {
+      "texto": "gas.",
+      "inicio": 22.16,
+      "fin": 22.56
+    },
+    {
+      "texto": "¿Y",
+      "inicio": 23.04,
+      "fin": 23.2
+    },
+    {
+      "texto": "por",
+      "inicio": 23.36,
+      "fin": 23.52
+    },
+    {
+      "texto": "dónde",
+      "inicio": 23.56,
+      "fin": 23.76
+    },
+    {
+      "texto": "sale",
+      "inicio": 23.84,
+      "fin": 24
+    },
+    {
+      "texto": "ese",
+      "inicio": 24.08,
+      "fin": 24.16
+    },
+    {
+      "texto": "gas?",
+      "inicio": 24.24,
+      "fin": 24.56
+    },
+    {
+      "texto": "No,",
+      "inicio": 25.04,
+      "fin": 25.44
+    },
+    {
+      "texto": "por",
+      "inicio": 25.52,
+      "fin": 25.6
+    },
+    {
+      "texto": "ahí",
+      "inicio": 25.68,
+      "fin": 25.84
+    },
+    {
+      "texto": "no:",
+      "inicio": 25.92,
+      "fin": 26.48
+    },
+    {
+      "texto": "por",
+      "inicio": 26.56,
+      "fin": 26.64
+    },
+    {
+      "texto": "tu",
+      "inicio": 26.8,
+      "fin": 26.88
+    },
+    {
+      "texto": "boca.",
+      "inicio": 26.96,
+      "fin": 27.36
+    },
+    {
+      "texto": "De",
+      "inicio": 27.84,
+      "fin": 27.92
+    },
+    {
+      "texto": "cada",
+      "inicio": 27.96,
+      "fin": 28.16
+    },
+    {
+      "texto": "diez",
+      "inicio": 28.24,
+      "fin": 28.48
+    },
+    {
+      "texto": "kilos",
+      "inicio": 28.56,
+      "fin": 28.8
+    },
+    {
+      "texto": "de",
+      "inicio": 28.84,
+      "fin": 28.88
+    },
+    {
+      "texto": "grasa",
+      "inicio": 28.96,
+      "fin": 29.2
+    },
+    {
+      "texto": "que",
+      "inicio": 29.24,
+      "fin": 29.28
+    },
+    {
+      "texto": "pierdes,",
+      "inicio": 29.36,
+      "fin": 29.92
+    },
+    {
+      "texto": "más",
+      "inicio": 29.96,
+      "fin": 30.08
+    },
+    {
+      "texto": "de",
+      "inicio": 30.16,
+      "fin": 30.32
+    },
+    {
+      "texto": "ocho",
+      "inicio": 30.4,
+      "fin": 30.64
+    },
+    {
+      "texto": "se",
+      "inicio": 30.8,
+      "fin": 30.88
+    },
+    {
+      "texto": "van",
+      "inicio": 30.96,
+      "fin": 31.04
+    },
+    {
+      "texto": "en",
+      "inicio": 31.08,
+      "fin": 31.12
+    },
+    {
+      "texto": "tu",
+      "inicio": 31.2,
+      "fin": 31.28
+    },
+    {
+      "texto": "aliento.",
+      "inicio": 31.32,
+      "fin": 31.76
+    },
+    {
+      "texto": "Pero",
+      "inicio": 32.24,
+      "fin": 32.4
+    },
+    {
+      "texto": "respirar",
+      "inicio": 32.48,
+      "fin": 32.8
+    },
+    {
+      "texto": "rápido",
+      "inicio": 32.88,
+      "fin": 33.28
+    },
+    {
+      "texto": "solo",
+      "inicio": 33.36,
+      "fin": 33.52
+    },
+    {
+      "texto": "te",
+      "inicio": 33.6,
+      "fin": 33.68
+    },
+    {
+      "texto": "marea:",
+      "inicio": 33.72,
+      "fin": 34.48
+    },
+    {
+      "texto": "sale",
+      "inicio": 34.64,
+      "fin": 34.8
+    },
+    {
+      "texto": "más",
+      "inicio": 34.88,
+      "fin": 35.04
+    },
+    {
+      "texto": "grasa",
+      "inicio": 35.12,
+      "fin": 35.44
+    },
+    {
+      "texto": "cuando",
+      "inicio": 35.52,
+      "fin": 35.76
+    },
+    {
+      "texto": "mueves",
+      "inicio": 35.84,
+      "fin": 36.16
+    },
+    {
+      "texto": "los",
+      "inicio": 36.24,
+      "fin": 36.32
+    },
+    {
+      "texto": "músculos.",
+      "inicio": 36.4,
+      "fin": 37.28
+    },
+    {
+      "texto": "Así",
+      "inicio": 37.36,
+      "fin": 37.48
+    },
+    {
+      "texto": "que",
+      "inicio": 37.52,
+      "fin": 37.6
+    },
+    {
+      "texto": "la",
+      "inicio": 37.64,
+      "fin": 37.68
+    },
+    {
+      "texto": "grasa",
+      "inicio": 37.76,
+      "fin": 38.08
+    },
+    {
+      "texto": "no",
+      "inicio": 38.24,
+      "fin": 38.32
+    },
+    {
+      "texto": "se",
+      "inicio": 38.4,
+      "fin": 38.48
+    },
+    {
+      "texto": "suda:",
+      "inicio": 38.56,
+      "fin": 39.2
+    },
+    {
+      "texto": "se",
+      "inicio": 39.28,
+      "fin": 39.36
+    },
+    {
+      "texto": "sopla.",
+      "inicio": 39.52,
+      "fin": 40
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 40.4,
+      "fin": 40.88
+    },
+    {
+      "texto": "a",
+      "inicio": 40.92,
+      "fin": 40.96
+    },
+    {
+      "texto": "ese",
+      "inicio": 41,
+      "fin": 41.04
+    },
+    {
+      "texto": "amigo",
+      "inicio": 41.12,
+      "fin": 41.36
+    },
+    {
+      "texto": "que",
+      "inicio": 41.4,
+      "fin": 41.44
+    },
+    {
+      "texto": "se",
+      "inicio": 41.52,
+      "fin": 41.56
+    },
+    {
+      "texto": "envuelve",
+      "inicio": 41.6,
+      "fin": 41.84
+    },
+    {
+      "texto": "en",
+      "inicio": 41.92,
+      "fin": 42
+    },
+    {
+      "texto": "plástico",
+      "inicio": 42.04,
+      "fin": 42.4
+    },
+    {
+      "texto": "para",
+      "inicio": 42.48,
+      "fin": 42.56
+    },
+    {
+      "texto": "sudar",
+      "inicio": 42.64,
+      "fin": 42.88
+    },
+    {
+      "texto": "la",
+      "inicio": 42.96,
+      "fin": 43
+    },
+    {
+      "texto": "grasa.",
+      "inicio": 43.04,
+      "fin": 43.6
+    }
+  ]
+}

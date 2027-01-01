@@ -1,0 +1,1058 @@
+{
+  "firma": "6841ed9fc89b",
+  "duracion": 48,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "Llevas dos semanas en el gym y ya levantas más peso, pero tu brazo mide casi lo mismo.",
+      "clave": "peso",
+      "inicio": 0,
+      "fin": 5.68
+    },
+    {
+      "n": 2,
+      "texto": "Y esa fuerza, ¿de dónde salió?",
+      "clave": "fuerza",
+      "inicio": 5.92,
+      "fin": 8.32
+    },
+    {
+      "n": 3,
+      "texto": "Sobre todo, de tu cabeza.",
+      "clave": "cabeza",
+      "inicio": 8.4,
+      "fin": 10.24
+    },
+    {
+      "n": 4,
+      "texto": "Tu bíceps es un equipo de más de 100 mil fibras, y tu cerebro les grita por un cable.",
+      "clave": "cable",
+      "inicio": 10.48,
+      "fin": 15.92
+    },
+    {
+      "n": 5,
+      "texto": "Al principio se oye mal: unas jalan, otras preguntan «¿qué dijo?», y la barra tiembla.",
+      "clave": "tiembla",
+      "inicio": 16,
+      "fin": 21.84
+    },
+    {
+      "n": 6,
+      "texto": "Con cada entrenamiento se oye más claro, y el mismo equipo jala más fuerte.",
+      "clave": "fuerte",
+      "inicio": 22.08,
+      "fin": 26.76
+    },
+    {
+      "n": 7,
+      "texto": "La pista más rara: si entrenas un solo brazo, en un mes el otro también gana un poco de fuerza, sin levantar nada.",
+      "clave": "otro",
+      "inicio": 27.04,
+      "fin": 34.28
+    },
+    {
+      "n": 8,
+      "texto": "El músculo sí crece, pero va más lento: se nota después de varias semanas.",
+      "clave": "lento",
+      "inicio": 34.48,
+      "fin": 39.36
+    },
+    {
+      "n": 9,
+      "texto": "Así que tu cerebro cambia primero, y el espejo es el último en enterarse.",
+      "clave": "espejo",
+      "inicio": 39.44,
+      "fin": 44.08
+    },
+    {
+      "n": 10,
+      "texto": "Envíaselo a ese amigo que se mide el brazo todos los días.",
+      "clave": "brazo",
+      "inicio": 44.2,
+      "fin": 47.2
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "Llevas",
+      "inicio": 0,
+      "fin": 0.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "dos",
+      "inicio": 0.48,
+      "fin": 0.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "semanas",
+      "inicio": 0.64,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 1.04,
+      "fin": 1.08,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 1.12,
+      "fin": 1.2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "gym",
+      "inicio": 1.28,
+      "fin": 1.52,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 1.68,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "ya",
+      "inicio": 1.84,
+      "fin": 2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "levantas",
+      "inicio": 2.16,
+      "fin": 2.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 2.48,
+      "fin": 2.56,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "peso,",
+      "inicio": 2.64,
+      "fin": 3.36,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "pero",
+      "inicio": 3.44,
+      "fin": 3.68,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 3.84,
+      "fin": 3.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "brazo",
+      "inicio": 3.96,
+      "fin": 4.24,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "mide",
+      "inicio": 4.28,
+      "fin": 4.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "casi",
+      "inicio": 4.64,
+      "fin": 4.88,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 4.96,
+      "fin": 5.04,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "mismo.",
+      "inicio": 5.12,
+      "fin": 5.68,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 5.92,
+      "fin": 6,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "esa",
+      "inicio": 6.12,
+      "fin": 6.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "fuerza,",
+      "inicio": 6.32,
+      "fin": 6.96,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "¿de",
+      "inicio": 7,
+      "fin": 7.12,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "dónde",
+      "inicio": 7.16,
+      "fin": 7.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "salió?",
+      "inicio": 7.4,
+      "fin": 8.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "Sobre",
+      "inicio": 8.4,
+      "fin": 8.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "todo,",
+      "inicio": 8.64,
+      "fin": 9.2,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 9.24,
+      "fin": 9.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 9.36,
+      "fin": 9.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "cabeza.",
+      "inicio": 9.52,
+      "fin": 10.24,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "Tu",
+      "inicio": 10.48,
+      "fin": 10.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "bíceps",
+      "inicio": 10.6,
+      "fin": 11.12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 11.2,
+      "fin": 11.28,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 11.32,
+      "fin": 11.36,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "equipo",
+      "inicio": 11.44,
+      "fin": 11.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 11.76,
+      "fin": 11.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 11.88,
+      "fin": 12,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 12.08,
+      "fin": 12.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "100",
+      "inicio": 12.28,
+      "fin": 12.48,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "mil",
+      "inicio": 12.64,
+      "fin": 12.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "fibras,",
+      "inicio": 12.88,
+      "fin": 13.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 13.64,
+      "fin": 13.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 13.72,
+      "fin": 13.76,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "cerebro",
+      "inicio": 13.84,
+      "fin": 14.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "les",
+      "inicio": 14.32,
+      "fin": 14.4,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "grita",
+      "inicio": 14.48,
+      "fin": 14.72,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 14.8,
+      "fin": 14.96,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 15,
+      "fin": 15.04,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "cable.",
+      "inicio": 15.12,
+      "fin": 15.92,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "Al",
+      "inicio": 16,
+      "fin": 16.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "principio",
+      "inicio": 16.12,
+      "fin": 16.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 16.56,
+      "fin": 16.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "oye",
+      "inicio": 16.68,
+      "fin": 16.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "mal:",
+      "inicio": 16.88,
+      "fin": 17.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "unas",
+      "inicio": 17.6,
+      "fin": 17.76,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "jalan,",
+      "inicio": 17.8,
+      "fin": 18.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "otras",
+      "inicio": 18.56,
+      "fin": 18.8,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "preguntan",
+      "inicio": 18.88,
+      "fin": 19.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "«¿qué",
+      "inicio": 19.6,
+      "fin": 19.68,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "dijo?»,",
+      "inicio": 19.76,
+      "fin": 20.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 20.52,
+      "fin": 20.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 20.64,
+      "fin": 20.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "barra",
+      "inicio": 20.8,
+      "fin": 21.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tiembla.",
+      "inicio": 21.12,
+      "fin": 21.84,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "Con",
+      "inicio": 22.08,
+      "fin": 22.24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 22.32,
+      "fin": 22.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "entrenamiento",
+      "inicio": 22.56,
+      "fin": 23.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 23.28,
+      "fin": 23.36,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "oye",
+      "inicio": 23.44,
+      "fin": 23.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 23.68,
+      "fin": 23.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "claro,",
+      "inicio": 23.92,
+      "fin": 24.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 24.52,
+      "fin": 24.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 24.64,
+      "fin": 24.72,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "mismo",
+      "inicio": 24.8,
+      "fin": 25.04,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "equipo",
+      "inicio": 25.12,
+      "fin": 25.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "jala",
+      "inicio": 25.52,
+      "fin": 25.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 25.84,
+      "fin": 26.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "fuerte.",
+      "inicio": 26.16,
+      "fin": 26.76,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "La",
+      "inicio": 27.04,
+      "fin": 27.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "pista",
+      "inicio": 27.2,
+      "fin": 27.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 27.6,
+      "fin": 27.76,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "rara:",
+      "inicio": 27.84,
+      "fin": 28.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "si",
+      "inicio": 28.6,
+      "fin": 28.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "entrenas",
+      "inicio": 28.72,
+      "fin": 29.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 29.28,
+      "fin": 29.36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "solo",
+      "inicio": 29.44,
+      "fin": 29.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "brazo,",
+      "inicio": 29.68,
+      "fin": 30.24,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 30.32,
+      "fin": 30.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 30.48,
+      "fin": 30.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "mes",
+      "inicio": 30.64,
+      "fin": 30.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 30.96,
+      "fin": 31.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "otro",
+      "inicio": 31.12,
+      "fin": 31.28,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "también",
+      "inicio": 31.36,
+      "fin": 31.76,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "gana",
+      "inicio": 31.84,
+      "fin": 32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 32.04,
+      "fin": 32.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "poco",
+      "inicio": 32.16,
+      "fin": 32.32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 32.36,
+      "fin": 32.4,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "fuerza,",
+      "inicio": 32.48,
+      "fin": 33.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "sin",
+      "inicio": 33.12,
+      "fin": 33.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "levantar",
+      "inicio": 33.28,
+      "fin": 33.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "nada.",
+      "inicio": 33.76,
+      "fin": 34.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "El",
+      "inicio": 34.48,
+      "fin": 34.64,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "músculo",
+      "inicio": 34.68,
+      "fin": 35.12,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "sí",
+      "inicio": 35.2,
+      "fin": 35.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "crece,",
+      "inicio": 35.36,
+      "fin": 35.92,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "pero",
+      "inicio": 36,
+      "fin": 36.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "va",
+      "inicio": 36.24,
+      "fin": 36.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 36.44,
+      "fin": 36.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "lento:",
+      "inicio": 36.64,
+      "fin": 37.28,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "se",
+      "inicio": 37.32,
+      "fin": 37.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "nota",
+      "inicio": 37.44,
+      "fin": 37.6,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "después",
+      "inicio": 37.68,
+      "fin": 37.92,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 38,
+      "fin": 38.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "varias",
+      "inicio": 38.24,
+      "fin": 38.48,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "semanas.",
+      "inicio": 38.56,
+      "fin": 39.36,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Así",
+      "inicio": 39.44,
+      "fin": 39.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 39.68,
+      "fin": 39.76,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 39.92,
+      "fin": 40,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "cerebro",
+      "inicio": 40.08,
+      "fin": 40.56,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "cambia",
+      "inicio": 40.667,
+      "fin": 40.88,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "primero,",
+      "inicio": 41,
+      "fin": 41.52,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 41.56,
+      "fin": 41.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 41.64,
+      "fin": 41.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "espejo",
+      "inicio": 41.76,
+      "fin": 42.32,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "es",
+      "inicio": 42.4,
+      "fin": 42.48,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 42.56,
+      "fin": 42.72,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "último",
+      "inicio": 42.8,
+      "fin": 43.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 43.08,
+      "fin": 43.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "enterarse.",
+      "inicio": 43.2,
+      "fin": 44.08,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 44.2,
+      "fin": 44.64,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 44.68,
+      "fin": 44.72,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "ese",
+      "inicio": 44.76,
+      "fin": 44.8,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "amigo",
+      "inicio": 44.88,
+      "fin": 45.12,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 45.16,
+      "fin": 45.2,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 45.28,
+      "fin": 45.36,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "mide",
+      "inicio": 45.413,
+      "fin": 45.52,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 45.56,
+      "fin": 45.6,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "brazo",
+      "inicio": 45.68,
+      "fin": 46.08,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "todos",
+      "inicio": 46.24,
+      "fin": 46.4,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "los",
+      "inicio": 46.48,
+      "fin": 46.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "días.",
+      "inicio": 46.64,
+      "fin": 47.2,
+      "frase": 10,
+      "clave": false
+    }
+  ]
+}

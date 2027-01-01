@@ -3,14 +3,15 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    {
-      "texto": "",
-      "clave": "",
-      "hook": true
-    },
-    {
-      "texto": "",
-      "clave": ""
-    }
+    { "texto": "Tu músculo no crece en el gym.", "clave": "crece", "hook": true },
+    { "texto": "Ahí solo se infla, como un globo de agua. ¿Entonces cuándo crece?", "clave": "globo", "hook": true },
+    { "texto": "Por dentro, tu bíceps es un cable de más de cien mil hilos.", "clave": "hilos" },
+    { "texto": "Cuando levantas algo que te cuesta, esos hilos se tensan y dan una orden: ¡a construir!", "clave": "orden" },
+    { "texto": "¿Y empieza la obra? Al revés: mientras levantas, se frena.", "clave": "frena" },
+    { "texto": "Los obreros llegan cuando ya te fuiste, y pueden seguir uno o dos días.", "clave": "días" },
+    { "texto": "Los ladrillos salen de la proteína que comes, y con ellos engordan los hilos que ya tienes.", "clave": "ladrillos" },
+    { "texto": "Y la obra sigue mientras duermes: en un estudio, una sola noche sin dormir la frenó un 18%.", "clave": "duermes", "dicho": "Y la obra sigue mientras duermes: en un estudio, una sola noche sin dormir la frenó un dieciocho por ciento." },
+    { "texto": "Así que en el gym no construyes músculo: lo encargas. Lo construyes en la mesa y en la cama.", "clave": "encargas" },
+    { "texto": "Envíaselo a ese amigo que suelta la pesa y corre a tomarse la foto.", "clave": "foto" }
   ]
 }

@@ -3,14 +3,15 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    {
-      "texto": "",
-      "clave": "",
-      "hook": true
-    },
-    {
-      "texto": "",
-      "clave": ""
-    }
+    { "texto": "¿Qué pasa en tu cuerpo cuando te tomas un refresco?", "clave": "refresco", "hook": true },
+    { "texto": "Entran hasta 10 cucharaditas de azúcar, y parte de ti casi ni se entera.", "clave": "azúcar", "hook": true, "dicho": "Entran hasta diez cucharaditas de azúcar, y parte de ti casi ni se entera." },
+    { "texto": "Antes de que acabes la lata, las bacterias de tus dientes ya lo convierten en ácido.", "clave": "ácido" },
+    { "texto": "En media hora, tu sangre está en su punto más dulce.", "clave": "sangre" },
+    { "texto": "La insulina es la llave: abre tus músculos y el azúcar entra.", "clave": "llave" },
+    { "texto": "Y el hígado se lleva su tajada: con 2 latas diarias, fabrica grasa al doble de velocidad.", "clave": "hígado", "dicho": "Y el hígado se lleva su tajada: con dos latas diarias, fabrica grasa al doble de velocidad." },
+    { "texto": "¿Y tu hambre? Bien, gracias. Tu cerebro anota lo que masticas; lo que bebes, a medias.", "clave": "hambre" },
+    { "texto": "Con las mismas calorías en gomitas, la gente comió menos después; en refresco, no.", "clave": "gomitas" },
+    { "texto": "Así que te tomas un refresco con la comida, y tu hambre cree que fue agua.", "clave": "agua" },
+    { "texto": "Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo.", "clave": "refresco" }
   ]
 }

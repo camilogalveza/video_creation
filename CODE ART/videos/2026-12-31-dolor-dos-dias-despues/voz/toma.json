@@ -1,0 +1,709 @@
+{
+  "firma": "1812fd2e5758",
+  "proveedor": "elevenlabs",
+  "ajustes": {
+    "id": "htFfPSZGJwjBv1CL0aMD",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "similitud": 0.7,
+    "estilo": 0,
+    "velocidad": 1
+  },
+  "palabras": [
+    {
+      "texto": "¿Por",
+      "inicio": 0,
+      "fin": 0.16
+    },
+    {
+      "texto": "qué",
+      "inicio": 0.24,
+      "fin": 0.32
+    },
+    {
+      "texto": "te",
+      "inicio": 0.4,
+      "fin": 0.48
+    },
+    {
+      "texto": "duele",
+      "inicio": 0.56,
+      "fin": 0.72
+    },
+    {
+      "texto": "todo",
+      "inicio": 0.88,
+      "fin": 1.2
+    },
+    {
+      "texto": "dos",
+      "inicio": 1.36,
+      "fin": 1.52
+    },
+    {
+      "texto": "días",
+      "inicio": 1.6,
+      "fin": 1.84
+    },
+    {
+      "texto": "después",
+      "inicio": 1.92,
+      "fin": 2.16
+    },
+    {
+      "texto": "de",
+      "inicio": 2.2,
+      "fin": 2.24
+    },
+    {
+      "texto": "entrenar?",
+      "inicio": 2.32,
+      "fin": 2.8
+    },
+    {
+      "texto": "Te",
+      "inicio": 3.28,
+      "fin": 3.36
+    },
+    {
+      "texto": "dijeron",
+      "inicio": 3.413,
+      "fin": 3.68
+    },
+    {
+      "texto": "que",
+      "inicio": 3.72,
+      "fin": 3.76
+    },
+    {
+      "texto": "es",
+      "inicio": 3.84,
+      "fin": 3.92
+    },
+    {
+      "texto": "ácido",
+      "inicio": 4,
+      "fin": 4.24
+    },
+    {
+      "texto": "láctico,",
+      "inicio": 4.32,
+      "fin": 4.88
+    },
+    {
+      "texto": "pero",
+      "inicio": 4.96,
+      "fin": 5.12
+    },
+    {
+      "texto": "a",
+      "inicio": 5.2,
+      "fin": 5.28
+    },
+    {
+      "texto": "las",
+      "inicio": 5.36,
+      "fin": 5.44
+    },
+    {
+      "texto": "dos",
+      "inicio": 5.52,
+      "fin": 5.6
+    },
+    {
+      "texto": "horas",
+      "inicio": 5.68,
+      "fin": 5.84
+    },
+    {
+      "texto": "ya",
+      "inicio": 5.92,
+      "fin": 6
+    },
+    {
+      "texto": "se",
+      "inicio": 6.08,
+      "fin": 6.16
+    },
+    {
+      "texto": "fue.",
+      "inicio": 6.213,
+      "fin": 6.4
+    },
+    {
+      "texto": "En",
+      "inicio": 6.88,
+      "fin": 6.96
+    },
+    {
+      "texto": "un",
+      "inicio": 7,
+      "fin": 7.04
+    },
+    {
+      "texto": "experimento,",
+      "inicio": 7.12,
+      "fin": 8
+    },
+    {
+      "texto": "una",
+      "inicio": 8.08,
+      "fin": 8.16
+    },
+    {
+      "texto": "pierna",
+      "inicio": 8.24,
+      "fin": 8.56
+    },
+    {
+      "texto": "solo",
+      "inicio": 8.64,
+      "fin": 8.8
+    },
+    {
+      "texto": "subía",
+      "inicio": 8.88,
+      "fin": 9.12
+    },
+    {
+      "texto": "escalones",
+      "inicio": 9.28,
+      "fin": 9.76
+    },
+    {
+      "texto": "y",
+      "inicio": 9.84,
+      "fin": 9.92
+    },
+    {
+      "texto": "la",
+      "inicio": 10,
+      "fin": 10.08
+    },
+    {
+      "texto": "otra",
+      "inicio": 10.16,
+      "fin": 10.32
+    },
+    {
+      "texto": "solo",
+      "inicio": 10.48,
+      "fin": 10.64
+    },
+    {
+      "texto": "bajaba.",
+      "inicio": 10.72,
+      "fin": 11.36
+    },
+    {
+      "texto": "Subir",
+      "inicio": 11.6,
+      "fin": 11.84
+    },
+    {
+      "texto": "cuesta",
+      "inicio": 11.92,
+      "fin": 12.32
+    },
+    {
+      "texto": "y",
+      "inicio": 12.48,
+      "fin": 12.52
+    },
+    {
+      "texto": "bajar",
+      "inicio": 12.56,
+      "fin": 12.88
+    },
+    {
+      "texto": "es",
+      "inicio": 12.96,
+      "fin": 13.12
+    },
+    {
+      "texto": "facilísimo.",
+      "inicio": 13.24,
+      "fin": 14.2
+    },
+    {
+      "texto": "¿Y",
+      "inicio": 14.4,
+      "fin": 14.48
+    },
+    {
+      "texto": "qué",
+      "inicio": 14.56,
+      "fin": 14.72
+    },
+    {
+      "texto": "muslo",
+      "inicio": 14.84,
+      "fin": 15.04
+    },
+    {
+      "texto": "dolió",
+      "inicio": 15.08,
+      "fin": 15.32
+    },
+    {
+      "texto": "después?",
+      "inicio": 15.36,
+      "fin": 15.84
+    },
+    {
+      "texto": "¡El",
+      "inicio": 16.16,
+      "fin": 16.32
+    },
+    {
+      "texto": "que",
+      "inicio": 16.4,
+      "fin": 16.48
+    },
+    {
+      "texto": "bajaba!",
+      "inicio": 16.56,
+      "fin": 17.12
+    },
+    {
+      "texto": "Es",
+      "inicio": 17.52,
+      "fin": 17.6
+    },
+    {
+      "texto": "que",
+      "inicio": 17.68,
+      "fin": 17.733
+    },
+    {
+      "texto": "al",
+      "inicio": 17.787,
+      "fin": 17.84
+    },
+    {
+      "texto": "bajar,",
+      "inicio": 17.973,
+      "fin": 18.4
+    },
+    {
+      "texto": "tu",
+      "inicio": 18.44,
+      "fin": 18.48
+    },
+    {
+      "texto": "músculo",
+      "inicio": 18.56,
+      "fin": 18.88
+    },
+    {
+      "texto": "frena",
+      "inicio": 19.04,
+      "fin": 19.28
+    },
+    {
+      "texto": "la",
+      "inicio": 19.36,
+      "fin": 19.44
+    },
+    {
+      "texto": "caída",
+      "inicio": 19.52,
+      "fin": 19.84
+    },
+    {
+      "texto": "con",
+      "inicio": 19.92,
+      "fin": 20
+    },
+    {
+      "texto": "menos",
+      "inicio": 20.08,
+      "fin": 20.32
+    },
+    {
+      "texto": "fibras:",
+      "inicio": 20.4,
+      "fin": 21.12
+    },
+    {
+      "texto": "cargan",
+      "inicio": 21.16,
+      "fin": 21.44
+    },
+    {
+      "texto": "de",
+      "inicio": 21.48,
+      "fin": 21.52
+    },
+    {
+      "texto": "más",
+      "inicio": 21.6,
+      "fin": 21.92
+    },
+    {
+      "texto": "y",
+      "inicio": 21.96,
+      "fin": 22
+    },
+    {
+      "texto": "se",
+      "inicio": 22.08,
+      "fin": 22.16
+    },
+    {
+      "texto": "dañan",
+      "inicio": 22.2,
+      "fin": 22.4
+    },
+    {
+      "texto": "un",
+      "inicio": 22.48,
+      "fin": 22.56
+    },
+    {
+      "texto": "poquito.",
+      "inicio": 22.6,
+      "fin": 23.2
+    },
+    {
+      "texto": "Mientras",
+      "inicio": 23.44,
+      "fin": 23.68
+    },
+    {
+      "texto": "se",
+      "inicio": 23.72,
+      "fin": 23.76
+    },
+    {
+      "texto": "repara,",
+      "inicio": 23.84,
+      "fin": 24.4
+    },
+    {
+      "texto": "tu",
+      "inicio": 24.44,
+      "fin": 24.48
+    },
+    {
+      "texto": "músculo",
+      "inicio": 24.56,
+      "fin": 24.88
+    },
+    {
+      "texto": "fabrica",
+      "inicio": 25.04,
+      "fin": 25.28
+    },
+    {
+      "texto": "una",
+      "inicio": 25.36,
+      "fin": 25.44
+    },
+    {
+      "texto": "alarma,",
+      "inicio": 25.52,
+      "fin": 26.24
+    },
+    {
+      "texto": "y",
+      "inicio": 26.32,
+      "fin": 26.4
+    },
+    {
+      "texto": "eso",
+      "inicio": 26.52,
+      "fin": 26.64
+    },
+    {
+      "texto": "tarda",
+      "inicio": 26.72,
+      "fin": 27.04
+    },
+    {
+      "texto": "uno",
+      "inicio": 27.12,
+      "fin": 27.36
+    },
+    {
+      "texto": "o",
+      "inicio": 27.52,
+      "fin": 27.56
+    },
+    {
+      "texto": "dos",
+      "inicio": 27.6,
+      "fin": 27.76
+    },
+    {
+      "texto": "días.",
+      "inicio": 27.84,
+      "fin": 28.24
+    },
+    {
+      "texto": "Cuando",
+      "inicio": 28.64,
+      "fin": 28.88
+    },
+    {
+      "texto": "suena,",
+      "inicio": 28.96,
+      "fin": 29.44
+    },
+    {
+      "texto": "tus",
+      "inicio": 29.493,
+      "fin": 29.6
+    },
+    {
+      "texto": "nervios",
+      "inicio": 29.64,
+      "fin": 29.92
+    },
+    {
+      "texto": "quedan",
+      "inicio": 29.96,
+      "fin": 30.24
+    },
+    {
+      "texto": "tan",
+      "inicio": 30.4,
+      "fin": 30.56
+    },
+    {
+      "texto": "sensibles",
+      "inicio": 30.64,
+      "fin": 31.2
+    },
+    {
+      "texto": "que",
+      "inicio": 31.28,
+      "fin": 31.36
+    },
+    {
+      "texto": "duele",
+      "inicio": 31.44,
+      "fin": 31.68
+    },
+    {
+      "texto": "hasta",
+      "inicio": 31.76,
+      "fin": 31.92
+    },
+    {
+      "texto": "sentarte",
+      "inicio": 32,
+      "fin": 32.48
+    },
+    {
+      "texto": "en",
+      "inicio": 32.56,
+      "fin": 32.64
+    },
+    {
+      "texto": "el",
+      "inicio": 32.68,
+      "fin": 32.72
+    },
+    {
+      "texto": "baño.",
+      "inicio": 32.8,
+      "fin": 33.12
+    },
+    {
+      "texto": "Así",
+      "inicio": 33.52,
+      "fin": 33.72
+    },
+    {
+      "texto": "que",
+      "inicio": 33.76,
+      "fin": 33.92
+    },
+    {
+      "texto": "no",
+      "inicio": 34.08,
+      "fin": 34.24
+    },
+    {
+      "texto": "es",
+      "inicio": 34.32,
+      "fin": 34.4
+    },
+    {
+      "texto": "ácido:",
+      "inicio": 34.48,
+      "fin": 35.12
+    },
+    {
+      "texto": "es",
+      "inicio": 35.2,
+      "fin": 35.28
+    },
+    {
+      "texto": "la",
+      "inicio": 35.36,
+      "fin": 35.44
+    },
+    {
+      "texto": "alarma",
+      "inicio": 35.6,
+      "fin": 35.84
+    },
+    {
+      "texto": "de",
+      "inicio": 35.92,
+      "fin": 36
+    },
+    {
+      "texto": "un",
+      "inicio": 36.04,
+      "fin": 36.08
+    },
+    {
+      "texto": "músculo",
+      "inicio": 36.16,
+      "fin": 36.48
+    },
+    {
+      "texto": "en",
+      "inicio": 36.56,
+      "fin": 36.6
+    },
+    {
+      "texto": "reparación.",
+      "inicio": 36.64,
+      "fin": 37.4
+    },
+    {
+      "texto": "Es",
+      "inicio": 37.6,
+      "fin": 37.68
+    },
+    {
+      "texto": "normal,",
+      "inicio": 37.76,
+      "fin": 38.32
+    },
+    {
+      "texto": "se",
+      "inicio": 38.36,
+      "fin": 38.4
+    },
+    {
+      "texto": "apaga",
+      "inicio": 38.48,
+      "fin": 38.72
+    },
+    {
+      "texto": "sola,",
+      "inicio": 38.76,
+      "fin": 39.36
+    },
+    {
+      "texto": "y",
+      "inicio": 39.4,
+      "fin": 39.44
+    },
+    {
+      "texto": "la",
+      "inicio": 39.52,
+      "fin": 39.6
+    },
+    {
+      "texto": "próxima",
+      "inicio": 39.64,
+      "fin": 40
+    },
+    {
+      "texto": "vez",
+      "inicio": 40.12,
+      "fin": 40.24
+    },
+    {
+      "texto": "suena",
+      "inicio": 40.4,
+      "fin": 40.64
+    },
+    {
+      "texto": "más",
+      "inicio": 40.8,
+      "fin": 40.96
+    },
+    {
+      "texto": "bajito.",
+      "inicio": 41,
+      "fin": 41.44
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 41.92,
+      "fin": 42.4
+    },
+    {
+      "texto": "a",
+      "inicio": 42.44,
+      "fin": 42.48
+    },
+    {
+      "texto": "ese",
+      "inicio": 42.52,
+      "fin": 42.56
+    },
+    {
+      "texto": "amigo",
+      "inicio": 42.64,
+      "fin": 42.8
+    },
+    {
+      "texto": "que",
+      "inicio": 42.88,
+      "fin": 42.96
+    },
+    {
+      "texto": "entrenó",
+      "inicio": 43,
+      "fin": 43.28
+    },
+    {
+      "texto": "pierna",
+      "inicio": 43.36,
+      "fin": 43.76
+    },
+    {
+      "texto": "y",
+      "inicio": 43.84,
+      "fin": 43.92
+    },
+    {
+      "texto": "hoy",
+      "inicio": 43.96,
+      "fin": 44.08
+    },
+    {
+      "texto": "baja",
+      "inicio": 44.12,
+      "fin": 44.32
+    },
+    {
+      "texto": "las",
+      "inicio": 44.4,
+      "fin": 44.48
+    },
+    {
+      "texto": "escaleras",
+      "inicio": 44.64,
+      "fin": 44.96
+    },
+    {
+      "texto": "como",
+      "inicio": 45.04,
+      "fin": 45.2
+    },
+    {
+      "texto": "cangrejo.",
+      "inicio": 45.28,
+      "fin": 46.08
+    }
+  ]
+}

@@ -3,14 +3,15 @@
   "idioma": "es",
   "subtitulos": "arriba",
   "frases": [
-    {
-      "texto": "",
-      "clave": "",
-      "hook": true
-    },
-    {
-      "texto": "",
-      "clave": ""
-    }
+    { "texto": "Llevas dos semanas en el gym y ya levantas más peso, pero tu brazo mide casi lo mismo.", "clave": "peso", "hook": true },
+    { "texto": "Y esa fuerza, ¿de dónde salió?", "clave": "fuerza", "hook": true },
+    { "texto": "Sobre todo, de tu cabeza.", "clave": "cabeza" },
+    { "texto": "Tu bíceps es un equipo de más de 100 mil fibras, y tu cerebro les grita por un cable.", "clave": "cable", "dicho": "Tu bíceps es un equipo de más de cien mil fibras, y tu cerebro les grita por un cable." },
+    { "texto": "Al principio se oye mal: unas jalan, otras preguntan «¿qué dijo?», y la barra tiembla.", "clave": "tiembla", "dicho": "Al principio se oye mal: unas jalan, otras preguntan: ¿qué dijo? Y la barra tiembla." },
+    { "texto": "Con cada entrenamiento se oye más claro, y el mismo equipo jala más fuerte.", "clave": "fuerte" },
+    { "texto": "La pista más rara: si entrenas un solo brazo, en un mes el otro también gana un poco de fuerza, sin levantar nada.", "clave": "otro" },
+    { "texto": "El músculo sí crece, pero va más lento: se nota después de varias semanas.", "clave": "lento" },
+    { "texto": "Así que tu cerebro cambia primero, y el espejo es el último en enterarse.", "clave": "espejo" },
+    { "texto": "Envíaselo a ese amigo que se mide el brazo todos los días.", "clave": "brazo" }
   ]
 }
