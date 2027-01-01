@@ -2,7 +2,7 @@
 // con que se mueve todo, el cuarto de la balanza (frases 1 y 7) y la caída al mar de globos (fin de la escena 1, principio de la 2).
 import * as k from "#kit";
 import { v } from "#voz";
-import { bola, burbuja, resplandor, tejidoGraso } from "#piezas/celulas.js";
+import { bola, burbuja, celulaGrasa, resplandor, tejidoGraso } from "#piezas/celulas.js";
 
 const { mez, suave, tramo } = k, { abs, cos, exp, hypot, max, min, sin } = Math, TAU = 6.2832;
 export const lim = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
@@ -16,8 +16,8 @@ export const golpe = (t, t0, fre = 3, freno = 5) => { const u = t - t0; return u
 // ---------------------------------------------------------------- la bola de oro
 // Los ojos, en el marco de la bola (un círculo de radio r en el origen). mira: [x, y] de −1 a 1; abre: 0 cerrados, 1, 1,2 de susto;
 // parpado: 0 a 1, a media asta; cejas: −1 pena, 1 empeño; aprieta: 0 a 1, los cierra con fuerza (> <).
-function ojos(g, r, { mira = [0, 0], abre = 1, parpado = 0, cejas = 0, aprieta = 0, guina = 0 } = {}) {
-  const R = r * 0.285, sep = r * 0.325, X = mira[0] * r * 0.24, Y = -r * 0.06 + mira[1] * r * 0.26;
+export function ojos(g, r, { mira = [0, 0], abre = 1, parpado = 0, cejas = 0, aprieta = 0, guina = 0 } = {}) {
+  const R = r * 0.285, sep = r * 0.325, X = mira[0] * r * 0.19, Y = -r * 0.06 + mira[1] * r * 0.24;
   for (const l of [-1, 1]) {
     const x = X + l * sep * (1 - 0.1 * abs(mira[0])), e = R * (1 + 0.07 * l * mira[0]), a = abre * (1 - aprieta);
     g.save(); g.translate(x, Y);
@@ -64,8 +64,8 @@ const MESA = 1462; // dónde empieza la mesa, en el mundo de la balanza (que apo
 let PARED, LUZ;
 const pared = () => (PARED ??= (() => {
   const E = 0.5, W = 1800, H = 2200, l = k.lienzo(W * E, H * E), g = l.getContext("2d"), r = k.azar(41); g.scale(E, E);
-  const f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "#04100f"); f.addColorStop(1, "#0a2a28"); g.fillStyle = f; g.fillRect(0, 0, W, H); g.filter = "blur(5px)";
-  for (let j = 0; j < 15; j++) for (let i = -1; i < 12; i++) { const x = i * 176 + (j & 1 ? 88 : 0), y = j * 150, b = r(); k.redondo(g, x + 6, y + 6, 164, 138, 20); const q = g.createLinearGradient(x, y, x + 120, y + 150); q.addColorStop(0, k.mezColor("#19605a", "#2a8076", b)); q.addColorStop(0.5, k.mezColor("#0f4643", "#155450", b)); q.addColorStop(1, "#092f2e"); g.fillStyle = q; g.fill(); g.strokeStyle = `rgba(170,255,235,${0.1 + 0.16 * b})`; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 24, y + 12); g.lineTo(x + 150, y + 12); g.stroke(); }
+  const f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "#04100f"); f.addColorStop(1, "#0a2a28"); g.fillStyle = f; g.fillRect(0, 0, W, H); g.filter = "blur(3.5px)";
+  for (let j = 0; j < 17; j++) for (let i = 0; i < 14; i++) { const x = i * 134 - 20, y = j * 134 - 10, b = r(); k.redondo(g, x + 3, y + 3, 128, 128, 12); const q = g.createLinearGradient(x, y, x + 110, y + 134); q.addColorStop(0, k.mezColor("#1f7d74", "#33a294", b)); q.addColorStop(0.45, k.mezColor("#0f5350", "#176661", b)); q.addColorStop(1, k.mezColor("#08302f", "#0c403d", b)); g.fillStyle = q; g.fill(); g.fillStyle = `rgba(190,255,240,${0.05 + 0.2 * b * b})`; g.beginPath(); g.moveTo(x + 14, y + 12); g.lineTo(x + 84, y + 12); g.lineTo(x + 14, y + 74); g.closePath(); g.fill(); }
   // la ventana, con la noche fuera
   g.filter = "blur(9px)"; k.redondo(g, 1180, 250, 560, 900, 26); g.fillStyle = "#06222a"; g.fill(); for (const [x, y] of [[1206, 276], [1470, 276], [1206, 714], [1470, 714]]) { const q = g.createLinearGradient(x, y, x, y + 410); q.addColorStop(0, "#1a3f86"); q.addColorStop(1, "#2f6fb0"); g.fillStyle = q; g.fillRect(x, y, 244, 410); }
   g.filter = "blur(4px)"; for (let i = 0; i < 26; i++) { const x = 1220 + r() * 480, y = 800 + r() * 300, q = 7 + r() * 15; g.fillStyle = ["rgba(255,205,120,0.75)", "rgba(255,160,90,0.7)", "rgba(190,225,255,0.6)"][(r() * 3) | 0]; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); }
@@ -73,12 +73,12 @@ const pared = () => (PARED ??= (() => {
   g.globalCompositeOperation = "source-over"; const s = g.createLinearGradient(0, 0, 0, 900); s.addColorStop(0, "rgba(2,12,12,0.86)"); s.addColorStop(0.55, "rgba(2,12,12,0.6)"); s.addColorStop(1, "rgba(2,12,12,0)"); g.fillStyle = s; g.fillRect(0, 0, W, 900);
   return k.fijar(l);
 })());
-const luzOro = () => (LUZ ??= k.tenir(k.ruido(512, 83, 6, 3, "luz"), "rgb(255,180,60)"));
+const luzOro = () => (LUZ ??= (() => { const l = k.lienzo(640), g = l.getContext("2d"); g.filter = "blur(7px)"; g.drawImage(k.tenir(k.ruido(512, 83, 7, 2, "luz"), "rgb(255,176,56)"), 0, 0, 640, 640); g.globalCompositeOperation = "lighter"; g.drawImage(k.tenir(k.ruido(512, 83, 7, 2, "luz"), "rgb(255,150,40)"), 0, 0, 640, 640); g.filter = "none"; g.globalCompositeOperation = "destination-in"; const q = g.createRadialGradient(320, 320, 40, 320, 320, 316); q.addColorStop(0, "rgba(0,0,0,1)"); q.addColorStop(0.5, "rgba(0,0,0,0.75)"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(0, 0, 640, 640); return k.fijar(l); })());
 export function cuarto(g, cam, { t = 0, oro: L = 1, mece = 0 } = {}) {
   const p = 0.55, s = 1 + (cam.s - 1.3) * p; g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-(cam.x - 540) * p, -(cam.y - 800) * p);
   g.drawImage(pared(), -900, -1120, 1800, 2200);
   // la luz que atraviesa lo dorado y baila en la pared
-  if (L > 0.01) { resplandor(g, 0, 60, 980, 0.75 * L, "255,150,30"); g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha *= 0.4 * L; g.beginPath(); g.arc(0, 40, 760, 0, TAU); g.clip(); k.girado(g, luzOro(), 90 * mece, 30 + 20 * sin(t * 1.7), 1900, 0.3 + 0.05 * sin(t * 1.1) + 0.12 * mece); g.restore(); const q = g.createRadialGradient(0, 40, 300, 0, 40, 790); q.addColorStop(0, "rgba(4,22,20,0)"); q.addColorStop(1, `rgba(4,22,20,${0.5 * L})`); g.fillStyle = q; g.beginPath(); g.arc(0, 40, 800, 0, TAU); g.fill(); }
+  if (L > 0.01) { resplandor(g, 0, 60, 980, 0.75 * L, "255,150,30"); g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha *= 0.8 * L; k.girado(g, luzOro(), 90 * mece, 60 + 20 * sin(t * 1.7), 1750, 0.3 + 0.06 * sin(t * 1.1) + 0.14 * mece); g.restore(); }
   g.restore();
   // la mesa: pulida, recoge la luz dorada
   g.save(); ponCam(g, cam); const m = g.createLinearGradient(0, MESA, 0, MESA + 560); m.addColorStop(0, "#0c2f2d"); m.addColorStop(0.12, "#0a2422"); m.addColorStop(1, "#040d0d"); g.fillStyle = m; g.fillRect(-900, MESA, 2900, 1200); g.fillStyle = "rgba(190,255,236,0.3)"; g.fillRect(-900, MESA, 2900, 3);
@@ -92,14 +92,28 @@ export function cuarto(g, cam, { t = 0, oro: L = 1, mece = 0 } = {}) {
 // ---------------------------------------------------------------- la caída al mar de globos
 // Al atravesar la piel se ve, chiquito y muy abajo, un mar de globos dorados; se cae hacia él. escala de la caída en cada segundo:
 // la usan el final de la escena 1 y el principio de la 2, para que el paso de una a otra no se note.
-export const Tpiel = v.frase(2).fin + 0.38;             // cuándo se atraviesa la piel
-export const caida = k.claves([[Tpiel - 0.2, Math.log(0.16)], [Tpiel + 0.05, Math.log(0.42)], [Tpiel + 0.45, Math.log(0.62)], [v.frase(3).t("globos"), Math.log(1.5)]]);
-const MAR = k.fijar(k.lienzo(1080, 1920));
-// El mar visto desde la altura que toque: un solo dibujo del tejido, repetido en espejo para que llene la imagen.
-export function marDeGlobos(g, t, { escala = exp(caida(t)), x = 540, y = 960, gira = 0, op = {} } = {}) {
-  const c = MAR.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; tejidoGraso(c, { t, vena: false, velo: 0, ...op });
-  g.save(); g.translate(x, y); g.rotate(gira); g.scale(escala, escala); const nx = Math.ceil(0.5 + 620 / escala / 1080), ny = Math.ceil(0.5 + 1120 / escala / 1920) - 0;
-  for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) { if (hypot(max(0, abs(i) - 0.5) * 1080, max(0, abs(j) - 0.5) * 1920) * escala > 1180) continue; g.save(); g.translate(i * 1080, j * 1920); g.scale(i & 1 ? -1.002 : 1.002, j & 1 ? -1.002 : 1.002); g.drawImage(MAR, -540, -960); g.restore(); }
-  g.restore();
+const T2 = v.frase(2).fin;
+export const Tpiel = T2 + 0.3;                          // cuándo se atraviesa la piel
+export const POR_E = 0.036;                             // escala del mar por cada unidad de escala del cuerpo de vidrio
+export const caida = k.curva([[T2 - 0.06, Math.log(1.36 * POR_E)], [T2 + 0.06, Math.log(1.47 * POR_E)], [T2 + 0.18, Math.log(3 * POR_E)], [T2 + 0.3, Math.log(8.5 * POR_E)], [T2 + 0.42, Math.log(15 * POR_E)], [T2 + 0.68, Math.log(18.5 * POR_E)], [v.frase(3).t("globos"), Math.log(1.5)]], 0, 0.3);
+const TROZO = k.fijar(k.lienzo(1080, 1920));
+// Alrededor del tejido vivo, más globos con su misma trama (352 × 296), cada uno una foto: así no hay costuras.
+let FOTOS; const fotos = () => (FOTOS ??= Array.from({ length: 6 }, (_, i) => { const l = k.lienzo(330), c = l.getContext("2d"); celulaGrasa(c, { x: 165, y: 165, r: 148, t: 1.7 * i, semilla: i + 3 }); return k.fijar(l); }));
+const LEJOS = (() => {
+  const z = k.azar(110), suyo = {}; for (let f = -1; f < 8; f++) for (let i = -1; i < 4; i++) { const x = 30 + i * 352 + (f & 1 ? 176 : 0) + (z() - 0.5) * 96, y = 20 + f * 296 + (z() - 0.5) * 84, r = 212 * (0.92 + 0.2 * z()); z(); z(); suyo[`${f},${i}`] = { x, y, r }; }   // los sitios de tejidoGraso (semilla 1)
+  const r = k.azar(57), L = []; for (let f = -11; f < 19; f++) for (let i = -12; i < 16; i++) { const q = suyo[`${f},${i}`] || { x: 30 + i * 352 + (f & 1 ? 176 : 0) + (r() - 0.5) * 130, y: 20 + f * 296 + (r() - 0.5) * 110, r: 212 * (0.84 + 0.36 * r()) }; if (q.x < 230 || q.x > 850 || q.y < 230 || q.y > 1690) L.push({ x: q.x - 540, y: q.y - 960, r: q.r, n: (r() * 6) | 0, k: suyo[`${f},${i}`] ? r() * 0.3 : r() }); } return L.sort((a, b) => a.k - b.k);
+})();
+let SOMBRA; const sombra = () => (SOMBRA ??= (() => { const l = k.lienzo(128), c = l.getContext("2d"), q = c.createRadialGradient(64, 64, 30, 64, 64, 64); q.addColorStop(0, "rgba(36,12,0,0.75)"); q.addColorStop(0.5, "rgba(36,12,0,0.34)"); q.addColorStop(1, "rgba(36,12,0,0)"); c.fillStyle = q; c.fillRect(0, 0, 128, 128); return k.fijar(l); })());
+const ORLA = 130; function borde(c) { c.globalCompositeOperation = "destination-in"; for (const [x0, y0, x1, y1] of [[0, 0, ORLA, 0], [1080, 0, 1080 - ORLA, 0], [0, 0, 0, ORLA], [0, 1920, 0, 1920 - ORLA]]) { const q = c.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, "rgba(0,0,0,0)"); q.addColorStop(1, "rgba(0,0,0,1)"); c.fillStyle = q; c.fillRect(0, 0, 1080, 1920); } c.globalCompositeOperation = "source-over"; }
+// Globos sueltos más arriba, que pasan de largo junto a la cámara al caer.
+const SUELTOS = (() => { const r = k.azar(91); return Array.from({ length: 13 }, (_, i) => { const a = i * 2.4 + r() * 0.7, d = 430 + 480 * r(); return { x: cos(a) * d * 0.85, y: sin(a) * d * 1.3, h: 0.5 + 1.9 * ((i * 0.618) % 1), r: 110 + 90 * r() }; }).sort((a, b) => a.h - b.h); })();
+// El mar visto desde la altura que toque: en el centro, el mismo tejido de la escena 2, vivo.
+export function marDeGlobos(g, t, { escala = exp(caida(t)), x = 540, y = 960, op = {}, sueltos = 1 } = {}) {
+  g.save(); g.fillStyle = "#3a1a03"; g.fillRect(-40, -40, 1160, 2000); g.translate(x, y); g.scale(escala, escala); const lejos = escala < 1.2, F = fotos();
+  if (lejos) for (const c of LEJOS) { const R = c.r * 1.115; if (abs(c.x) - R > 560 / escala || abs(c.y) - R > 1000 / escala) continue; g.drawImage(F[c.n], c.x - R, c.y - R, R * 2, R * 2); }
+  const c = TROZO.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, 1080, 1920); tejidoGraso(c, { t, vena: false, velo: 0, ...op }); if (lejos) borde(c); g.drawImage(TROZO, -540, -960); g.restore();
+  // hondo: la luz está en el centro y los bordes se pierden
+  const q = g.createRadialGradient(x, y, 160, x, y, 1080); q.addColorStop(0, "rgba(255,200,90,0.16)"); q.addColorStop(0.35, "rgba(70,26,0,0.06)"); q.addColorStop(1, "rgba(34,12,0,0.86)"); g.fillStyle = q; g.fillRect(-40, -40, 1160, 2000);
+  if (sueltos) for (const s of SUELTOS) { const d = 1 / escala - s.h * 0.8; if (d < 0.1 || d > 2.6) continue; const R = s.r / d, X = x + s.x / d, Y = y + s.y / d; if (X < -R || X > 1080 + R || Y < -R || Y > 1920 + R) continue; const al = lim((2.6 - d) * 3) * lim((d - 0.1) * 8) * sueltos; g.save(); g.globalAlpha *= al; g.drawImage(sombra(), X - R * 1.3, Y - R * 1.2, R * 3, R * 3); g.restore(); bola(g, X, Y, R, "grasa", al); }
 }
 export { mez, suave, tramo };

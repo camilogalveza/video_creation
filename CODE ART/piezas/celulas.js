@@ -51,6 +51,11 @@ const ORO = rampa([[0, "#2b0e02"], [0.16, "#6b2c03"], [0.34, "#b86206"], [0.52, 
 const RUEDA = {};
 function bufer(w, h) { const W = Math.ceil(w / 96) * 96, H = Math.ceil(h / 96) * 96, r = (RUEDA[`${W}x${H}`] ??= { n: 0, l: [] }), i = r.n++ % 20, b = (r.l[i] ??= (() => { const l = k.fijar(k.lienzo(W, H)), c = l.getContext("2d"), im = c.createImageData(W, H); return { l, c, im, px: new Uint32Array(im.data.buffer), w: W, h: H }; })()); b.px.fill(0); return b; }
 const vuelca = (g, b, w, h, x, y, paso) => { b.c.putImageData(b.im, 0, 0); g.drawImage(b.l, 0, 0, w, h, x, y, w * paso, h * paso); };
+// Lima los dientes de los cortes casi verticales: donde el verde salta de un píxel al de al lado, promedia hacia arriba y hacia abajo.
+function liman(px, W, w, h, salto = 9) {
+  const c = px.slice(), v = (i) => (c[i] >> 8) & 255, D = new Uint8Array(c.length); for (let y = 0; y < h; y++) for (let x = 1, o = y * W + 1; x < w; x++, o++) { if (!c[o] || !c[o - 1]) continue; const d = v(o) - v(o - 1); if (d > salto || d < -salto) { D[o - 1] = D[o] = 1; if (x > 1) D[o - 2] = 1; if (x < w - 1) D[o + 1] = 1; } }
+  for (let y = 3; y < h - 3; y++) for (let x = 0, o = y * W; x < w; x++, o++) if (D[o]) { let r = 0, g = 0, b = 0, n = 0; for (let q = -3; q <= 3; q++) { const k = c[o + q * W]; if (!k) continue; const p = 4 - abs(q); r += (k & 255) * p; g += ((k >> 8) & 255) * p; b += ((k >> 16) & 255) * p; n += p; } px[o] = (0xff000000 | (Math.round(b / n) << 16) | (Math.round(g / n) << 8) | Math.round(r / n)) >>> 0; }
+}
 const escala = (g) => { const m = g.getTransform(); return hypot(m.a, m.b) || 1; };
 
 // Ruido que casa por los bordes (n × n, de 0 a 1): la base de las arrugas y del aliento.
@@ -183,6 +188,7 @@ function montana(g, { x = 540, y = 1400, w = 900, h = 860, t = 0, tiembla = 0.5,
       if (TT && fa < 8 && abs(f - fa) > 0.14 && xb > xa) { let c = xa | 0; const fin = xb | 0; while (c < fin && abs(TT.F[c + 1] - TT.F[c]) < 0.1) c++; const u = lim((c + 0.5 - xa) / (xb - xa)); if (u < 0.5) px32[o - 1] = mezPx(px32[o - 1], px32[o], 0.5 - u); else px32[o] = mezPx(px32[o], px32[o - 1], u - 0.5); } fa = TT ? f : 9; xa = xb;
     }
   }
+  liman(px32, BW, bw, bh);
   g.save(); g.clip(P); vuelca(g, B, bw, bh, x0, y0, paso);
   // las burbujas atrapadas
   const rb = azar(semilla * 17 + 5); for (let i = 0; i < burbujas; i++) { const v = 0.06 + 0.84 * rb(), r = PERFIL[(v * 1024) | 0] * 0.86 * (rb() * 2 - 1), s = (0.01 + 0.055 * rb() ** 3) * W, f = rb() * TAU; burbuja(g, px(r + tiembla * 0.006 * sin(t * 9 + f), v), yb - v * H + tiembla * 3 * sin(t * 11 + f), s, { al: 0.55 + 0.45 * rb(), tono: "dentro" }); }
