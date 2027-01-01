@@ -261,9 +261,9 @@ export function celulaGrasa(g, { x = 540, y = 960, r = 400, lleno = 1, hunde = 0
 // Un hilo de oro que corre por una curva de A a B (con su tirón hacia C): u dice hasta dónde ha llegado; por él bajan gotas.
 export function hiloOro(g, A, B, { C, u = 1, al = 1, ancho = 9, t = 0, gotas = 4 } = {}) {
   if (al <= 0.01 || u <= 0.01) return; C ??= [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 60]; const q = (v) => { const a = 1 - v; return [a * a * A[0] + 2 * a * v * C[0] + v * v * B[0], a * a * A[1] + 2 * a * v * C[1] + v * v * B[1]]; }, N = 26, L = [], R = [];
-  for (let i = 0; i <= N; i++) { const v = (i / N) * u, a = q(v), b = q(v + 0.01), dx = b[0] - a[0], dy = b[1] - a[1], l = hypot(dx, dy) || 1, w = ancho * (0.34 + 0.9 * Math.pow(1 - v, 2.5) + 0.16 * sin(v * 22 - t * 13)) * lim((u - v) * 12 + 0.15) * 0.6; L.push([a[0] - (dy / l) * w, a[1] + (dx / l) * w]); R.push([a[0] + (dy / l) * w, a[1] - (dx / l) * w]); }
+  for (let i = 0; i <= N; i++) { const v = (i / N) * u, a = q(v), b = q(v + 0.01), dx = b[0] - a[0], dy = b[1] - a[1], l = hypot(dx, dy) || 1, w = ancho * (0.34 + 0.9 * Math.pow(1 - v, 2.5) + 0.16 * sin(v * 22 - t * 13)) * lim((u - v) * 12 + 0.15) * 0.6 * min(1, 0.2 + v * 9); L.push([a[0] - (dy / l) * w, a[1] + (dx / l) * w]); R.push([a[0] + (dy / l) * w, a[1] - (dx / l) * w]); }
   const f = () => { g.beginPath(); for (const p of L) g.lineTo(...p); for (const p of R.reverse()) g.lineTo(...p); g.closePath(); R.reverse(); };
-  g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = "round"; g.save(); g.globalCompositeOperation = "lighter"; g.strokeStyle = "rgba(255,150,20,0.16)"; for (const w of [3.4, 1.8]) { f(); g.lineWidth = ancho * w; g.stroke(); } g.restore();
+  g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = "round"; g.save(); g.globalCompositeOperation = "lighter"; g.strokeStyle = "rgba(255,150,20,0.042)"; for (const w of [4.4, 3.8, 3.2, 2.7, 2.2, 1.8, 1.4, 1, 0.6]) { f(); g.lineWidth = ancho * w; g.stroke(); } g.restore();
   f(); g.fillStyle = "#FFB421"; g.fill(); g.strokeStyle = "#FFF0B4"; g.lineWidth = ancho * 0.24; g.beginPath(); L.forEach((p, i) => g.lineTo(mez(p[0], R[i][0], 0.34), mez(p[1], R[i][1], 0.34))); g.stroke();
   for (let i = 0; i < gotas; i++) { const v = ((t * 0.9 + i / gotas) % 1), p = q(v); if (v < u) gotita(g, p[0], p[1], ancho * (0.95 + 0.25 * sin(i * 5)) * min(1, v * 8), 1); } g.restore();
 }

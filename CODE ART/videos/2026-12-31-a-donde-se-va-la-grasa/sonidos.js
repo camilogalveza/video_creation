@@ -3,6 +3,12 @@
 import { v } from "#voz";
 import { cae, plop, tirones } from "./video/planos/01-gelatina.js";
 import * as B from "./video/planos/02-busca-salida.js";
+import * as G from "./video/planos/03-globos.js";
+import * as C from "./video/planos/04-gasta.js";
+import * as D from "./video/planos/05-desinflan.js";
+import * as V from "./video/planos/06-sangre.js";
+import * as O from "./video/planos/07-oxigeno.js";
+import * as N from "./video/planos/08-gas.js";
 import { momentos as S } from "./video/planos/40-salida.js";
 import { momentos as K, SEVAN } from "./video/planos/41-diez-kilos.js";
 import { PASOS, SOPLOS } from "./video/planos/50-resopla.js";
@@ -32,6 +38,48 @@ pon("aire", B.resbala + 0.12, { db: -15, vel: 0.8, que: "la gota se va sin ella"
 B.rebotes.forEach(([t], i) => pon("pelota", t + 0.01, { db: [-11, -10, -11, -10, -9][i], vel: [1.05, 1.18, 0.96, 1.26, 1.1][i], corta: i < 4 ? t + 0.16 : undefined, que: i ? "" : "rebota por todo el cuerpo" }));
 pon("empujon", B.lanza + 0.24, { db: -8, que: "nos lanzamos a la panza" });
 
+// ---------------------------------------------------------------- 2. los globos de aceite se desinflan
+pon("aprieta", G.nosVe - 0.5, { db: -15, vel: 0.8, que: "los globos se mecen" });
+pon("clic", G.nosVe + 0.02, { db: -15, vel: 1.25, que: "nos ve" });
+pon("aprieta", G.choca + 0.02, { db: -8, vel: 0.72, que: "el globo se aplasta" });
+pon("pelota", G.lanza + 0.02, { db: -10, vel: 1.1, corta: G.lanza + 0.2, que: "y rebota" });
+pon("pelota", G.recae + 0.01, { db: -12, vel: 0.95, corta: G.recae + 0.2 });
+pon("aprieta", G.burbujaSube + 0.06, { db: -16, vel: 1.5, que: "una burbuja de aceite sube" });
+pon("toque", G.burbujaPop, { db: -14, vel: 1.6, que: "y revienta arriba" });
+pon("aire", C.gasta + 0.04, { db: -9, vel: 1.05, que: "pasa corriendo, con la estela" });
+C.pasos.filter((t) => t > C.gasta).forEach((t, i) => pon("tierra", t + 0.01, { db: -14, vel: 1.45 + 0.08 * (i % 2), lp: 3600, que: i ? "" : "sus pasos" }));
+pon("tic", C.coge + 0.02, { db: -17, vel: 1.2, que: "agarra un bocado" });
+pon("aprieta", C.muerde + 0.03, { db: -11, vel: 1.75, que: "muerde" });
+pon("empujon", C.entra + 0.1, { db: -8, vel: 1.1, que: "nos metemos en la panza" });
+D.ola.forEach((t, i) => pon("aprieta", t + 0.06, { db: -12, vel: [1.3, 1.2, 1.1, 1, 0.9][i], que: i ? "" : "se van desinflando, en ola" }));
+pon("aire", D.ola[2] + 0.1, { db: -12, vel: 0.62, reves: true, que: "pierden aire" });
+pon("pelota", D.brinca + 0.02, { db: -10, vel: 1.35, corta: D.brinca + 0.17, que: "ella brinca fuera" });
+pon("aprieta", D.chapuzon + 0.02, { db: -8, vel: 0.95, que: "chapuzón en la sangre" });
+pon("empujon", D.zambulle + 0.08, { db: -9, vel: 1.05, que: "nos zambullimos con ella" });
+
+// ---------------------------------------------------------------- 3. el tobogán, el oxígeno y el fogonazo
+pon("aire", V.cae + 0.24, { db: -10, vel: 0.62, que: "se desliza por la sangre" });
+pon("sube", V.vuelta + 0.12, { db: -11, vel: 1.15, que: "da una vuelta entera" });
+pon("clic", V.asoma + 0.04, { db: -16, vel: 1.1, que: "ve el músculo al fondo" });
+V.late.forEach((t, i) => pon("late", t, { db: [-13, -11, -12][i], que: i ? "" : "el músculo late" }));
+pon("aire", V.sale + 0.08, { db: -11, vel: 1.25, que: "sale de la vena" });
+pon("pelota", V.posa + 0.02, { db: -13, vel: 1.25, corta: V.posa + 0.16, que: "se posa" });
+pon("aprieta", O.abre + 0.12, { db: -8, vel: 0.62, que: "el músculo se abre como una flor" });
+O.late.forEach((t) => pon("late", t, { db: -13 }));
+pon("sube", O.primera + 0.1, { db: -12, vel: 1.45, que: "llega el primer oxígeno" });
+pon("aire", O.soplo + 0.1, { db: -8, vel: 0.66, que: "el soplo trae el resto" });
+pon("sube", O.giran + 0.2, { db: -11, vel: 0.72, que: "giran y se aprietan" });
+pon("aprieta", O.aprieta + 0.01, { db: -10, vel: 1.4, que: "aprieta los ojos" });
+pon("estallido", O.fogon + 0.03, { db: -6, lp: 9000, que: "el fogonazo" });
+pon("clic", N.nace + 0.44, { db: -16, vel: 1.3, que: "ya es una burbuja" });
+pon("toque", N.gotea + 0.01, { db: -16, vel: 1.5, que: "se le escapa una gota" });
+pon("toque", N.plic, { db: -11, vel: 1.15, que: "plic: un poco de agua" });
+pon("aprieta", N.tiembla + 0.05, { db: -14, vel: 1.5, que: "algo tiembla abajo" });
+pon("aprieta", N.tiembla + 0.3, { db: -12, vel: 1.3 });
+pon("estallido", N.geiserEn + 0.05, { db: -12, lp: 1400, reves: true, que: "sube el géiser" });
+pon("aire", N.geiserEn + 0.16, { db: -7, vel: 0.55, que: "mucho gas" });
+[0.34, 0.46, 0.57, 0.7].forEach((d, i) => pon("toque", N.geiserEn + d, { db: -16, vel: [1.5, 1.3, 1.65, 1.4][i], que: i ? "" : "burbujas que chocan" }));
+
 // ---------------------------------------------------------------- 4. ¿y por dónde sale?
 pon("aprieta", S.resbalan - 0.24, { db: -15, vel: 1.45, que: "la burbuja tiembla en la panza" });
 pon("aire", S.resbalan + 0.24, { db: -11, vel: 0.72, que: "resbala hacia atrás y la cámara se abre" });
@@ -60,6 +108,7 @@ SOPLOS.filter((t) => t > v.frase(8).inicio + 0.06).forEach((t, i) => pon("aire",
 pon("sube", v.frase(8).t("marea") + 0.12, { db: -12, vel: 0.62, reves: true, que: "se marea" });
 pon("aire", v.frase(8).t("sale") + 0.25, { db: -12, vel: 0.62, que: "la cámara se aleja: está trotando" });
 PASOS.forEach((t, i) => { pon("tierra", t + 0.01, { db: -14, vel: i % 2 ? 1.06 : 0.98, que: i ? "" : "sus pisadas" }); if (t + 0.26 < v.frase(9).inicio) pon("aire", t + 0.14, { db: -11, vel: i % 2 ? 0.86 : 0.78, que: i ? "" : "cada paso suelta su bocanada" }); });
+pon("aprieta", R.gota + 0.16, { db: -16, vel: 1.6, que: "la gota se le forma en la sien" });
 pon("toque", R.cae + 0.02, { db: -13, vel: 1.3, que: "la gota de sudor" });
 pon("aire", R.aire + 0.22, { db: -11, vel: 0.9, reves: true, que: "toma aire" });
 pon("aire", R.sopla + 0.22, { db: -7, vel: 0.48, que: "el río de oro" });

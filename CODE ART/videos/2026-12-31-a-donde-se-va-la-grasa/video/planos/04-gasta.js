@@ -48,7 +48,7 @@ function bocado(h, x, y, r) { const q = h.createRadialGradient(x - r * 0.35, y -
 export function dibuja(g, t) {
   const u = vuelta(t), come = t < coge + 0.06 ? 0 : t < muerde ? suave(tramo(t, coge + 0.06, muerde - 0.03)) : 1 - 0.3 * suave(tramo(t, muerde + 0.1, muerde + 0.3)), usa = suave(tramo(t, coge - 0.16, coge)), corre = POSES.lado.corre(u, { plato: 1 }), conMano = POSES.lado.corre(u, { plato: 1, come }), pose = { ...conMano, brazos: [mezB(corre.brazos[0], conMano.brazos[0], usa), conMano.brazos[1]] };
   const nam = golpe(t, muerde, 3.6, 8), A = entre(K.todo, K.medio, suave(tramo(t, Tmas - 0.12, Tcom - 0.14))), px = X + 30 * E, py = Y + (pose.y - 176) * E, fin = tramo(t, entra, Tse), B = [8.6, 540 - 8.6 * px, 1005 - 8.6 * py], [e, cx, cy] = fin > 0 ? entre(A, B, fin ** 1.5) : A;
-  const q = mez(0.3, 1, suave(tramo(t, Tgas - 0.06, Tgas + 0.1))) * (1 + 0.35 * golpe(t, Tgas, 1.6, 5)) * (1 - 0.3 * tramo(t, Tmas, Tcom));
+  const q = mez(0.3, 1, suave(tramo(t, Tgas - 0.06, Tgas + 0.1))) * (1 + 0.35 * golpe(t, Tgas, 1.6, 5)) * (1 - 0.58 * suave(tramo(t, Tmas + 0.08, Tcom)));
   g.save(); g.translate(cx + 5 * nam, cy - 12 * nam); g.scale(e, e);
   parque(g, { t, avance: ZANCADA * E * RITMO * (t - T0), hora: "atardecer", vista: "lado" });
   // la hora dorada: todo se tiñe de oro, y detrás de él, el sol, redondo, donde estaba el globo

@@ -58,6 +58,13 @@ export function estela(g, P, r, al = 1) {
   g.restore();
 }
 
+// Un rastro ancho y liso, de luz de oro, para cuando va grande. P, igual que en estela.
+export function rastro(g, P, r, al = 1) {
+  const n = P.length - 1, q = (i) => P[max(0, min(n, i))], S = []; if (n < 2 || al <= 0.003) return; for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) { const u = j / 6, [a, b, c, d] = [q(i - 1), q(i), q(i + 1), q(i + 2)], f = (m) => 0.5 * (2 * b[m] + (c[m] - a[m]) * u + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * u * u + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * u * u * u); S.push([f(0), f(1)]); } S.push([...P[n]]);
+  const N = S.length - 1, A = [], B = []; for (let i = 0; i <= N; i++) { const a = S[max(0, i - 1)], b = S[min(N, i + 1)], l = hypot(b[0] - a[0], b[1] - a[1]) || 1, w = Math.pow(i / N, 0.75); A.push([S[i][0], S[i][1], (-(b[1] - a[1]) / l) * w, ((b[0] - a[0]) / l) * w]); } B.push(...A.slice().reverse());
+  g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha *= al; for (const [f, c, o] of [[1, "255,140,20", 0.26], [0.7, "255,176,46", 0.34], [0.34, "255,232,160", 0.5]]) { const d = g.createLinearGradient(...P[0], ...P[n]); d.addColorStop(0, `rgba(${c},0)`); d.addColorStop(0.45, `rgba(${c},${o * 0.4})`); d.addColorStop(1, `rgba(${c},${o})`); g.fillStyle = d; g.beginPath(); for (const [x, y, a, b] of A) g.lineTo(x + a * r * f, y + b * r * f); for (const [x, y, a, b] of B) g.lineTo(x - a * r * f, y - b * r * f); g.closePath(); g.fill(); } g.restore();
+}
+
 // ---------------------------------------------------------------- el cuarto de la balanza
 // Una cocina de noche, desenfocada: azulejos verde azulado, una lámpara cálida a la izquierda y la ventana azul a la derecha.
 // cam: { s, x, y } (el punto del mundo que queda en el centro de la imagen, y la escala). oro: cuánta luz da lo dorado (0 a 1).
