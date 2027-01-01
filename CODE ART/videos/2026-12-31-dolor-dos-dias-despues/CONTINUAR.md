@@ -14,7 +14,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
--
+- Su @ en cada red (va en las descripciones y en la portada).
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -22,11 +22,9 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, aprobado (por la dirección, a petición del creador)
 - [x] 3. La voz: 46,9 s, comprobada con una transcripción
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1 (el hook)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado** (la miniatura y las
-      descripciones, mientras tanto)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 5. Escena por escena: los once planos, aprobados por la dirección
+- [x] 6. El sonido y el video entero, aprobado por la dirección; la miniatura y las descripciones
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo
