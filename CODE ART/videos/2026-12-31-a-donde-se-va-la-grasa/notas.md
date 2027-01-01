@@ -29,6 +29,7 @@ portadas, en `final/portadas/`. El único salto que avisa el render (1,25 s) es 
 ## Lo que propongo apuntar en aprendido.md (falta el visto bueno del creador)
 
 - Un personaje que es la cosa misma (la grasa, con ojos) hace la pregunta y la responde: se entiende sin leer.
-- Que el oro del final sea el del primer fotograma: el video se vuelve a ver sin que se note el empalme.
+- Que el oro del final sea el del primer fotograma: el video se vuelve a ver sin que se note el empalme. (Aprobado y
+  apuntado.)
 - Las piezas se dibujan antes que las escenas: con ellas hechas, una escena sale en minutos.
 

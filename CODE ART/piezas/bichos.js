@@ -1,7 +1,7 @@
 // «Los de adentro» (pieza): los bichitos que viven dentro del cuerpo en los videos de Código Fit (marca/codigo-fit/estilo.md).
 // Tipos: "fibra" (coral, el músculo), "obrero" (turquesa, construye), "acido" (violeta, con sombrero), "hambre" (naranja y
 // peludo, con servilleta), "bacteria" (con gorro de chef), "cerebro". Miden unos 300 px de alto con e = 1.
-//   import { bicho, sello, POSES, ladrillo, maleta, tenedor, megafono, libreta, palita } from "#piezas/bichos.js";
+//   import { bicho, sello, POSES, parpadeo, ladrillo, maleta, tenedor, megafono, libreta, palita } from "#piezas/bichos.js";
 //   bicho(g, "fibra", { x, y, e: 1.4, t, semilla: 2, cara: "esfuerzo", ...POSES.jala(u) });
 // (x, y) es el suelo, entre los pies. cara: un nombre de CARAS, o ["normal", "sorpresa", u] para pasar de una a otra, o un
 // objeto con lo que cambie. mira: [-1…1, -1…1]. manoI, manoD, pieI, pieD: [x, y] desde el suelo entre los pies (I es la de la
@@ -10,7 +10,7 @@
 // brazos). Solo en sello: apaga (0 a 1: más oscuro, para los de atrás). detras(g), delante(g): cosas que lleva, en sus medidas; enManoI(g), enManoD(g): en la mano
 // (origen en la palma, girado con el brazo). Los brazos que van hacia fuera pasan por detrás del cuerpo y los demás por delante;
 // atrasI, atrasD (true o false) mandan sobre eso. solo: "manos" pinta solo las manos (pinta el bicho, luego la cuerda que agarra y
-// luego las manos encima). Parpadean solos si se les da t.
+// luego las manos encima). Parpadean solos si se les da t; para que parpadeen en un momento exacto, cara: { de: "contento", cierra: parpadeo(t, 3.2, 7.5) }.
 // sello(tipo, op, alto): el bicho ya pintado en un lienzo, guardado, para multitudes: { c, w, h, ox, oy } (ox, oy: dónde pisa).
 import { Path2D } from "@napi-rs/canvas";
 import * as k from "#kit";
@@ -274,5 +274,7 @@ export function megafono(g) { // para enManoD (la boca hacia +x); en la cara del
 export function libreta(g, x, y, e = 1, ang = 0, rayas = 3) { // una libreta de comandas; rayas: lo que lleva apuntado
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(e, e); g.fillStyle = "#3A2B52"; k.redondo(g, -46, -62, 92, 124, 9); g.fill(); const d = g.createLinearGradient(-40, -50, 40, 60); d.addColorStop(0, "#FFFFFF"); d.addColorStop(1, "#DDD6C3"); g.fillStyle = d; k.redondo(g, -40, -48, 80, 104, 5); g.fill(); g.strokeStyle = "#8C98A2"; g.lineWidth = 4; for (let i = -3; i <= 3; i++) { g.beginPath(); g.arc(i * 11, -56, 6, 2.6, 6.8); g.stroke(); } g.strokeStyle = "#5B1F6B"; g.lineWidth = 5; g.lineCap = "round"; for (let i = 0; i < Math.floor(rayas); i++) { const q = Math.floor(i / 5), r = i % 5; g.beginPath(); if (r < 4) { g.moveTo(-28 + r * 12, -28 + q * 28); g.lineTo(-30 + r * 12, -8 + q * 28); } else { g.moveTo(-36, -12 + q * 28); g.lineTo(16, -26 + q * 28); } g.stroke(); } g.restore();
 }
-// Los miembros sueltos, para darle brazos a otro personaje (el hígado del video del refresco): manguera(g, hombro, codo(hombro, mano, largo, dobla), mano, ancho0, ancho1, pal) y mano(g, x, y, r, ang, puno, lado, pal)
+// Los miembros sueltos, para darle brazos a otro personaje (como el hígado, de higado.js): manguera(g, hombro, codo(hombro, mano, largo, dobla), mano, ancho0, ancho1, pal) y mano(g, x, y, r, ang, puno, lado, pal)
 export const _ = { codo, manguera, mano };
+// parpadear a propósito, en esos segundos: 0 abiertos, 1 cerrados
+export const parpadeo = (t, ...T) => T.reduce((a, q) => Math.max(a, k.suave(k.tramo(t, q, q + 0.05)) * (1 - k.suave(k.tramo(t, q + 0.08, q + 0.15)))), 0);

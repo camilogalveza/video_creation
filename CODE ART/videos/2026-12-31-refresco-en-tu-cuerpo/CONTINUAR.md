@@ -24,8 +24,10 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 4. El plan → plan.md, con sus escenas
 - [x] 5. Escena por escena: los nueve planos, aprobados por la dirección
 - [x] 6. El sonido y el video entero, aprobado por la dirección; la miniatura y las descripciones
-- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
-      propuesto
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados
+- [x] Lo aprendido, aprobado por el creador y guardado: tres lecciones en `aprendido.md` y los dibujos en `piezas/` (refresco,
+      azucar, comedor, almuerzo, mesero, higado, insulina, muela; `latita` en casa y `parpadeo` en bichos). Los planos ya los
+      importan de ahí, y el video sale idéntico
 
 ## Para seguir en un chat nuevo
 

@@ -30,7 +30,7 @@ su mesa, con el plato vacío, esperando que le sirvan. Al final se pone los lent
 `final/Qué pasa en tu cuerpo cuando te tomas un refresco.mp4` (45,8 s, 1080×1920, 60 fps, −21 LUFS), `final/flyer.jpg` y
 `final/descripciones.md`. Otras dos portadas, en `final/portadas/`.
 
-## Lo que propongo apuntar en aprendido.md (falta el visto bueno del creador)
+## Lo que se apuntó en aprendido.md (aprobado por el creador)
 
 - Si cada parte del cuerpo tiene un oficio que todos conocen (cocinero, mesero, fábrica), se entiende sin audio.
 - Una cantidad se cuenta mejor con casillas marcadas o con platos llenos y vacíos que con números.

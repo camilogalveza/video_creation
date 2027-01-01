@@ -4,6 +4,17 @@ Lo que ya costó un error, para no pagarlo otra vez. Se lee antes de cada video,
 `piezas/LEEME.md` y `plantillas.md`. El objetivo con cada video: **mejor calidad, menos costo y menos tiempo**. Al
 entregar un video, propón en 2-3 líneas qué añadir aquí o a `piezas/`; entra solo lo que el creador apruebe.
 
+## Lo que hace que un video se entienda
+
+- **Cada parte del cuerpo, un personaje con un oficio conocido.** El hambre espera en su mesa, el cerebro es el mesero que
+  anota, el hígado tiene una fábrica, las bacterias cocinan, el músculo es una obra. Como todos saben qué hace un mesero, se
+  entiende sin audio.
+- **El final conecta con el principio.** La última imagen lleva a la primera (la lata se acerca hasta ser la del hook; el
+  oro del cierre es el del primer fotograma) y el video se repite sin que se note el corte. Para comprobarlo, el último
+  fotograma junto al primero.
+- **Las cantidades se cuentan con objetos, no con números:** cucharas que se vuelcan una a una, platos llenos y vacíos,
+  casillas marcadas, montones que crecen.
+
 ## Lo que ya se corrigió (que no vuelva a pasar)
 
 - Nada de la interfaz de Instagram encima de los videos que se enseñan (iconos, nombres, «Seguir»…), salvo que sea una

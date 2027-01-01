@@ -1,0 +1,36 @@
+// Para llevar la cuenta (pieza): lo que usa el cerebro, de mesero, para apuntar lo que comes. Una libreta grande, sus casillas, la palomita que se dibuja
+// sola, el lápiz (entero o partido), el tubo de cristal por donde pasa la comida y una hoja de calendario. Las cantidades, con objetos y no con números.
+//   import { casilla, enPaloma, hojaCalendario, lapiz, libretaGrande, paloma, tuboAtras, tuboDelante } from "#piezas/mesero.js";
+//   libretaGrande(g, x, y);                          (x, y): el centro; 660 × 520, con sus anillas. Caben dos filas, en y - 62 y en
+//                                                    y + 128: el dibujo de lo que se cuenta en x - 234 y las casillas en x - 128 + 96 · i
+//   casilla(g, x, y, { u: 1, luz: 0, falta: false });   de 74 px · u: 0 a 1, la palomita se dibuja (0,52: se queda a medias) ·
+//                                                    luz: 1 a 0, el destello lima al marcarla · falta: la que se quedó sin marcar
+//   paloma(g, x, y, u);                              solo la palomita · const [a, b] = enPaloma(u): dónde va la punta del lápiz, desde (x, y)
+//   lapiz(g, x, y, ang, parte);                      (x, y): la punta; mide 380 px · parte: nada, entero; "roto", sin la punta; "punta", solo la punta
+//   tuboAtras(g, y); … lo que pasa … tuboDelante(g, y);   de lado a lado, 184 px de alto; y: su centro. Para la comida, cosa(…), de almuerzo.js
+//   hojaCalendario(g, x, y, e, ang, voltea, (g) => {…});   208 × 226 px · voltea: de 1, de frente, a -1, por detrás (al arrancarla, cos(u * 7)) ·
+//                                                    la función dibuja lo que pasó ese día, desde el centro de la hoja
+import { Path2D } from "@napi-rs/canvas";
+import * as k from "#kit";
+import { volumen } from "#piezas/pintura.js";
+
+const { mez } = k, { PI, hypot } = Math, TAU = PI * 2;
+
+const TR = 92, fijo = (w, h, f) => { let c; return () => { if (c) return c; c = k.lienzo(w, h); f(c.getContext("2d")); return k.fijar(c); }; };
+const TUBO_A = fijo(1240, 260, (g) => { const d = g.createLinearGradient(0, 130 - TR, 0, 130 + TR); d.addColorStop(0, "#2A0812"); d.addColorStop(0.3, "#8E3038"); d.addColorStop(0.7, "#6A1A26"); d.addColorStop(1, "#240610"); g.fillStyle = d; g.fillRect(0, 130 - TR, 1240, 2 * TR); g.strokeStyle = "rgba(255,170,160,0.16)"; g.lineWidth = 12; for (let x = 20; x < 1240; x += 62) { g.beginPath(); g.ellipse(x, 130, 20, TR - 6, 0, PI * 0.5, PI * 1.5); g.stroke(); } });
+const TUBO_B = fijo(1240, 260, (g) => { for (const [y, h, a, b] of [[130 - TR - 16, 32, "#FFC2B4", "#B8444A"], [130 + TR - 16, 34, "#F08E86", "#7A1C28"]]) { const d = g.createLinearGradient(0, y, 0, y + h); d.addColorStop(0, a); d.addColorStop(1, b); g.fillStyle = d; g.fillRect(0, y, 1240, h); } const s = g.createLinearGradient(0, 130 - TR, 0, 130 + TR); s.addColorStop(0, "rgba(255,255,255,0.34)"); s.addColorStop(0.22, "rgba(255,255,255,0.08)"); s.addColorStop(0.5, "rgba(255,255,255,0)"); s.addColorStop(1, "rgba(255,190,180,0.16)"); g.fillStyle = s; g.fillRect(0, 130 - TR + 14, 1240, 2 * TR - 28); g.fillStyle = "rgba(255,255,255,0.5)"; g.fillRect(0, 130 - TR + 26, 1240, 8); });
+export const tuboAtras = (g, y = 628) => g.drawImage(TUBO_A(), -80, y - 130), tuboDelante = (g, y = 628) => g.drawImage(TUBO_B(), -80, y - 130);
+const PW = 660, PH = 520;
+const LIBRETA = fijo(820, 700, (g) => { g.translate(410, 350); const r = [-PW / 2, -PH / 2, PW, PH]; g.fillStyle = "rgba(20,4,26,0.5)"; k.redondo(g, r[0] + 16, r[1] + 22, PW, PH, 30); g.fill(); const t = new Path2D(); t.roundRect(r[0] - 12, r[1] - 12, PW + 24, PH + 24, 34); volumen(g, t, ["#8A63B8", "#4B2F70", "#1C0E30"], { caja: [r[0] - 12, r[1] - 12, r[0] + PW + 12, r[1] + PH + 12], hondo: 20, brillo: 0.3 }); const d = g.createLinearGradient(r[0], r[1], -r[0], -r[1]); d.addColorStop(0, "#FFFFFF"); d.addColorStop(0.6, "#FBF5E6"); d.addColorStop(1, "#DCD2BA"); g.fillStyle = d; k.redondo(g, r[0] + 10, r[1] + 26, PW - 20, PH - 40, 18); g.fill(); g.strokeStyle = "rgba(90,140,190,0.3)"; g.lineWidth = 3; for (let y = r[1] + 96; y < r[1] + PH - 20; y += 47.5) { g.beginPath(); g.moveTo(r[0] + 20, y); g.lineTo(-r[0] - 20, y); g.stroke(); }
+  for (let i = 0; i < 11; i++) { const x = r[0] + 55 + i * 55; g.fillStyle = "#2A1A3C"; g.beginPath(); g.arc(x, r[1] + 44, 9, 0, TAU); g.fill(); for (const [w, c] of [[11, "#4E5A64"], [6, "#DCE5EB"]]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(x, r[1] + 44); g.bezierCurveTo(x - 20, r[1] + 6, x - 12, r[1] - 34, x + 4, r[1] - 22); g.stroke(); } } });
+export const libretaGrande = (g, x = 556, y = 1352) => g.drawImage(LIBRETA(), x - 410, y - 350);
+const LAPIZ = fijo(420, 90, (g) => { g.translate(20, 45); const c = new Path2D("M0 0L58 -19L58 19Z"); g.fillStyle = "#F0CF98"; g.fill(c); g.fillStyle = "#2B2B2B"; g.beginPath(); g.moveTo(0, 0); g.lineTo(20, -6.6); g.lineTo(20, 6.6); g.fill(); const b = new Path2D(); b.rect(58, -19, 268, 38); volumen(g, b, ["#F7FFD0", "#BDF22E", "#4C7A0C"], { caja: [58, -19, 326, 19], hondo: 12, brillo: 0.3 }); g.fillStyle = "rgba(60,90,10,0.35)"; g.fillRect(58, 5, 268, 4); g.fillStyle = "#C9D3DA"; g.fillRect(326, -19, 20, 38); const go = new Path2D(); go.roundRect(344, -19, 34, 38, 12); volumen(g, go, ["#FFC9DC", "#FF7FA8", "#9C2A54"], { caja: [344, -19, 378, 19], hondo: 10 }); });
+export function lapiz(g, x, y, ang = -0.72, parte) {
+  g.save(); g.translate(x, y); g.rotate(ang); if (parte === "roto") { g.beginPath(); g.moveTo(50, -40); g.lineTo(64, -12); g.lineTo(46, -2); g.lineTo(66, 12); g.lineTo(52, 40); g.lineTo(420, 40); g.lineTo(420, -40); g.clip(); } else if (parte === "punta") { g.beginPath(); g.rect(-30, -40, 84, 80); g.clip(); } g.drawImage(LAPIZ(), -20, -45); g.restore();
+}
+export const enPaloma = (u) => { const a = hypot(19, 22), b = hypot(42, 60), s = u * (a + b); return s < a ? [mez(-27, -8, s / a), mez(2, 24, s / a)] : [mez(-8, 34, (s - a) / b), mez(24, -36, (s - a) / b)]; };
+export function paloma(g, x, y, u = 1) { if (u <= 0) return; for (const [w, c] of [[17, "#3F6A08"], [11, "#7FC010"]]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = "round"; g.beginPath(); g.moveTo(x - 27, y + 2); for (let i = 1; i <= 12; i++) { const [a, b] = enPaloma((i / 12) * u); g.lineTo(x + a, y + b); } g.stroke(); } }
+export function casilla(g, x, y, { u = 0, luz = 0, falta = false } = {}) {
+  g.fillStyle = falta ? "rgba(214,120,90,0.14)" : "rgba(120,150,60,0.1)"; k.redondo(g, x - 37, y - 37, 74, 74, 14); g.fill(); if (luz > 0) { g.fillStyle = `rgba(200,255,62,${0.8 * luz})`; g.fill(); } g.strokeStyle = "#6A5A7C"; g.lineWidth = 6; g.stroke(); paloma(g, x, y, u);
+}
+export function hojaCalendario(g, x, y, e = 1, ang = 0, voltea = 1, dentro) { g.save(); g.translate(x, y); g.rotate(ang); g.scale(e * voltea, e); g.fillStyle = "rgba(20,4,2,0.35)"; k.redondo(g, -98, -104, 208, 226, 16); g.fill(); const d = g.createLinearGradient(-100, -110, 100, 110); d.addColorStop(0, "#FFFFFF"); d.addColorStop(1, "#E2DCCB"); g.fillStyle = d; k.redondo(g, -104, -112, 208, 226, 16); g.fill(); g.save(); k.redondo(g, -104, -112, 208, 226, 16); g.clip(); g.fillStyle = "#C8FF3E"; g.fillRect(-104, -112, 208, 52); g.restore(); g.fillStyle = "#1A2A20"; for (const s of [-54, 54]) { g.beginPath(); g.arc(s, -86, 9, 0, TAU); g.fill(); } if (voltea > 0 && dentro) dentro(g); g.restore(); }

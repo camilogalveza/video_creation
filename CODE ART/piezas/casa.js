@@ -1,8 +1,9 @@
 // La lata de refresco sin marca (pieza): aluminio de verdad, con su anilla que se abre, su hielo, sus gotas y su gas.
-//   import { lata } from "#piezas/casa.js";
+//   import { lata, latita, LATITA_ALTO } from "#piezas/casa.js";
 //   lata(g, { x: 540, y: 1500, e: 1, ang: 0, abierta: 0, frio: 1, t });
 // (x, y): el centro de su base (o su centro, con ancla: "centro"); e = 1: 900 de alto · abierta: 0 cerrada a 1 abierta · frio: 0 a 1, las gotas
 // gas: segundos desde que se abrió (-1, nada): el «psst» · sombra: 0, sin sombra
+//   latita(g, x, y, e, ang, ap);   la misma, pequeña (LATITA_ALTO, 176 px) y ya pintada, para apilar por decenas; (x, y): su base; ap: cuánto se aplasta
 import { Path2D } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { PAL, volumen, tubo, sombraSuelo, suaviza } from "#piezas/pintura.js";
@@ -230,3 +231,7 @@ export function lata(g, { x = 540, y = 1500, e = 1, ang = 0, abierta = 0, frio =
   const F = (p) => { const X = p[0] * q, Y = (p[1] + dy) * q; return { x: x + X * Math.cos(ang) - Y * Math.sin(ang), y: y + X * Math.sin(ang) + Y * Math.cos(ang) }; };
   return { boca: F(an.boca.map((v) => (v * S.O.px) / 9)), labio: F(S.O.p(27 * CA, 121, 27 * SA)), base: F([0, 0]), centro: F([0, -(S.oy + S.O.p(0, 0, 24.5)[1]) / 2 + S.O.p(0, 0, 24.5)[1]]), ancho: 66 * S.O.px * q, alto: 900 * e };
 }
+// la latita: para apilar
+export const LATITA_ALTO = 176;
+const LATITA = (() => { let c; return () => { if (c) return c; c = lienzo(330, 500); lata(c.getContext("2d"), { x: 165, y: 480, e: 0.5, abierta: 0, frio: 0.6, t: 1, ancla: "base", sombra: false }); return fijar(c); }; })();
+export function latita(g, x, y, e = 1, ang = 0, ap = 0) { g.save(); g.translate(x, y); g.rotate(ang); g.scale(e * (1 + ap), e * (1 - ap)); const q = LATITA_ALTO / 450; g.drawImage(LATITA(), -165 * q, -480 * q, 330 * q, 500 * q); g.restore(); }

@@ -5,7 +5,7 @@ import * as k from "#kit";
 import { v } from "#voz";
 import { bicho, tenedor } from "#piezas/bichos.js";
 import { lata } from "#piezas/casa.js";
-import { MESA, comedor, cuchara, destello, espuma, golpe, gotitas, grano, late, lim, llega, mesa, parpadeo, platoVacio, refresco, reloj, velo } from "../mundo.js";
+import { MESA, SILLA, comedor, copete, cuchara, destello, espuma, golpe, gotitas, grano, late, lim, llega, mesa, parpadeo, platoVacio, refresco, reloj, velo } from "../mundo.js";
 
 const { mez, suave, tramo } = k, { PI, abs, cos, exp, floor, max, min, sin } = Math, F1 = v.frase(1), F2 = v.frase(2), Tcp = F1.t("cuerpo"), Ttm = F1.t("tomas"), T10 = F2.t("10"), Tcc = F2.t("cucharaditas"), Taz = F2.t("azúcar"), Ty = F2.t("y"), Tpa = F2.t("parte"), Tti = F2.t("ti"), Tca = F2.t("casi"), Ten = F2.t("entera"), FIN = v.frase(3).inicio - 0.02;
 export const desde = 0;
@@ -65,12 +65,12 @@ function garganta(g, t) {
 }
 // ---------------------------------------------------------------- el estómago: el Hambre espera la comida
 const PELO = [[-96, -286, 1], [-58, -322, 0.7], [-14, -336, 1.1], [46, -328, 0.8], [92, -296, 1], [-132, -226, 0.9], [134, -214, 1.1], [-120, -150, 0.7], [126, -140, 0.8]];
-export function hambre(g, t, op = {}) { bicho(g, "hambre", { x: 540, y: 1432, e: 2.2, t, semilla: 1, ...op }); }
+export function hambre(g, t, op = {}) { bicho(g, "hambre", { ...SILLA, t, ...op }); }
 function estomago(g, t) {
   const z = k.claves([[llegaAbajo, 1.02], [moja, 1.06], [escurre, 1.08], [Ten, 1.12], [FIN, 1.15]])(t), sac = 14 * golpe(t, moja + 0.24, 6, 5), pasa = tramo(t, moja, escurre + 0.18), mojado = suave(tramo(t, moja + 0.24, moja + 0.3)), asoma = suave(tramo(t, llegaAbajo, llegaAbajo + 0.3));
   g.save(); g.translate(540, 1120); g.scale(z, z); g.translate(-540, -1120 + sac + 50 * (1 - asoma)); comedor(g, t);
   const ve = suave(tramo(t, mira_, mira_ + 0.12)) * (1 - suave(tramo(t, FIN - 0.32, FIN - 0.2))), tap = abs(sin(t * 11)) * (t < moja ? 1 : 0), par = parpadeo(t, mira_ + 0.28);
-  hambre(g, t, { cara: { de: ["aburrido", "duda", 0.35 * ve], cierra: par }, mira: [mez(-0.55, 0.05, ve), mez(0.75, 0.05, ve)], manoI: [-62, -112 - 4 * sin(t * 2)], punoI: 1, codoI: -1, enManoI: (g) => reloj(g, 0.12 + t * 0.02), manoD: [152, -128 - 12 * tap], punoD: 1, enManoD: tenedor, aplasta: 0.05 * golpe(t, moja + 0.28, 5, 5), encima: (g) => { for (const [i, [x, y, r]] of [[-58, -322, 30], [-16, -346, 40], [34, -338, 34], [70, -312, 24], [0, -376, 24]].entries()) espuma(g, x, y + 4 * sin(t * 5 + i), r, t, i, mojado); gotitas(g, PELO, t, mojado); } });
+  hambre(g, t, { cara: { de: ["aburrido", "duda", 0.35 * ve], cierra: par }, mira: [mez(-0.55, 0.05, ve), mez(0.75, 0.05, ve)], manoI: [-62, -112 - 4 * sin(t * 2)], punoI: 1, codoI: -1, enManoI: (g) => reloj(g, 0.12 + t * 0.02), manoD: [152, -128 - 12 * tap], punoD: 1, enManoD: tenedor, aplasta: 0.05 * golpe(t, moja + 0.28, 5, 5), encima: (g) => { copete(g, t, mojado); gotitas(g, PELO, t, mojado); } });
   mesa(g); platoVacio(g); if (mojado > 0) { for (const [x, y, r] of [[540, MESA + 2, 128], [250, MESA + 34, 70], [820, MESA + 24, 86]]) { g.save(); g.globalAlpha *= 0.85 * mojado; g.fillStyle = "#4A1A0A"; g.beginPath(); g.ellipse(x, y, r, r * 0.2, 0, 0, 6.3); g.fill(); g.strokeStyle = "rgba(255,196,130,0.8)"; g.lineWidth = 3; g.beginPath(); g.ellipse(x - 2, y - 2, r * 0.93, r * 0.17, 0, 3.3, 5.6); g.stroke(); g.restore(); } for (let i = 0; i < 7; i++) espuma(g, 300 + 84 * i + 20 * sin(i * 5), MESA + 30 + 26 * sin(i * 2.2), 17 + 8 * sin(i * 3) ** 2, t, i, mojado); }
   // la ola le pasa por encima
   if (pasa > 0 && pasa < 1) { const A = suave(tramo(t, moja, moja + 0.26)), B = suave(tramo(t, moja + 0.34, escurre + 0.18)), y1 = mez(-260, 2100, A), y0 = mez(-500, 2200, B), o = (x, y, f) => y + 46 * sin(x / 120 + t * 13 + f) + 26 * sin(x / 47 - t * 17); refresco(g, (g) => { g.beginPath(); g.moveTo(-120, o(-120, y0, 0)); for (let x = -120; x <= 1200; x += 30) g.lineTo(x, o(x, y0, 0)); for (let x = 1200; x >= -120; x -= 30) g.lineTo(x, o(x, y1, 2)); g.closePath(); }, { t, v: [0, 1500], caja: [-120, max(-200, y0 - 90), 1200, min(2050, y1 + 90)], horizontal: false }); for (let i = 0; i < 26; i++) { const x = -60 + 48 * i; espuma(g, x, o(x, y1, 2), 74 + 20 * sin(i * 2.1), t * 2, i); if (B > 0.01) espuma(g, x, o(x, y0, 0), 44 + 18 * sin(i * 1.7), t * 2, i + 3); } const q = k.azar(6); for (let i = 0; i < 70; i++) { const x = 1080 * q(), y = mez(y0, y1, q()), s = 12 + 20 * q(); grano(g, x + 20 * sin(t * 9 + i), y, s, t * 5 + i); } }
