@@ -62,7 +62,7 @@ function obraEn(g, r, p, t) {
 }
 const gordo = (t) => 0.4 + 1.2 * llega(t, crece[0], 3, 6) + 2.4 * llega(t, crece[1], 3, 6) + 2.6 * llega(t, crece[2], 3, 6);
 function comiendo(g, t) {
-  const u = tramo(t, B1, B2), z = 1.0 + 0.05 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000); g.drawImage(mesa(), 0, 0); const e = 1.34, Y = 1424, boca = suave(tramo(t, B1 + 0.3, muerde)) * (1 - suave(tramo(t, muerde + 0.16, muerde + 0.5))), ya = t > muerde + 0.02;
+  const u = tramo(t, B1, B2), z = 1.0 + 0.05 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000); g.drawImage(mesa(), 0, 0); const e = 1.34, Y = 1506, boca = suave(tramo(t, B1 + 0.3, muerde)) * (1 - suave(tramo(t, muerde + 0.16, muerde + 0.5))), ya = t > muerde + 0.02;
   const pose = { ...P2.frente.dePie(), cabeza: 3 + 3 * boca, gira: [0.14, 0.12], torso: 1.5 }; pose.brazos = [{ h: 76, c: 176, mano: "puno", biceps: 0.3 }, alcanzaFrente(pose, 1, [mez(214, 120, boca), mez(-150, -500, boca)], { mano: "puno", codo: 1, m: -20 })];
   const ca = ya ? mezCara(CARAS.muerde, { ...CARAS.mastica, ojos: [0.72, 0.72], mira: [-0.7, 0.2], sube: 0.5 + 0.2 * sin(t * 20) }, suave(tramo(t, muerde + 0.08, muerde + 0.24))) : mezCara({ ...CARAS.feliz, mira: [0.3, 0.7] }, CARAS.muerde, boca);
   const r = persona(g, { x: 640, y: Y, e, t, cara: ca, pose, agarra: { der: (h, m) => { const q = 1.26; tenedorGrande(h, { x: m.x - 158 * q, y: m.y - 42 * q, ang: 0.26, e: 0.42 * q }); if (!ya) { h.save(); h.translate(m.x - 164 * q, m.y - 44 * q); h.scale(0.36 * q, 0.36 * q); h.fillStyle = "#FFFDF4"; h.beginPath(); h.ellipse(0, 0, 120, 92, 0.2, 0, 6.2832); h.fill(); h.fillStyle = "#FFA81C"; h.beginPath(); h.ellipse(16, -6, 58, 48, 0, 0, 6.2832); h.fill(); h.fillStyle = "rgba(255,255,255,0.8)"; h.beginPath(); h.ellipse(0, -24, 16, 9, -0.5, 0, 6.2832); h.fill(); h.restore(); } } } }); obraEn(g, r, tramo(t, crece[0] - 0.05, crece[0] + 0.1), t);
@@ -70,7 +70,7 @@ function comiendo(g, t) {
   g.save(); g.beginPath(); g.rect(-100, 1246, 1300, 900); g.clip(); g.translate(0, 316); g.drawImage(mesa(), 0, 0); g.restore(); for (const w of [30, 14, 5]) { g.strokeStyle = "rgba(30,12,2,0.16)"; g.lineWidth = w; g.beginPath(); g.moveTo(-100, 1246); g.lineTo(1180, 1246); g.stroke(); } plato(g, { x: 560, y: 1436, e: 0.74, falta: 1 }); g.restore();
 }
 function durmiendo(g, t) {
-  const u = tramo(t, B2, FIN), z = 1.16 + 0.07 * u, aire = 0.5 - 0.5 * cos((t - B2) * 3.3), e = 1.16; g.save(); g.translate(560, 1000); g.scale(z, z); g.translate(-420, -950); cama(g, { luna: 0.3 }); const pose = { ...P2.frente.dePie(), cabeza: -8, gira: [-0.12, 0.05] }; pose.brazos = [{ h: 78, c: 172, mano: "relajada", biceps: 0.3 }, { h: 9, c: 4 }];
+  const u = tramo(t, B2, FIN), z = 1.16 + 0.07 * u, aire = 0.5 - 0.5 * cos((t - B2) * 3.3), e = 1.16; g.save(); g.translate(560, 1000); g.scale(z, z); g.translate(-382, -950); cama(g, { luna: 0.3 }); const pose = { ...P2.frente.dePie(), cabeza: -8, gira: [-0.12, 0.05] }; pose.brazos = [{ h: 78, c: 172, mano: "relajada", biceps: 0.3 }, { h: 9, c: 4 }];
   const r = persona(g, { x: 470, y: 1502, e, t, vida: 0, aire: 1.2 * aire, pose, cara: { ...CARAS.alivio, sube: 0.55, boca: 0.95, cejas: [0.3, 0.3], rubor: 0.5 } }); cobija(g, { aire, y: 1080 }); noche(g, { al: 0.72 }); obraEn(g, r, 1, t); g.restore();
 }
 export function dibuja(g, t) {
