@@ -14,7 +14,7 @@ export const desde = () => E.inicio - 0.02;
 export const pincha = Tla + 0.26, revienta = Tpro, cae = Tpro + 0.5, corte = Ty, engorda = [0, 1, 2, 3, 4, 5].map((i) => Ten + [0.5, 0.34, 0.2, 0.08, 0, 0.14][i] * 2.1), listo = Tya;
 
 let MESA;
-function mesa() {
+export function mesa() {
   if (MESA) return MESA; const c = k.lienzo(1080, 1920), g = c.getContext("2d"), rz = k.azar(3); let d = g.createLinearGradient(0, 0, 0, 1000); d.addColorStop(0, "#0A1210"); d.addColorStop(0.55, "#1D2B24"); d.addColorStop(1, "#3A3420"); g.fillStyle = d; g.fillRect(0, 0, 1080, 1920);
   // la cocina, desenfocada: la ventana de la mañana y sus reflejos
   for (const [x, y, w, h, q] of [[90, 470, 300, 430, "255,214,140"], [420, 470, 300, 430, "255,226,168"]]) for (const m of [70, 46, 26, 8]) { g.fillStyle = `rgba(${q},0.1)`; k.redondo(g, x - m, y - m, w + 2 * m, h + 2 * m, m + 10); g.fill(); } for (let i = 0; i < 16; i++) { const x = rz() * 1080, y = 420 + rz() * 480, r = 20 + 50 * rz(), a = 0.05 + 0.1 * rz(); d = g.createRadialGradient(x, y, r * 0.2, x, y, r); const q = i % 3 ? "255,196,110" : "190,255,80"; d.addColorStop(0, `rgba(${q},${a})`); d.addColorStop(0.9, `rgba(${q},${a * 1.5})`); d.addColorStop(1, `rgba(${q},0)`); g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }

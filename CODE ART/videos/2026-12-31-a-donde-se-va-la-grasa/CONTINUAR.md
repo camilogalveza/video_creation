@@ -13,7 +13,8 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
--
+- Su @ en cada red (las descripciones van sin él).
+- El visto bueno de lo aprendido (abajo, en notas.md) para pasarlo a `aprendido.md`.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
@@ -21,16 +22,16 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 2. El guion → guion.json, aprobado (por la dirección, a petición del creador)
 - [x] 3. La voz: 44,4 s, comprobada con una transcripción (igual al guion)
 - [x] 4. El plan → plan.md, con sus escenas
-- [ ] 5. Escena por escena (cada una, su borrador aprobado):
+- [x] 5. Escena por escena (cada una, su borrador aprobado):
   - [x] escena 1: el hook (0–8,1 s)
-  - [ ] escena 2: los globos y la sangre (8,1–17,7 s)
-  - [ ] escena 3: el fogonazo (17,8–22,9 s)
+  - [x] escena 2: los globos y la sangre (8,1–17,7 s)
+  - [x] escena 3: el fogonazo (17,8–22,9 s)
   - [x] escena 4: la salida (23,0–32,1 s)
   - [x] escena 5: moverse y el remate (32,2–40,2 s)
   - [x] escena 6: el cierre (40,4–44,4 s)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado** (la miniatura y las
+- [x] 6. El sonido y el video entero: el borrador completo, **aprobado** (la miniatura y las
       descripciones, mientras tanto)
-- [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
+- [x] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 
 ## Para seguir en un chat nuevo

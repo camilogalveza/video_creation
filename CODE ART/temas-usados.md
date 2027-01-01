@@ -3,3 +3,4 @@
 Los temas que ya tienen video, uno por línea (fecha · tema · su carpeta en videos/), para no repetirlos.
 2026-12-04 · El viaje a Marte de SpaceX (gasolinera en el espacio) · videos/2026-12-04-viaje-a-marte-de-spacex/final/
 2026-12-24 · Por qué Bogotá ya no es tan fría (calentamiento e isla de calor) · videos/2026-12-24-bogota-se-calienta/final/
+2027-01-01 · Cuando adelgazas, ¿a dónde se va la grasa? (se sopla: 8 de cada 10 kilos, en el aliento) · videos/2026-12-31-a-donde-se-va-la-grasa/final/
