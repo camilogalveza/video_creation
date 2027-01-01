@@ -63,3 +63,17 @@ Se pasa de la piel al vidrio en 0,3-0,6 s, en la palabra que entra al cuerpo.
 
 Batas blancas, íconos planos, emojis, siluetas negras sin volumen, sangre o heridas que den asco, cuerpos en ropa
 interior, antes y después, básculas que juzgan, marcas reales.
+
+## Los de adentro
+
+Dentro del cuerpo vive gente: bichitos del color de lo que son (`piezas/bichos.js`), con ojos, brazos y piernas, bien dibujados, como
+en una película animada. Hacen visible lo invisible: se entiende de un vistazo quién jala, quién construye y quién se va.
+
+- **Las fibras** (coral): fuertotas, tercas, un equipo. Jalan cuerdas.
+- **Los obreros** (turquesa, con casco): cargan ladrillos turquesa, cosen, reparan. Trabajan de noche.
+- **El ácido** (violeta): una gota con sombrero y maleta, con fama de culpable.
+- **El Hambre** (naranja): redondo, con servilleta al cuello y tenedor. Impaciente y simpático.
+- **Las bacterias** (verde azulado, con gorro de chef): cocinan el azúcar.
+- **El cerebro** (rosa violeta): manda. Megáfono, libreta.
+
+Salen cuando alguien tiene que **hacer** algo, y grandes (un bichito que no se ve no sirve). No hablan ni llevan letreros. Siempre los mismos.
