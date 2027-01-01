@@ -8,10 +8,12 @@ export const lim = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const llega = (t, t0, fre = 3, freno = 8) => { const u = t - t0; return u <= 0 ? 0 : 1 - exp(-u * freno) * cos(u * fre * TAU); };
 export const golpe = (t, t0, fre = 3, freno = 5) => { const u = t - t0; return u <= 0 ? 0 : exp(-u * freno) * sin(u * fre * TAU); };
 
+const encendida = (z, pares) => (z > 9 ? pares > 0 : z > 5 ? pares > 1 : pares > 2), PARES = (n, h) => { const w = _dev.LAMP.map((l) => (encendida(l[2], n) ? 1 : 0)), e = { lamp: n ? w : 0, neon: n ? 1 : 0, calle: 1, h }; return { ...e, on: e }; };
 // El gimnasio: la sala de piezas/gym.js con sus lámparas, un rack y el mancuernero, en basto y desenfocado de una vez.
-let SALA;
-function sala() {
-  if (SALA) return SALA; const { cascaron, LAMP, HORAS, P } = _dev, l = cascaron(), a = l.getContext("2d").getImageData(0, 0, l.width, l.height), c0 = pintaCascaron(a, { on: { lamp: 1, neon: 1, calle: 1 }, h: HORAS.noche });
+// pares: cuántos pares de lámparas quedan encendidos (3, todos), de delante a atrás. fino: menos desenfocada, para cuando se camina por ella.
+const SALAS = new Map();
+export function sala(pares = 3, fino = false) {
+  const id = pares + (fino ? "f" : ""); if (SALAS.has(id)) return SALAS.get(id); const { cascaron, LAMP, HORAS, P } = _dev, l = cascaron(), a = l.getContext("2d").getImageData(0, 0, l.width, l.height), c0 = pintaCascaron(a, PARES(pares, HORAS.noche));
   const c = k.lienzo(1760, 2120), g = c.getContext("2d"); g.fillStyle = "#16305F"; g.fillRect(0, 0, 1760, 2120); g.drawImage(c0, 0, 0); g.save(); g.translate(340, 60);
   const linea = (q, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke(); };
   // el mancuernero del fondo, con tres baldas
@@ -22,11 +24,11 @@ function sala() {
   // la banca
   { const [x, y] = P(1.35, 0.45, 5.2), [x2] = P(2.35, 0.45, 5.2); g.fillStyle = "#101A19"; g.fillRect(x, y - 18, x2 - x, 40); g.fillRect(x + 26, y, 20, 130); g.fillRect(x2 - 46, y, 20, 130); }
   // las lámparas: el cable, la campana y su boca encendida
-  for (const [x, y, z] of LAMP) { const [X, Y] = P(x, y, z), e = 1500 / z; linea([P(x, 4.5, z), [X, Y - 0.2 * e]], "#050808", 5); g.fillStyle = "#101716"; g.beginPath(); g.moveTo(X - 0.06 * e, Y - 0.22 * e); g.lineTo(X + 0.06 * e, Y - 0.22 * e); g.lineTo(X + 0.27 * e, Y); g.lineTo(X - 0.27 * e, Y); g.fill(); g.fillStyle = "#FFF3D2"; g.beginPath(); g.ellipse(X, Y, 0.26 * e, 0.05 * e, 0, 0, TAU); g.fill(); }
+  for (const [x, y, z] of LAMP) { const [X, Y] = P(x, y, z), e = 1500 / z, prende = encendida(z, pares); linea([P(x, 4.5, z), [X, Y - 0.2 * e]], "#050808", 5); g.fillStyle = "#101716"; g.beginPath(); g.moveTo(X - 0.06 * e, Y - 0.22 * e); g.lineTo(X + 0.06 * e, Y - 0.22 * e); g.lineTo(X + 0.27 * e, Y); g.lineTo(X - 0.27 * e, Y); g.fill(); g.fillStyle = prende ? "#FFF3D2" : "#1C2321"; g.beginPath(); g.ellipse(X, Y, 0.26 * e, 0.05 * e, 0, 0, TAU); g.fill(); }
   g.restore();
   // desenfocado: abajo y arriba tres veces
-  let b = c; for (const n of [14, 20]) { const s = k.lienzo(1760 / n | 0, 2120 / n | 0), q = s.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(b, 0, 0, s.width, s.height); const d = k.lienzo(880, 1060), h = d.getContext("2d"); h.imageSmoothingQuality = "high"; h.drawImage(s, 0, 0, 880, 1060); b = d; }
-  return (SALA = k.fijar(b));
+  let b = c; for (const n of fino ? [3, 5] : [14, 20]) { const s = k.lienzo(1760 / n | 0, 2120 / n | 0), q = s.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(b, 0, 0, s.width, s.height); const d = k.lienzo(880, 1060), h = d.getContext("2d"); h.imageSmoothingQuality = "high"; h.drawImage(s, 0, 0, 880, 1060); b = d; }
+  k.fijar(b); SALAS.set(id, b); return b;
 }
 const LUCES = (() => { const r = k.azar(23); return Array.from({ length: 13 }, (_, i) => ({ x: 30 + r() * 1020, y: 560 + r() * 560, r: 26 + 52 * r() * r(), c: i % 4 === 0 ? "190,255,60" : i % 4 === 1 ? "90,170,255" : "255,170,70", a: 0.1 + 0.16 * r(), f: r() * 6 })); })();
 // x, y: cuánto se corre la cámara; z: su zoom; luz: 0 a 1,3

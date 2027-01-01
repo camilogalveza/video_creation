@@ -52,11 +52,12 @@ function luzEn(x, y, z, nx, ny, nz, e) {
   const h = e.h; let r = h.amb[0], g = h.amb[1], b = h.amb[2];
   if (e.lamp) {
     let s = 0, reb = 0;
-    for (const L of LAMP) {
+    for (let i = 0; i < LAMP.length; i++) {          // lamp: 1, todas; o una lista con cuánto alumbra cada una
+      const L = LAMP[i], w = e.lamp.length ? e.lamp[i] : 1; if (!w) continue;
       const dx = L[0] - x, dy = L[1] - y, dz = L[2] - z, d2 = dx * dx + dy * dy + dz * dz + 0.02, d = Math.sqrt(d2), nl = (nx * dx + ny * dy + nz * dz) / d;
-      if (nl > 0) s += LP * nl * (cono(dy / d) + 0.045) / d2;
+      if (nl > 0) s += w * LP * nl * (cono(dy / d) + 0.045) / d2;
       const bx = L[0] - x, bz = L[2] - z, by = 0.0 - y, q = bx * bx + bz * bz + by * by + 0.9;     // lo que rebota el charco de luz del piso
-      reb += (0.62 + 0.38 * (nx * bx + ny * by + nz * bz) / Math.sqrt(q)) / q;
+      reb += w * (0.62 + 0.38 * (nx * bx + ny * by + nz * bz) / Math.sqrt(q)) / q;
     }
     const am = 0.055 + 0.02 * ny + 0.13 * reb;
     r += s * CALIDA[0] + am * 0.95; g += s * CALIDA[1] + am * 0.92; b += s * CALIDA[2] + am * 0.80;
@@ -160,6 +161,6 @@ export function pintaCascaron(alb, e) {
       out[o + 3] = al;
     }
   }
-  c.putImageData(img, 0, 0); console.log("luz", (t1 - t0).toFixed(0), "color", (performance.now() - t1).toFixed(0));
+  c.putImageData(img, 0, 0); 
   return k.fijar(l);
 }

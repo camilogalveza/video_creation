@@ -310,4 +310,17 @@ export function haz(g, op = {}) {
   { const F = (P.C ??= sube(P.F, [0, 0])), z0 = mez(64, LF + 30, u1), pts = []; for (const [s, k1, inc] of labio) piel(pts, suma([0, 0, 0], D, z0 + s * 1.6), F.M * e * k1, s * 1.6, inc); for (let i = 1; i < 11; i++) piel(pts, suma([0, 0, 0], D, z0 + i * 230), F.M * e * 1.01, i * 230); const o = { u: E2, rho: F.rho, ph: 0.3, nc: 150 }; funda(L, pts, o); funda(L, pts, { ...o, dentro: true }); }
   revela(L, g, { halo: luz ? 1 : 0 });
 }
+// ================================================================ 2. hilos de lado a lado: el suelo de la obra
+// cables(g, { t, hilos, fondo, q }): hilos gruesos que cruzan la pantalla, para que pase algo encima. De cada uno: y (su centro, en
+// la pantalla, en x = 540), r (su radio, en px), lejos (0 delante a 1 al fondo: más oscuro y con niebla), luz (0 a 1: la orden lima),
+// cae (px que baja de izquierda a derecha), comba (px que se hunde en el centro), corre (px que avanzan sus estrías), bulto(x) (por
+// cuánto se multiplica el radio en x: engorda). Devuelve, por hilo, suelo(x): la y de su borde de arriba, para apoyar cosas.
+export function cables(g, { t = 0, hilos = [], q = 0.67, fondo = true, halo } = {}) {
+  if (fondo) ponFondo(g, fondoHilos("obra", ["#7A2030", "#4A1020", "#260812", "#12040A"], 1.5, { oscuro: 0.7, foco: [0.5, 0.45], semilla: 21, n: 22 }), 540, 960 + 10 * sin(t * 0.4));
+  const eje = (h) => (x) => h.y + ((x - 540) / 1080) * (h.cae ?? 0) + (h.comba ?? 0) * (1 - ((x - 540) / 700) ** 2), ra = (h) => (x) => h.r * (h.bulto ? h.bulto(x) : 1);
+  const L = abreMesa(g, [-40, -40, 1120, 1960], q, 540, 960, 2600); let hay = 0;
+  if (L) { hilos.forEach((h, j) => { const y = eje(h), r = ra(h), pts = [], n = nie2(h.lejos ?? 0); if (h.luz) hay = 1; for (let i = 0; i <= 18; i++) { const x = -140 + (1360 * i) / 18; pts.push({ x: x - 540, y: y(x) - 960, z: (h.lejos ?? 0) * 60 + j * 0.01, r: r(x), s: x + (h.corre ?? 0), nie: n, oc: 1 - 0.45 * (h.lejos ?? 0), luz: h.luz ?? 0, rug: 1.25 }); } hilo(L, pts, { ph: h.ph ?? (j * 0.37) % 1, paso: h.paso ?? 15 }); }); revela(L, g, { halo: halo ?? (hay ? 1 : 0) }); }
+  return hilos.map((h) => { const y = eje(h), r = ra(h); return { suelo: (x) => y(x) - r(x) * 0.97, eje: y, radio: r }; });
+}
+const nie2 = (l) => lim(l) * 0.7;
 export const _prueba = { bola, texturas, LUZ };
