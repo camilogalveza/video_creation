@@ -295,13 +295,14 @@ function detalles(g, E, forma, l) {
 }
 
 // ================================================================ el brazo
-export function brazo(g, { x = 130, y = 660, e = 1, giro = 20, codo = 105, biceps = 1, triceps = 1, piel = 1, mancuerna = true, agua: ag, tiembla, chorro = 0, nudo: nu, haciaChorro = 38, dentro, t = 0 } = {}) {
+export function brazo(g, { x = 130, y = 660, e = 1, giro = 20, codo = 105, biceps = 1, triceps = 1, piel = 1, mancuerna = true, agua: ag, tiembla, chorro = 0, nudo: nu, haciaChorro = 38, dentro, pecho, t = 0 } = {}) {
   const E = esqueleto({ codo, biceps, triceps, tiembla }), cg = Math.cos(giro * RAD), sg = Math.sin(giro * RAD), aqui = ([X, Y]) => ({ x: x + e * (X * cg + Y * sg), y: y + e * (-X * sg + Y * cg) }), { B, F } = E;
   const fuera = piel < 1 ? 1 - piel : 0, ac = haciaChorro * RAD, c0 = aqui([0, H]), rn = (RC + 22) * e, sale = nu ?? rampa(chorro, 0, 0.12), P = { hombro: aqui([0, 0]), codo: c0, muneca: aqui(F(0, L)), puno: { ...aqui(F(0, L + MANGO)), ang: (90 - giro - codo) * RAD }, biceps: { ...aqui([B.x, B.y]), ang: (90 - giro) * RAD, largo: 2 * B.a * e, alto: 2 * B.b * e } };
   if (sale > 0.01) { const X = c0.x + Math.cos(ac) * rn, Y = c0.y + Math.sin(ac) * rn; chorrito(g, X + Math.cos(ac) * 58 * e, Y + Math.sin(ac) * 58 * e, ac, e, chorro, t); nudo(g, X, Y, ac, e, piel, sale, t); }
   g.save(); g.translate(x, y); g.scale(e, e); g.rotate(-giro * RAD);
   const M = manga(E, giro), forma = siluetas(E), v = ventana(g, forma.getBounds()), vt = ventana(g, M.torso.getBounds()), vm = ventana(g, M.forma.getBounds()); E.dedos = sombraDedos;
   if (vt) pon(g, iluminaTela(E, M, vt, M.torso, "torso"), vt, M.torso);
+  if (pecho) { g.save(); g.clip(M.torso); g.rotate(giro * RAD); g.scale(1 / e, 1 / e); g.translate(-x, -y); pecho(g, P); g.restore(); }   // lo que lleve la camiseta: en píxeles de la pantalla, recortado a ella
   if (v && fuera) {
     const l = luzDe(v); g.save(); g.globalAlpha *= Math.min(1, fuera * 1.5);
     for (const [w, a] of [[34, 0.07], [20, 0.1], [9, 0.16]]) { g.strokeStyle = `rgba(150,235,230,${a})`; g.lineWidth = w; g.lineJoin = "round"; g.stroke(forma); }

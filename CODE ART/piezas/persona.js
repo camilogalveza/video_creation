@@ -526,7 +526,7 @@ const TINTA = (look) => look.pantaloneta ?? ["#5C8672", "#1F382C", "#08130E"];
 // El mismo look en penumbra, para el brazo y la pierna de atrás.
 const oscuros = new WeakMap(), lejos = (look) => { let r = oscuros.get(look); if (!r) { const v = (x, c, q) => (Array.isArray(x) ? x.map((y) => v(y, c, q)) : typeof x === "string" && x[0] === "#" ? tono(x, c, q) : x); r = Object.fromEntries(Object.entries({ blanco: PAL.blanco, pantaloneta: TINTA(look), ...look }).map(([n, x]) => [n, n === "piel" ? v(x, "#4A2416", 0.36) : v(x, "#0E2622", 0.34)])); oscuros.set(look, r); } return r; };
 // El símbolo de la marca: < mancuerna >, de ancho w.
-function simbolo(g, x, y, w, c) {
+export function simbolo(g, x, y, w, c) {
   g.save(); g.translate(x, y); g.scale(w / 850, w / 850); g.strokeStyle = g.fillStyle = c; g.lineWidth = 84; g.lineCap = g.lineJoin = "round";
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 265, -140); g.lineTo(s * 385, 0); g.lineTo(s * 265, 140); g.stroke(); }
   g.rotate(20 * RAD); g.fillRect(-31, -150, 62, 300); for (const s of [-1, 1]) for (const [a, b, c2, d, r] of [[-118, 104, 236, 74, 22], [-80, 194, 160, 62, 20], [-31, 250, 62, 42, 14]]) { k.redondo(g, a, s > 0 ? b : -b - d, c2, d, r); g.fill(); }
