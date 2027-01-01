@@ -18,7 +18,7 @@ export const subidas = [0.42, Tcrece + 0.06], vidrio = Tinfla - 0.06, bota = Tgl
 const flexion = k.claves([[-0.1, 104], [0.13, 92], [subidas[0], 121], [subidas[0] + 0.28, 80], [subidas[1], 127], [subidas[1] + 0.5, 118], [Tinfla, 116], [Tent - 0.06, 112], [Tent + 0.5, 118], [FIN, 114]]);
 const tam = (t) => 1.24 + 0.34 * llega(t, subidas[0] - 0.12, 3.2, 7) + 0.68 * llega(t, subidas[1] - 0.14, 3, 5.5) - 0.06 * suave(tramo(t, 1.8, 2.4));
 // la camiseta de cerca: el volumen del pecho, tres pliegues que salen de la axila y el símbolo
-function camiseta(g, x, y, e) {
+export function camiseta(g, x, y, e) {
   const X = (a) => x + a * e, Y = (b) => y + b * e; let d = g.createLinearGradient(X(-760), 0, X(-60), 0); d.addColorStop(0, "rgba(40,70,0,0.34)"); d.addColorStop(0.3, "rgba(40,70,0,0)"); d.addColorStop(0.72, "rgba(40,70,0,0)"); d.addColorStop(1, "rgba(30,62,0,0.5)"); g.fillStyle = d; g.fillRect(X(-1400), Y(-700), 1500 * e, 2400 * e);
   d = g.createLinearGradient(0, Y(-200), 0, Y(1150)); d.addColorStop(0, "rgba(246,255,200,0.34)"); d.addColorStop(0.26, "rgba(246,255,200,0)"); d.addColorStop(0.5, "rgba(36,66,0,0.06)"); d.addColorStop(1, "rgba(22,48,0,0.62)"); g.fillStyle = d; g.fillRect(X(-1400), Y(-700), 1500 * e, 2400 * e);
   // los pliegues: anchos y blandos, una sombra con su luz al lado
