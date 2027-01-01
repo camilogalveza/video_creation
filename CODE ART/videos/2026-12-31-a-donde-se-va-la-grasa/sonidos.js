@@ -1,7 +1,76 @@
-// Los efectos: cada uno en lo que se mueve, en el fotograma en que se mueve (mira guia/sonido.md).
+// Los efectos: cada uno en lo que se mueve, en el fotograma en que se mueve (mira guia/sonido.md). La gelatina, los cubos y la bola
+// de oro suenan blandos (aprieta, pelota); el cristal del cuerpo, a cristal (toque); todo lo que se sopla, a aire.
 import { v } from "#voz";
+import { cae, plop, tirones } from "./video/planos/01-gelatina.js";
+import * as B from "./video/planos/02-busca-salida.js";
+import { momentos as S } from "./video/planos/40-salida.js";
+import { momentos as K, SEVAN } from "./video/planos/41-diez-kilos.js";
+import { PASOS, SOPLOS } from "./video/planos/50-resopla.js";
+import { momentos as R } from "./video/planos/51-sopla.js";
+import { momentos as A, PISADAS } from "./video/planos/60-plastico.js";
 
 const e = [];
 const pon = (sonido, t, o = {}) => e.push({ sonido, t, ...o });
+
+// ---------------------------------------------------------------- 1. la gelatina en la balanza
+pon("aprieta", 0.06, { db: -9, vel: 0.78, que: "la gelatina cae y tiembla" });
+tirones.forEach(([t], i) => pon("aprieta", t + 0.03, { db: -11, vel: [1, 1.1, 1.2, 1.32][i], que: i ? "" : "se encoge a tirones" }));
+pon("empujon", plop - 0.01, { db: -9, vel: 1.15, que: "se la chupa un punto" });
+pon("pelota", plop + 0.03, { db: -9, vel: 1.7, corta: plop + 0.16, que: "plop: nace la bola" });
+pon("pelota", cae + 0.02, { db: -9, vel: 1.25, que: "la bola cae en el plato y rebota" });
+pon("clic", cae + 0.46, { db: -17, vel: 1.2, que: "mira a un lado y al otro" });
+
+// ---------------------------------------------------------------- busca la salida por el cuerpo de cristal
+pon("aire", B.corre + 0.12, { db: -11, vel: 1.1, que: "sale corriendo hacia el brazo" });
+pon("aprieta", B.infla + 0.12, { db: -10, vel: 0.95, que: "infla el bíceps" });
+pon("aprieta", B.bombea + 0.02, { db: -11, vel: 1.12 });
+pon("aire", B.falla + 0.1, { db: -12, vel: 1.35, reves: true, que: "se desinfla" });
+pon("sube", B.sube + 0.22, { db: -11, que: "sube a la cabeza" });
+pon("toque", B.frente + 0.02, { db: -10, vel: 0.9, que: "choca con la frente" });
+B.empujones.forEach((t, i) => pon("toque", t + 0.02, { db: -12, vel: [1, 1.08, 1.16][i], que: i ? "" : "empuja: casi no sale" }));
+pon("aire", B.resbala + 0.12, { db: -15, vel: 0.8, que: "la gota se va sin ella" });
+B.rebotes.forEach(([t], i) => pon("pelota", t + 0.01, { db: [-11, -10, -11, -10, -9][i], vel: [1.05, 1.18, 0.96, 1.26, 1.1][i], corta: i < 4 ? t + 0.16 : undefined, que: i ? "" : "rebota por todo el cuerpo" }));
+pon("empujon", B.lanza + 0.24, { db: -8, que: "nos lanzamos a la panza" });
+
+// ---------------------------------------------------------------- 4. ¿y por dónde sale?
+pon("aprieta", S.resbalan - 0.24, { db: -15, vel: 1.45, que: "la burbuja tiembla en la panza" });
+pon("aire", S.resbalan + 0.24, { db: -11, vel: 0.72, que: "resbala hacia atrás y la cámara se abre" });
+pon("golpe", S.tapa + 0.03, { db: -11, vel: 1.15, que: "se tapa con las dos manos" });
+pon("aprieta", S.no + 0.03, { db: -11, vel: 1.2, que: "frena en seco" });
+[0.16, 0.3, 0.44, 0.6].forEach((d, i) => pon("tic", S.no + d, { db: -16, vel: [1, 1.1, 0.94, 1.05][i], lp: 6000, que: i ? "" : "dice que no" }));
+pon("sube", S.sube + 0.22, { db: -9, que: "se devuelve y sube" });
+pon("estallido", S.boca - 0.02, { db: -12, lp: 1500, reves: true, que: "se encienden los pulmones" });
+pon("aire", S.boca + 0.2, { db: -7, vel: 0.6, que: "la bocanada" });
+pon("pelota", S.boca + 0.34, { db: -14, vel: 1.5, corta: S.boca + 0.5, que: "la burbuja sale feliz" });
+
+// diez kilos
+const T7 = v.frase(7).inicio;
+pon("aprieta", T7 + 0.18, { db: -9, vel: 0.85, que: "los diez cubos caen en el plato" });
+pon("hueco", T7 + 0.19, { db: -16, vel: 0.8 });
+[0.28, 0.38, 0.52].forEach((d, i) => pon("tic", T7 + d, { db: -16, vel: 1 + 0.08 * i, que: i ? "" : "la aguja sube" }));
+pon("aire", K.entra + 0.06, { db: -12, vel: 0.85, que: "se asoma él" });
+pon("aire", K.sopla - 0.12, { db: -12, vel: 1.2, reves: true, que: "toma aire" });
+pon("aire", K.sopla + 0.22, { db: -7, vel: 0.5, que: "sopla" });
+SEVAN.forEach((t, i) => pon("aprieta", t + 0.05, { db: i % 2 ? -14 : -12, vel: 1.4 + 0.06 * ((i * 3) % 5), que: i ? "" : "los cubos se van, de uno en uno" }));
+pon("aire", K.ocho + 0.5, { db: -10, vel: 0.55, que: "la nube se lo lleva todo" });
+[0.12, 0.25, 0.37].forEach((d, i) => pon("toque", K.agua + d, { db: -14, vel: [1.25, 1.4, 1.15][i], que: i ? "" : "gotas de agua en el plato" }));
+
+// ---------------------------------------------------------------- 5. respirar rápido no; moverse sí
+SOPLOS.filter((t) => t > v.frase(8).inicio + 0.06).forEach((t, i) => pon("aire", t + 0.08, { db: -11, vel: 1.3 + 0.06 * (i % 3), que: i ? "" : "resopla como locomotora" }));
+pon("sube", v.frase(8).t("marea") + 0.12, { db: -12, vel: 0.62, reves: true, que: "se marea" });
+pon("aire", v.frase(8).t("sale") + 0.25, { db: -12, vel: 0.62, que: "la cámara se aleja: está trotando" });
+PASOS.forEach((t, i) => { pon("tierra", t + 0.01, { db: -14, vel: i % 2 ? 1.06 : 0.98, que: i ? "" : "sus pisadas" }); if (t + 0.26 < v.frase(9).inicio) pon("aire", t + 0.14, { db: -11, vel: i % 2 ? 0.86 : 0.78, que: i ? "" : "cada paso suelta su bocanada" }); });
+pon("toque", R.cae + 0.02, { db: -13, vel: 1.3, que: "la gota de sudor" });
+pon("aire", R.aire + 0.22, { db: -11, vel: 0.9, reves: true, que: "toma aire" });
+pon("aire", R.sopla + 0.22, { db: -7, vel: 0.48, que: "el río de oro" });
+pon("aire", R.sopla + 0.6, { db: -10, vel: 0.66 });
+
+// ---------------------------------------------------------------- 6. el amigo envuelto en plástico
+PISADAS.forEach((t, i) => pon("tierra", t, { db: -15, vel: i % 2 ? 1.1 : 1, que: i ? "" : "sus pisadas" }));
+pon("cruje", A.brillo + 0.06, { db: -13, vel: 1.35, que: "el brillo del plástico" });
+pon("toque", A.sudor + 0.05, { db: -15, vel: 1.4, que: "las gotas" }); pon("toque", A.sudor + 0.2, { db: -16, vel: 1.25 });
+pon("aire", A.escapa + 0.16, { db: -9, vel: 0.72, que: "se le escapa la nube" });
+pon("pelota", A.escapa + 0.3, { db: -13, vel: 1.5, corta: A.escapa + 0.46, que: "y la burbuja" });
+pon("empujon", A.llena + 0.52, { db: -8, vel: 0.95, que: "el oro lo llena todo" });
 
 export default e;

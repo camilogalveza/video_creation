@@ -8,25 +8,27 @@ import { v } from "#voz";
 import { bola as bolaOro, resplandor } from "#piezas/celulas.js";
 import { RUTAS, cuerpoVidrio, enRuta, organos } from "#piezas/organos.js";
 import { fondoDentro } from "#piezas/pintura.js";
-import { POR_E, Tpiel, caida, estela, golpe, lim, llega, marDeGlobos, ojos, oro } from "../mundo.js";
+import { POR_E, Tpiel, caida, estela, golpe, lim, llega, marDeGlobos, ojos, oro, techo } from "../mundo.js";
 
 export const desde = "no";
 const { mez, suave, tramo } = k, { PI, abs, atan2, cos, exp, hypot, log, max, min, sin, sqrt } = Math;
 const f2 = v.frase(2), T0 = f2.inicio - 0.04, Tmus = f2.t("musculo"), Tsuda = f2.t("suda"), Ty = f2.t("y"), Tsal = f2.t("salir");
 
 // los momentos (los usa sonidos.js)
-export const corre = T0 + 0.17, infla = Tmus - 0.05, falla = Tmus + 0.6, sube = falla + 0.13, frente = Tsuda - 0.16;
+export const corre = T0 + 0.17, infla = Tmus - 0.05, bombea = Tmus + 0.28, falla = Tmus + 0.6, sube = falla + 0.13, frente = Tsuda - 0.16;
 export const empujones = [Tsuda, Tsuda + 0.19, Tsuda + 0.4], resbala = Tsuda + 0.54, suelta = Ty + 0.02;
 export const rebotes = [[f2.t("por") + 0.05, 256, -192], [f2.t("algun") + 0.05, -84, -150], [f2.t("lado") + 0.05, 95, 128], [f2.t("tiene") + 0.06, -126, -372], [Tsal + 0.02, 0, -138]];
 export const lanza = f2.fin - 0.04;
 
 // ---------------------------------------------------------------- el brazo
 const esf = (t) => tramo(t, infla + 0.1, infla + 0.2) * (1 - tramo(t, falla - 0.02, falla + 0.02));
-const gordo = (t) => { const a = llega(t, infla, 3.6, 8) * (1 + 0.05 * sin(t * 62) * esf(t) + 0.16 * suave(tramo(t, falla - 0.22, falla - 0.06))), b = tramo(t, falla, falla + 0.17); return max(0, a * (1 - b ** 0.8) + 0.07 * sin(t * 120) * sin(b * PI)); };
+// saca músculo dos veces: afloja un poco y vuelve a apretar, más
+const coge = (t) => suave(tramo(t, bombea - 0.1, bombea - 0.01)) * (1 - tramo(t, bombea - 0.01, bombea + 0.04)), otra = (t) => llega(t, bombea - 0.01, 3.4, 8);
+const gordo = (t) => { const a = llega(t, infla, 3.6, 8) * (1 + 0.04 * sin(t * 62) * esf(t) - 0.2 * coge(t) + 0.2 * otra(t)), b = tramo(t, falla, falla + 0.17); return max(0, a * (1 - b ** 0.8) + 0.07 * sin(t * 120) * sin(b * PI)); };
 function brazo(t) {
   if (t > Ty) { const [r] = rebotes[0], q = golpe(t, r, 2.3, 4.5), w = golpe(t, r + 0.05, 2.5, 4.5); return abs(q) + abs(w) < 0.01 ? undefined : { lado: 1, flex: 0, hombro: 15 + 22 * q, codo: max(-3, 30 * w) }; }
   const F = llega(t, infla - 0.07, 2.5, 9), c = llega(t, falla + 0.03, 2.1, 6.5), q = F * (1 - c); if (abs(q) < 0.004 && t > falla + 0.6) return undefined; if (F <= 0) return undefined;
-  return { lado: -1, flex: lim(F * (1 - suave(tramo(t, falla + 0.04, falla + 0.22)))), hombro: 15 + 35 * q + 0.7 * sin(t * 57) * esf(t), codo: max(-4, 132 * q + 1.6 * sin(t * 71) * esf(t)), infla: gordo(t) };
+  return { lado: -1, flex: lim(F * (1 - suave(tramo(t, falla + 0.04, falla + 0.22)))), hombro: 15 + (35 - 7 * coge(t) + 5 * otra(t)) * q + 0.7 * sin(t * 57) * esf(t), codo: max(-4, (128 - 24 * coge(t) + 8 * otra(t)) * q + 1.6 * sin(t * 71) * esf(t)), infla: gordo(t) };
 }
 
 // ---------------------------------------------------------------- la bola: dónde está, cómo va de estirada y qué cara pone
@@ -61,11 +63,12 @@ function bola(t) {
 }
 
 // ---------------------------------------------------------------- la cámara: { e, x, y } del cuerpo de vidrio
-const K = { todo: { e: 1.34, x: 560, y: 1540 }, brazo: { e: 1.85, x: 850, y: 1925 }, frente: { e: 3.3, x: 520, y: 3215 }, lejos: { e: 1.36, x: 540, y: 1545 } };
+const K = { todo: { e: 1.34, x: 560, y: 1540 }, brazo: { e: 1.85, x: 850, y: 1925 }, brazo2: { e: 1.85 * 1.06, x: 300 + 550 * 1.06, y: 1230 + 695 * 1.06 }, frente: { e: 3.3, x: 520, y: 3215 }, lejos: { e: 1.36, x: 540, y: 1545 } };
 const entre = (A, B, u) => { const e = A.e * (B.e / A.e) ** u, w = (e - A.e) / (B.e - A.e); return { e, x: mez(A.x, B.x, w), y: mez(A.y, B.y, w) }; };
 function camara(t) {
-  if (t < sube) return entre(K.todo, K.brazo, suave(tramo(t, corre + 0.02, infla + 0.06)));
-  if (t < suelta - 0.08) return entre(K.brazo, K.frente, suave(tramo(t, sube, frente + 0.06)));
+  if (t < infla + 0.06) return entre(K.todo, K.brazo, suave(tramo(t, corre + 0.02, infla + 0.06)));
+  if (t < sube) return entre(K.brazo, K.brazo2, suave(tramo(t, infla + 0.06, falla - 0.05)));
+  if (t < suelta - 0.08) return entre(K.brazo2, K.frente, suave(tramo(t, sube, frente + 0.06)));
   if (t < lanza) return entre(K.frente, K.lejos, suave(tramo(t, suelta - 0.08, suelta + 0.24)));
   const e = exp(caida(t)) / POR_E, w = tramo(t, lanza, Tpiel - 0.02), py = mez(K.lejos.y - 138 * K.lejos.e, 960, suave(w)); return { e, x: 540, y: py + 138 * e };
 }
@@ -119,5 +122,5 @@ export function dibuja(g, t) {
   // al otro lado, la luz dorada deslumbra un instante
   if (dive) { const q = suave(tramo(t, Tpiel - 0.2, Tpiel - 0.05)) * (1 - suave(tramo(t, Tpiel - 0.02, Tpiel + 0.26))); if (q > 0) { const d = g.createRadialGradient(540, 980, 0, 540, 980, 1250); d.addColorStop(0, `rgba(255,226,140,${0.95 * q})`); d.addColorStop(0.4, `rgba(255,178,44,${0.9 * q})`); d.addColorStop(1, `rgba(150,74,6,${0.85 * q})`); g.fillStyle = d; g.fillRect(0, 0, 1080, 1920); } }
   // arriba, calma para los subtítulos
-  if (w > 0) { const q = g.createLinearGradient(0, 0, 0, 860); for (const [u, a] of [[0, 0.8], [0.45, 0.66], [0.6, 0.5], [0.8, 0.16], [1, 0]]) q.addColorStop(u, `rgba(30,10,0,${a * w})`); g.fillStyle = q; g.fillRect(0, 0, 1080, 860); }
+  if (dive) techo(g, suave(tramo(t, Tpiel - 0.22, Tpiel - 0.1)), 1 - suave(tramo(t, Tpiel + 0.06, Tpiel + 0.34)));
 }

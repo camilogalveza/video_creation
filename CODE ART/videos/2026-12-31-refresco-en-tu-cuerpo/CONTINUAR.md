@@ -5,7 +5,12 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Lo decidido (con las palabras del creador)
 
--
+- «Quiero que hagas los videos en ese orden, por favor aprueba tu mismo los videos, crea sub agentes que hagan los videos,
+  audios, imágenes, etc y tú los apruebas»: el guion, las escenas y el video entero los aprueba la IA que dirige.
+- Es el quinto de cinco, en este orden: la grasa, el músculo no crece en el gym, el dolor de dos días después, más fuerza con
+  el mismo músculo, el refresco.
+- La marca: Código Fit (`marca/codigo-fit/estilo.md`).
+- Las piezas compartidas ya hechas están en `piezas/` (persona, organos, celulas, parque, pesas, bascula…): `piezas/LEEME.md`.
 
 ## Pendiente del creador
 
@@ -13,14 +18,14 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 
-- [ ] 1. La idea y los datos → idea.md
-- [ ] 2. El guion → guion.json, **aprobado por el creador**
-- [ ] 3. La voz (una sola vez, con el guion cerrado)
-- [ ] 4. El plan → plan.md, con sus escenas
+- [x] 1. La idea y los datos → idea.md
+- [x] 2. El guion → guion.json, aprobado (por la dirección, a petición del creador)
+- [x] 3. La voz: 45,8 s, comprobada con una transcripción
+- [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
   - [ ] escena 1 (el hook)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
-      miniatura y las descripciones)
+- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado** (la miniatura y las
+      descripciones, mientras tanto)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 

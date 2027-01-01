@@ -170,7 +170,7 @@ function ventana(x0, y0, w, h, brazos, sil, R = RES) {
     for (let x = 0, i = y * w; x < w; x++, i++) {
       if (A[i] <= 0) continue; const X = (x + 0.5) / R + x0, sx = (X - CB[0]) * RES - 0.5, a = sx | 0, u = sx - a; let z = -1e3;
       if (sx >= 0 && sy >= 0 && a < CW - 1 && b < CH - 1) { const j = b * CW + a; if (q === 1) z = Z0[j + (u > 0.5 ? 1 : 0) + (v > 0.5 ? CW : 0)]; else { const p = Z0[j], r = Z0[j + 1], s = Z0[j + CW], t = Z0[j + CW + 1]; z = p > -900 && r > -900 && s > -900 && t > -900 ? (p * (1 - u) + r * u) * (1 - v) + (s * (1 - u) + t * u) * v : Math.max(p, r, s, t); if (z > -900) z *= al; } }
-      for (const [B, L] of brazos) if (X * L > 110 && Y < 150) { const c = alturaBrazo(B, X * L, Y); if (c > -900) z = funde(z, c * R, K); const d = Math.hypot(X * L - 192, Y + 412); if (z > -900 && (d < 80 || (d < 190 && z < 26 * R))) { const H = B.hombro(X * L, Y), q = 1 - rampa(d, 110, 190); z = funde(z, H * R * 0.9 - (1 - q) * 40 * R, 12 * R); z = mez(z, H * R, (1 - rampa(d, 36, 80)) * rampa(H, 12, 27)); } }
+      for (const [B, L] of brazos) if (X * L > 110 && Y < 150) { const c = alturaBrazo(B, X * L, Y); if (c > -900) z = funde(z, c * R, K); const d = Math.hypot(X * L - 192, Y + 412); if (z > -900 && (d < 80 || (d < 190 && z < 26 * R))) { const H = B.hombro(X * L, Y), q = 1 - rampa(d, 110, 190), fuera = 70 * R * Math.max(rampa(d, 50, 80) * rampa(z / R, 11, 26), 1 - rampa(X * L, 110, 138)); z = funde(z, H * R * 0.9 - (1 - q) * 40 * R - fuera, 12 * R); z = mez(z, H * R, (1 - rampa(d, 36, 80)) * rampa(H, 12, 27)); } }
       Z[i] = z;
     }
   }

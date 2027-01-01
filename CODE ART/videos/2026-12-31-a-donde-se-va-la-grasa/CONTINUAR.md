@@ -22,14 +22,14 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 - [x] 3. La voz: 44,4 s, comprobada con una transcripción (igual al guion)
 - [x] 4. El plan → plan.md, con sus escenas
 - [ ] 5. Escena por escena (cada una, su borrador aprobado):
-  - [ ] escena 1: el hook (0–8,1 s)
+  - [x] escena 1: el hook (0–8,1 s)
   - [ ] escena 2: los globos y la sangre (8,1–17,7 s)
   - [ ] escena 3: el fogonazo (17,8–22,9 s)
-  - [ ] escena 4: la salida (23,0–32,1 s)
-  - [ ] escena 5: moverse y el remate (32,2–40,2 s)
-  - [ ] escena 6: el cierre (40,4–44,4 s)
-- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado por el creador** (mientras lo mira: la
-      miniatura y las descripciones)
+  - [x] escena 4: la salida (23,0–32,1 s)
+  - [x] escena 5: moverse y el remate (32,2–40,2 s)
+  - [x] escena 6: el cierre (40,4–44,4 s)
+- [ ] 6. El sonido y el video entero: el borrador completo, **aprobado** (la miniatura y las
+      descripciones, mientras tanto)
 - [ ] 7. El render final, la miniatura (flyer.jpg) y las descripciones (descripciones.md), entregados; lo aprendido,
       propuesto
 

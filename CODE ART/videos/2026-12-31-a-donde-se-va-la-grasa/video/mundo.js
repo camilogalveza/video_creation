@@ -116,4 +116,17 @@ export function marDeGlobos(g, t, { escala = exp(caida(t)), x = 540, y = 960, op
   const q = g.createRadialGradient(x, y, 160, x, y, 1080); q.addColorStop(0, "rgba(255,200,90,0.16)"); q.addColorStop(0.35, "rgba(70,26,0,0.06)"); q.addColorStop(1, "rgba(34,12,0,0.86)"); g.fillStyle = q; g.fillRect(-40, -40, 1160, 2000);
   if (sueltos) for (const s of SUELTOS) { const d = 1 / escala - s.h * 0.8; if (d < 0.1 || d > 2.6) continue; const R = s.r / d, X = x + s.x / d, Y = y + s.y / d; if (X < -R || X > 1080 + R || Y < -R || Y > 1920 + R) continue; const al = lim((2.6 - d) * 3) * lim((d - 0.1) * 8) * sueltos; g.save(); g.globalAlpha *= al; g.drawImage(sombra(), X - R * 1.3, Y - R * 1.2, R * 3, R * 3); g.restore(); bola(g, X, Y, R, "grasa", al); }
 }
+
+// ---------------------------------------------------------------- la bola, hecha gas
+// Después del fogonazo: la misma, pero ahora es una burbuja dorada, transparente y temblorosa, con los mismos ojos. Se usa como oro().
+export function gas(g, { x = 0, y = 0, r = 60, ang = 0, sx = 1, sy = 1, cara = {}, halo = 1, al = 1, t = 0 } = {}) {
+  if (al <= 0.003 || r < 1) return; const b = 0.035 * sin(t * 9), p = 0.02 * sin(t * 6.3 + 1);
+  g.save(); g.globalAlpha *= al; resplandor(g, x, y, r * 2.5, 0.75 * halo, "255,170,40"); g.translate(x, y); g.rotate(ang); g.scale(sx * (1 + b), sy * (1 - b)); g.rotate(p - ang);
+  let d = g.createRadialGradient(-r * 0.12, -r * 0.16, r * 0.1, 0, 0, r); d.addColorStop(0, "rgba(255,226,140,0.3)"); d.addColorStop(0.55, "rgba(255,190,60,0.38)"); d.addColorStop(0.82, "rgba(255,168,30,0.62)"); d.addColorStop(0.94, "rgba(255,214,110,0.95)"); d.addColorStop(1, "rgba(255,244,200,0.9)"); g.fillStyle = d; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  burbuja(g, 0, 0, r, { al: 0.9 }); for (const [a, c, e, f] of [[-0.42, 0.56, 0.12, 0], [0.3, 0.68, 0.16, 2], [0.66, 0.34, 0.09, 4]]) burbuja(g, (a + 0.05 * sin(t * 4 + f)) * r, (c - 0.06 * ((t * 0.9 + f) % 1)) * r, e * r, { al: 0.9 });
+  if (cara) ojos(g, r, cara); g.restore();
+}
+// La sombra cálida de arriba en las escenas de oro: ahí van los subtítulos. hondo: 1, cuando el oro lo baña todo.
+export function techo(g, al = 1, hondo = 0) { if (al <= 0) return; const q = g.createLinearGradient(0, 0, 0, 860), A = [[0, 0.8, 0.94], [0.45, 0.66, 0.9], [0.58, 0.52, 0.84], [0.72, 0.28, 0.42], [0.86, 0.09, 0.1], [1, 0, 0]]; for (const [u, a, b] of A) q.addColorStop(u, `rgba(30,10,0,${mez(a, b, hondo) * al})`); g.fillStyle = q; g.fillRect(-40, -40, 1160, 900); }
+
 export { mez, suave, tramo };
