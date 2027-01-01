@@ -1,13 +1,16 @@
-// (borrador) El mundo dentro del músculo.
+// El mundo dentro del músculo (pieza): los hilos del bíceps en 3D de verdad, con su trama de estrías, su brillo húmedo y la luz
+// de la casa (arriba a la izquierda, contraluz por la derecha).
+// (cabecera de uso: al final)
 import * as k from "#kit";
-import { PAL, rgb } from "#piezas/pintura.js";
+import { PAL } from "#piezas/pintura.js";
 
-const { mez, suave, tramo, azar } = k, { sin, cos, tan, asin, sqrt, abs, floor, ceil, min, max, hypot, exp, pow, PI } = Math, VUELTA = PI * 2;
+const { mez, suave, tramo, azar } = k, { sin, cos, sqrt, abs, floor, ceil, min, max, hypot, exp, pow, PI, atan2 } = Math, VUELTA = PI * 2;
 const lim = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 const escalon = (x, a, b) => { const u = lim((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const num = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const mez3 = (a, b, u) => [mez(a[0], b[0], u), mez(a[1], b[1], u), mez(a[2], b[2], u)];
-const porI = (v, i, def) => (v === undefined ? def : typeof v === "function" ? v(i) : Array.isArray(v) ? v[i % v.length] : v);
+const porI = (v, i, def) => (v === undefined ? def : typeof v === "function" ? v(i) : Array.isArray(v) ? (v[i] ?? def) : v);
+const uni = k.uni, pto = k.pto, cruz = k.cruz;
 
 // ================================================================ las texturas (una vez)
 const TU = 512, TV = 256;      // la piel de una fibra: a lo largo × alrededor
@@ -71,181 +74,94 @@ let BRI;
 const brilloHumedo = () => (BRI ??= Uint8ClampedArray.from({ length: 65536 }, (_, p) => { let x = ((p & 255) - 127.5) / 118, y = ((p >> 8) - 127.5) / 118; const l = hypot(x, y); if (l > 0.999) { x *= 0.999 / l; y *= 0.999 / l; } const z = sqrt(max(0, 1 - x * x - y * y)), h = max(0, x * MEDIA[0] + y * MEDIA[1] + z * MEDIA[2]); return 255 * min(1, 0.95 * pow(h, 110) + 0.2 * pow(h, 18)); }));
 
 // ================================================================ el lienzo con profundidad
-const LN = 256, MAXA = 6000, MAXT = 700;
+// Cada punto de la mesa guarda qué anillo de qué hilo se ve (Q), dónde cae entre ese anillo y el siguiente (S), en qué parte
+// de su ancho (V) y a qué distancia (Z). Primero se colocan todos los hilos; luego se da luz una sola vez a lo que se ve.
+const LN = 256, MAXA = 9000, MAXT = 400, VX = new Float64Array(20);
+const CAMPOS = { s: 0, ax: 0, ay: 0, fx: 0, fy: 0, tx: 0, ty: 0, tb: 0, ph: 0, luz: 0, nie: 0, al: 1, oc: 1, est: 1, niv: 0, ip: 0.08, nc: 72, cam: 1, rug: 1, bri: 1 };
 let B;
 function mesa(n) {
-  if (!B) { B = { n: 0, A: {}, P: {} }; for (const c of ["s", "ax", "ay", "fx", "fy", "tx", "ty", "ph", "luz", "irr", "dan", "nie", "al", "oc", "niv", "paso", "cam", "pu"]) B.A[c] = new Float32Array(MAXA); B.A.o = new Int32Array(MAXA); B.A.m = new Uint8Array(MAXA); for (const c of ["na", "nb", "th", "du", "dz", "ao", "so", "de"]) B.P[c] = new Float32Array(LN * MAXT); }
-  if (B.n < n) { B.n = n; B.Z = new Float32Array(n); B.Q = new Int16Array(n); B.S = new Float32Array(n); B.V = new Float32Array(n); }
+  if (!B) { B = { n: 0, A: {}, PL: new Float32Array(LN * 8 * MAXT) }; for (const c in CAMPOS) B.A[c] = new Float32Array(MAXA); B.A.o = new Int32Array(MAXA); B.A.m = new Uint8Array(MAXA); }
+  if (B.n < n) Object.assign(B, { n, Z: new Float32Array(n), Q: new Int16Array(n), S: new Float32Array(n), V: new Float32Array(n), D: new Int32Array(n) });
   return B;
 }
 // Abre la mesa sobre la parte de la pantalla que ocupa caja (en las coordenadas de g). q: la finura (1 = la del lienzo).
-function abre(g, [x0, y0, x1, y1], q) {
+// (cx, cy): el centro de la mirada; f: la distancia de la cámara al plano z = 0 (donde 1 unidad = 1 px).
+function abreMesa(g, [x0, y0, x1, y1], q, cx, cy, f) {
   const m = g.getTransform(), W = g.canvas.width, H = g.canvas.height, X = [], Y = [];
   for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { X.push(m.a * x + m.c * y + m.e); Y.push(m.b * x + m.d * y + m.f); }
   const X0 = max(0, floor(min(...X))), Y0 = max(0, floor(min(...Y))), w = ceil((min(W, max(...X)) - X0) * q), h = ceil((min(H, max(...Y)) - Y0) * q);
   if (w < 2 || h < 2) return null;
   mesa(w * h); B.Z.fill(1e9, 0, w * h); B.Q.fill(-1, 0, w * h);
-  const e = hypot(m.a, m.b) * q; return { m, q, e, X0, Y0, w, h, nA: 0, nT: 0, gir: [(m.a * q) / e, (m.b * q) / e, (m.c * q) / e, (m.d * q) / e] };
+  const e = hypot(m.a, m.b) * q; return { m, q, e, X0, Y0, w, h, cx, cy, f, nA: 0, nT: 0, gir: [(m.a * q) / e, (m.b * q) / e, (m.c * q) / e, (m.d * q) / e] };
 }
-const aX = (L, x, y) => (L.m.a * x + L.m.c * y + L.m.e - L.X0) * L.q, aY = (L, x, y) => (L.m.b * x + L.m.d * y + L.m.f - L.Y0) * L.q;
-
-// Un triángulo con profundidad z y dos valores (s, v) que se reparten por dentro. o ≥ 0: es de un tubo (v busca en su perfil
-// cuánto asoma); s0, ds: para cortar lo que pasa del extremo.
-function tri(L, a, b, c, q, o, ez, s0, ds) {
-  const { w: W, h: H } = L, [x0, y0, z0, u0, v0] = a, [x1, y1, z1, u1, v1] = b, [x2, y2, z2, u2, v2] = c;
-  const ex = x1 - x0, ey = y1 - y0, fx = x2 - x0, fy = y2 - y0, det = ex * fy - fx * ey; if (abs(det) < 1e-6) return;
-  const i = 1 / det, gx = (p, r) => (p * fy - r * ey) * i, gy = (p, r) => (r * ex - p * fx) * i;
-  const zx = gx(z1 - z0, z2 - z0), zy = gy(z1 - z0, z2 - z0), ux = gx(u1 - u0, u2 - u0), uy = gy(u1 - u0, u2 - u0), vx = gx(v1 - v0, v2 - v0), vy = gy(v1 - v0, v2 - v0);
-  const { Z, Q, S, V } = B, { dz: PZ, du: PU } = B.P, corta = ds !== undefined;
-  for (let y = max(0, ceil(min(y0, y1, y2) - 0.5)), yf = min(H - 1, ceil(max(y0, y1, y2) - 0.5)); y <= yf; y++) {
-    const yc = y + 0.5; let xa = 1e9, xb = -1e9, x;
-    if (y0 <= yc !== y1 <= yc) { x = x0 + ((yc - y0) * ex) / ey; if (x < xa) xa = x; if (x > xb) xb = x; }
-    if (y1 <= yc !== y2 <= yc) { x = x1 + ((yc - y1) * (x2 - x1)) / (y2 - y1); if (x < xa) xa = x; if (x > xb) xb = x; }
-    if (y2 <= yc !== y0 <= yc) { x = x2 + ((yc - y2) * (x0 - x2)) / (y0 - y2); if (x < xa) xa = x; if (x > xb) xb = x; }
-    const pa = max(0, ceil(xa - 0.5)), pb = min(W - 1, ceil(xb - 0.5) - 1); if (pb < pa) continue;
-    const dx = pa + 0.5 - x0, dy = yc - y0; let z = z0 + dx * zx + dy * zy, u = u0 + dx * ux + dy * uy, v = v0 + dx * vx + dy * vy;
-    if (o < 0) for (let p = y * W + pa, pf = y * W + pb; p <= pf; p++, z += zx, u += ux, v += vx) { if (z < Z[p]) { Z[p] = z; Q[p] = q; S[p] = u; V[p] = v; } }
-    else for (let p = y * W + pa, pf = y * W + pb; p <= pf; p++, z += zx, u += ux, v += vx) {
-      const j = o + (v < 0 ? 0 : v > LN - 1 ? LN - 1 : v | 0), zz = z - PZ[j] * ez;
-      if (zz < Z[p]) { if (corta && s0 + u * ds + PU[j] < 0) continue; Z[p] = zz; Q[p] = q; S[p] = u; V[p] = v; }
+// Un trozo plano (3 o 4 vértices en VX: x, y, z, u, v), renglón a renglón. o ≥ 0: es de un hilo: v busca en su perfil cuánto asoma
+// (ez); tb ≥ 0: además se corta lo que pasa del extremo.
+function pinta(L, n, q, o, ez, s0, ds, tb) {
+  const { w: W, h: H } = L, { Z, Q, S, V, PL } = B; let ya = 1e9, yb = -1e9;
+  for (let i = 0; i < n; i++) { const y = VX[i * 5 + 1]; if (y < ya) ya = y; if (y > yb) yb = y; }
+  for (let y = max(0, ceil(ya - 0.5)), yf = min(H - 1, ceil(yb - 0.5) - 1); y <= yf; y++) {
+    const yc = y + 0.5; let xa = 1e9, xb = -1e9, za = 0, zb = 0, ua = 0, ub = 0, va = 0, vb = 0;
+    for (let i = 0, j = n - 1; i < n; j = i++) {
+      let a = i * 5, b = j * 5; if (VX[a + 1] <= yc === VX[b + 1] <= yc) continue; if (VX[a + 1] > VX[b + 1]) { const c = a; a = b; b = c; }
+      const h = (yc - VX[a + 1]) / (VX[b + 1] - VX[a + 1]), x = VX[a] + (VX[b] - VX[a]) * h;
+      if (x < xa) { xa = x; za = VX[a + 2] + (VX[b + 2] - VX[a + 2]) * h; ua = VX[a + 3] + (VX[b + 3] - VX[a + 3]) * h; va = VX[a + 4] + (VX[b + 4] - VX[a + 4]) * h; }
+      if (x > xb) { xb = x; zb = VX[a + 2] + (VX[b + 2] - VX[a + 2]) * h; ub = VX[a + 3] + (VX[b + 3] - VX[a + 3]) * h; vb = VX[a + 4] + (VX[b + 4] - VX[a + 4]) * h; }
     }
+    const pa = max(0, ceil(xa - 0.5)), pb = min(W - 1, ceil(xb - 0.5) - 1); if (pb < pa) continue;
+    const i = 1 / (xb - xa), dz = (zb - za) * i, du = (ub - ua) * i, dv = (vb - va) * i, d = pa + 0.5 - xa; let z = za + d * dz, u = ua + d * du, v = va + d * dv;
+    if (o < 0) for (let p = y * W + pa, pf = y * W + pb; p <= pf; p++, z += dz, u += du, v += dv) { if (z < Z[p]) { Z[p] = z; Q[p] = q; S[p] = u; V[p] = v; } }
+    else if (tb < 0) for (let p = y * W + pa, pf = y * W + pb; p <= pf; p++, z += dz, u += du, v += dv) { const zz = z - PL[o + ((v | 0) << 3) + 3] * ez; if (zz < Z[p]) { Z[p] = zz; Q[p] = q; S[p] = u; V[p] = v; } }
+    else for (let p = y * W + pa, pf = y * W + pb; p <= pf; p++, z += dz, u += du, v += dv) { const c = PL[o + ((v | 0) << 3) + 3], zz = z - c * ez; if (zz < Z[p] && s0 + u * ds - c * tb >= 0) { Z[p] = zz; Q[p] = q; S[p] = u; V[p] = v; } }
   }
 }
 
-// El perfil de un tubo: lo que se ve de su sección, de un borde (0) al otro (LN - 1). rho(θ): el radio en cada dirección (θ = 0
-// mira hacia nosotros). vec: los de al lado [{ a, b, r }], que le quitan luz. sf, cf: seno y coseno de lo que se mete hacia
-// el fondo. la, lb: hacia dónde está la luz, en el plano de la sección. Devuelve sus bordes.
-function perfil(L, rho, vec, sf, cf, la, lb) {
-  const o = LN * L.nT++, P = B.P, N = 120, T = [], tf = sf / max(0.2, cf);
-  for (let i = 0; i <= N; i++) { const th = mez(-1.72, 1.72, i / N), r = rho(th); T.push([r * sin(th), r * cos(th), th]); }
-  let i0 = 0, i1 = N; T.forEach((q, i) => { if (q[0] < T[i0][0]) i0 = i; if (q[0] > T[i1][0]) i1 = i; });
-  const nor = T.map((_, i) => { const a = T[max(0, i - 2)], b = T[min(N, i + 2)], x = -(b[1] - a[1]), y = b[0] - a[0], l = hypot(x, y) || 1; return [x / l, y / l]; });
-  const a0 = T[i0][0], a1 = T[i1][0], ll = hypot(la, lb) || 1; let i = i0;
-  for (let j = 0; j < LN; j++) {
-    const a = mez(a0, a1, (j + 0.5) / LN); while (i < i1 - 1 && T[i + 1][0] < a) i++;
-    const u = lim((a - T[i][0]) / (T[i + 1][0] - T[i][0] || 1)), b = mez(T[i][1], T[i + 1][1], u); let na = mez(nor[i][0], nor[i + 1][0], u), nb = max(0, mez(nor[i][1], nor[i + 1][1], u)); const l = hypot(na, nb) || 1; na /= l; nb /= l;
-    let oc = 0, so = 1;
-    for (const q of vec) { const da = q.a - a, db = q.b - b, d = hypot(da, db) || 1, m = (da * na + db * nb) / d; oc += max(0, m + 0.15) * pow(min(1.2, q.r / d), 2) * 0.62; if ((da * la + db * lb) / ll > 0) so *= 1 - 0.75 * escalon(abs(da * lb - db * la) / ll, q.r * 1.15, q.r * 0.45); }
-    const p = o + j; P.na[p] = na; P.nb[p] = nb; P.th[p] = mez(T[i][2], T[i + 1][2], u) / VUELTA; P.du[p] = -b * tf; P.dz[p] = b * cf; P.ao[p] = exp(-oc * 1.35); P.so[p] = so; P.de[p] = lim(nb * 2.1 - 0.12);
+// El perfil de un hilo: lo que se ve de su sección, de un borde (0) al otro (LN - 1), con radio 1. rho(θ): el radio en cada
+// dirección (θ = 0 mira hacia nosotros). vec: los de al lado [{ a, b, r }], que le quitan luz. la, lb: hacia dónde está la luz en
+// el plano de la sección. De cada punto: normal (a, b), ángulo, cuánto asoma, rincón, sombra y detalle.
+const redondo = () => 1;
+function perfil(L, rho, vec, la, lb) {
+  const o = LN * 8 * L.nT++, PL = B.PL, N = 72, X = [], Y = [], TH = [];
+  for (let i = 0; i <= N; i++) { const th = mez(-1.7, 1.7, i / N), r = rho(th); X.push(r * sin(th)); Y.push(r * cos(th)); TH.push(th); }
+  let i0 = 0, i1 = N; for (let i = 1; i <= N; i++) { if (X[i] < X[i0]) i0 = i; if (X[i] > X[i1]) i1 = i; }
+  const a0 = X[i0], a1 = X[i1], ll = hypot(la, lb) || 1, nx = X.map((_, i) => Y[max(0, i - 1)] - Y[min(N, i + 1)]), ny = X.map((_, i) => X[min(N, i + 1)] - X[max(0, i - 1)]);
+  for (let j = 0, i = i0; j < LN; j++) {
+    const a = mez(a0, a1, (j + 0.5) / LN); while (i < i1 - 1 && X[i + 1] < a) i++;
+    const u = lim((a - X[i]) / (X[i + 1] - X[i] || 1)), b = mez(Y[i], Y[i + 1], u); let na = mez(nx[i], nx[i + 1], u), nb = max(0, mez(ny[i], ny[i + 1], u)); const l = hypot(na, nb) || 1; na /= l; nb /= l;
+    let oc = 0, so = 1; for (const q of vec) { const da = q.a - a, db = q.b - b, d = hypot(da, db) || 1, m = (da * na + db * nb) / d; oc += max(0, m + 0.15) * pow(min(1.2, q.r / d), 2) * 0.62; if (da * la + db * lb > 0) so *= 1 - 0.75 * escalon(abs(da * lb - db * la) / ll, q.r * 1.15, q.r * 0.45); }
+    PL.set([na, nb, mez(TH[i], TH[i + 1], u) / VUELTA, b, exp(-oc * 1.35), so, lim(nb * 2.1 - 0.12), 0], o + j * 8);
   }
   return { o, a0, a1 };
 }
 
-// Un anillo de un tubo: lo que se apunta en cada paso a lo largo.
-const VACIO = { luz: 0, irr: 0, dan: 0, nie: 0, al: 1, oc: 1, ph: 0, pu: 0, cam: 0, paso: 12, niv: 0 };
-function apunta(q, an, mat, o) { const A = B.A; for (const c in VACIO) A[c][q] = an[c] ?? VACIO[c]; A.s[q] = an.s; A.m[q] = mat; A.o[q] = o; }
-const gira = (L, q, r) => { const G = L.gir, A = B.A, rot = (x, y, u, v) => { A[u][q] = G[0] * x + G[2] * y; A[v][q] = G[1] * x + G[3] * y; }; rot(r.ax, r.ay, "ax", "ay"); rot(r.fx, r.fy, "fx", "fy"); rot(r.tx, r.ty, "tx", "ty"); };
-// Un tubo por sus anillos: [{ x, y, z, e (escala), s, ax, ay, fx, fy, tx, ty, … }] en las coordenadas de g.
-function tuboR(L, an, pf, mat, corta) {
-  const q0 = L.nA, A = B.A; if (q0 + an.length > MAXA) return; L.nA += an.length;
-  const P = an.map((r, i) => { const q = q0 + i; apunta(q, r, mat, pf.o); gira(L, q, r); return { X: aX(L, r.x, r.y), Y: aY(L, r.x, r.y), e: r.e * L.e, ax: A.ax[q], ay: A.ay[q], z: r.z * L.e, s: r.s }; });
-  for (let i = 0; i < P.length - 1; i++) {
-    const p = P[i], n = P[i + 1], v1 = LN - 0.01, pt = (c, a, u, v) => [c.X + c.ax * a * c.e, c.Y + c.ay * a * c.e, c.z, u, v], a = pt(p, pf.a0, 0, 0), b = pt(p, pf.a1, 0, v1), c = pt(n, pf.a0, 1, 0), d = pt(n, pf.a1, 1, v1), ez = (p.e + n.e) / 2, ds = corta && i < corta ? n.s - p.s : undefined;
-    tri(L, a, b, c, q0 + i, pf.o, ez, p.s, ds); tri(L, b, d, c, q0 + i, pf.o, ez, p.s, ds);
+// Un hilo por sus puntos [{ x, y, z, r, s, … }] (el primero, el extremo de cerca; lo demás, lo de CAMPOS). op: u (un vector que
+// dice dónde empieza a contar su vuelta), rho y vec (la forma de la sección y los vecinos, medidos desde u), mat, ph, paso (lo que
+// mide una estría), corta (su extremo de cerca está cortado) y cara (se ve el corte).
+const L3 = [LUZ[0], LUZ[1], -LUZ[2]];
+function hilo(L, P, { u = [0, -1, 0], rho = redondo, vec = [], pf, mat = 0, ph = 0, paso = 13, corta, cara, nc }) {
+  const n = P.length, q0 = L.nA, A = B.A, G = L.gir; if (q0 + n + 1 > MAXA || L.nT >= MAXT) return;
+  L.nA += n; const M = []; let gi = 0;
+  for (let i = 0; i < n; i++) {
+    const c = P[i], t = uni(k.res([P[min(n - 1, i + 1)].x, P[min(n - 1, i + 1)].y, P[min(n - 1, i + 1)].z], [P[max(0, i - 1)].x, P[max(0, i - 1)].y, P[max(0, i - 1)].z])), v = uni([-c.x, -c.y, -c.z - L.f]), vt = pto(v, t);
+    const f = uni([v[0] - vt * t[0], v[1] - vt * t[1], v[2] - vt * t[2]]), a = cruz(t, f), ut = pto(u, t), F0 = uni([u[0] - ut * t[0], u[1] - ut * t[1], u[2] - ut * t[2]]), A0 = cruz(t, F0);
+    let d = atan2(pto(f, A0), pto(f, F0)); if (i) { while (d - gi > PI) d -= VUELTA; while (d - gi < -PI) d += VUELTA; } gi = d;
+    M.push({ c, t, f, a, A0, F0, d, tan: min(6, -vt / sqrt(max(0.02, 1 - vt * vt))), e: L.f / (L.f + c.z) });
   }
-}
-// La cara de un corte: un abanico desde el centro. r: el anillo del extremo.
-function caraR(L, r, rho, cf, mat, datos) {
-  const q = L.nA++, A = B.A; apunta(q, { ...r, ...datos }, mat, 0); gira(L, q, r);
-  const X = aX(L, r.x, r.y), Y = aY(L, r.x, r.y), e = r.e * L.e, N = 44, ax = A.ax[q], ay = A.ay[q], fx = A.fx[q], fy = A.fy[q];
-  const V = Array.from({ length: N + 1 }, (_, i) => { const th = (i / N) * VUELTA, R = rho(th), a = R * sin(th), b = R * cos(th); return [X + (ax * a + fx * b) * e, Y + (ay * a + fy * b) * e, r.z * L.e - b * cf * e, sin(th), cos(th)]; });
-  for (let i = 0; i < N; i++) tri(L, [X, Y, r.z * L.e, 0, 0], V[i], V[i + 1], q, -1, 0);
-}
-
-// Da luz a todo lo que hay en la mesa y lo pone en g.
-let IM, LZ, CZ;
-function revela(L, g, { bolas: MB, niebla = [30, 8, 14] }) {
-  const { w: W, h: H } = L, T = texturas(), BR = brilloHumedo(), { Z, Q, S, V, A, P } = B;
-  if (!LZ || LZ.width < W || LZ.height < H) { LZ = k.lienzo(max(W, LZ?.width ?? 0), max(H, LZ?.height ?? 0)); CZ = LZ.getContext("2d"); IM = CZ.createImageData(LZ.width, LZ.height); }
-  const an = LZ.width, d = new Uint32Array(IM.data.buffer), [nr, ng, nb0] = niebla, { piel, PF, PD, corte, col, NC } = T, MC = NC - 1;
-  const { s: As, ax: Aax, ay: Aay, fx: Afx, fy: Afy, tx: Atx, ty: Aty, ph: Aph, luz: Alu, nie: Ani, al: Aal, oc: Aoc, niv: Ann, paso: Apa, cam: Aca, pu: Apu, o: Ao, m: Am } = A, { na: Pna, nb: Pnb, th: Pth, du: Pdu, ao: Pao, so: Pso, de: Pde } = P;
-  for (let y = 0; y < H; y++) for (let x = 0, p = y * W, o = y * an; x < W; x++, p++, o++) {
-    const q = Q[p]; if (q < 0) { d[o] = 0; continue; }
-    const mat = Am[q], bl = MB[mat], ax = Aax[q], ay = Aay[q], fx = Afx[q], fy = Afy[q], tx = Atx[q], ty = Aty[q]; let r, v, a, al, nie;
-    if (mat === 1) { // la cara del corte
-      const pp = S[p], qq = V[p], ro = pp * pp + qq * qq, g1 = Aca[q] * 0.34, iu = ((pp * g1 + 0.5 + Aph[q]) * NC) & MC, iv = ((qq * g1 + 0.5 + Aph[q] * 1.7) * NC) & MC, h = (iv * NC + iu) * 3;
-      const funda = ro > 0.86 ? min(1, (ro - 0.86) / 0.06) : 0, bisel = ro > 0.9 ? (ro - 0.9) * 10 : 0, c0 = corte[h] / 127;
-      const na = (corte[h + 1] / 127) * (1 - funda) + pp * bisel * 0.9, nb = (corte[h + 2] / 127) * (1 - funda) + qq * bisel * 0.9, lo = 1 / sqrt(1 + na * na + nb * nb);
-      const nx = (na * ax + nb * fx - tx) * lo, ny = (na * ay + nb * fy - ty) * lo, ix = ((ny * 118 + 127.5) | 0) * 256 + ((nx * 118 + 127.5) | 0), i6 = ix * 6;
-      const c = c0 + (0.85 - c0) * funda, sh = Aoc[q], f = (0.16 + 0.95 * c) * (0.74 + 0.3 * (1 - ro)), br = BR[ix] * 0.5 * c;
-      r = (bl[i6] * sh + bl[i6 + 3]) * f + br; v = (bl[i6 + 1] * sh + bl[i6 + 4]) * f * (0.7 + 0.3 * c) + br + funda * 22; a = (bl[i6 + 2] * sh + bl[i6 + 5]) * f * (0.75 + 0.25 * c) + br + funda * 20;
-      const lu = Alu[q]; if (lu > 0) { const e = lu * (0.35 + 0.65 * c) * (1.05 - ro * 0.5); r = r * (1 - 0.6 * lu) + 200 * e; v = v * (1 - 0.3 * lu) + 255 * e; a = a * (1 - 0.6 * lu) + 70 * e; }
-      nie = Ani[q]; al = Aal[q];
-    } else {
-      const w = S[p], j = Ao[q] + (V[p] | 0), q1 = q + 1, s = As[q] + w * (As[q1] - As[q]) + Pdu[j], th = Pth[j] + Aph[q], na = Pna[j], nb = Pnb[j], de = Pde[j];
-      const h = ((((th * TV) | 0) & (TV - 1)) * TU + (((s + 9999) >> 1) & (TU - 1))) * 4, on = piel[h] * 0.00787, ma = piel[h + 1] * 0.00787, bu = piel[h + 2] * 0.00787, bt = piel[h + 3] * 0.00787;
-      const ct = th * 72 + on * 1.6 + 99, ci = ct | 0, cf = ct - ci - 0.5, f = s / Apa[q] + on * 1.3 + col[ci & 255] + 999, ni = Ann[q] * 256 + (((f - (f | 0)) * 256) | 0), pd = PD[ni], lz = (PF[ni] - 0.55) * de;
-      const oc = Aoc[q] + w * (Aoc[q1] - Aoc[q]), ao = 1 - (1 - Pao[j]) * oc, so = 1 - (1 - Pso[j]) * oc;
-      let pu = bu * 0.35 - pd * 0.07 * de + Apu[q], pt = bt * 0.55 + cf * 0.3 * de, n1 = na + pt * nb, n2 = nb - pt * na, nx = n1 * ax + n2 * fx + pu * tx, ny = n1 * ay + n2 * fy + pu * ty;
-      if (nx > 1) nx = 1; else if (nx < -1) nx = -1; if (ny > 1) ny = 1; else if (ny < -1) ny = -1;
-      const i6 = (((ny * 118 + 127.5) | 0) * 256 + ((nx * 118 + 127.5) | 0)) * 6;
-      pu = bu * 0.5 - pd * 0.012; pt = bt * 0.7 + cf * 0.05; n1 = na + pt * nb; n2 = nb - pt * na; nx = n1 * ax + n2 * fx + pu * tx; ny = n1 * ay + n2 * fy + pu * ty;
-      if (nx > 1) nx = 1; else if (nx < -1) nx = -1; if (ny > 1) ny = 1; else if (ny < -1) ny = -1;
-      const br = BR[((ny * 118 + 127.5) | 0) * 256 + ((nx * 118 + 127.5) | 0)] * so * (0.65 + 0.5 * ma);
-      const t0 = ao * (1 + 0.2 * ma) * (1 - (cf > 0.36 || cf < -0.36 ? 0.16 * de : 0)), tr = t0 * (1 + 0.26 * lz), tv = t0 * (1 + 0.85 * lz), ta = t0 * (1 + 0.75 * lz);
-      r = (bl[i6] * so + bl[i6 + 3]) * tr + br; v = (bl[i6 + 1] * so + bl[i6 + 4]) * tv + br; a = (bl[i6 + 2] * so + bl[i6 + 5]) * ta + br;
-      const lu = Alu[q] + w * (Alu[q1] - Alu[q]); if (lu > 0) { const e = lu * (0.2 + 0.8 * nb * nb) * (0.75 + 0.4 * lz) * (0.45 + 0.55 * ao); r = r * (1 - 0.62 * lu) + 200 * e; v = v * (1 - 0.3 * lu) + 255 * e; a = a * (1 - 0.62 * lu) + 62 * e; }
-      nie = Ani[q] + w * (Ani[q1] - Ani[q]); al = Aal[q] + w * (Aal[q1] - Aal[q]);
-    }
-    r += (nr - r) * nie; v += (ng - v) * nie; a += (nb0 - a) * nie;
-    d[o] = ((al * 255) << 24) | ((a > 255 ? 255 : a < 0 ? 0 : a) << 16) | ((v > 255 ? 255 : v < 0 ? 0 : v) << 8) | (r > 255 ? 255 : r < 0 ? 0 : r);
+  const m0 = M[0], cd = cos(m0.d), sd = sin(m0.d), rv = (th) => rho(th + m0.d);
+  pf ??= perfil(L, rv, vec.map((q) => ({ a: q.a * cd - q.b * sd, b: q.a * sd + q.b * cd, r: q.r })), pto(L3, m0.a), pto(L3, m0.f));
+  const rot = (q, x, y, a, b) => { A[a][q] = G[0] * x + G[2] * y; A[b][q] = G[1] * x + G[3] * y; };
+  const apunta = (q, m, mt, x, y) => { const c = m.c; for (const h in CAMPOS) A[h][q] = c[h] ?? CAMPOS[h]; A.m[q] = mt; A.o[q] = pf.o; A.tb[q] = m.tan * c.r; A.ph[q] = ph + (m.d - 0) / VUELTA; A.ip[q] = 1 / paso; A.nc[q] = nc ?? max(14, Math.round(c.r * 0.62)); const pp = paso * m.e * L.e * (0.55 + 0.45 * hypot(m.t[0], m.t[1])); A.niv[q] = 256 * lim(Math.round(14 / (pp * 0.2 + 0.6)) - 3, 0, 15); A.est[q] = (c.est ?? 1) * lim((pp - 2.2) / 3); rot(q, x[0], x[1], "ax", "ay"); rot(q, y[0], y[1], "fx", "fy"); rot(q, m.t[0], m.t[1], "tx", "ty"); };
+  const pon = (i, x, y, z, a, b) => { const e = L.f / (L.f + z), X = L.cx + x * e, Y = L.cy + y * e, o = i * 5; VX[o] = (L.m.a * X + L.m.c * Y + L.m.e - L.X0) * L.q; VX[o + 1] = (L.m.b * X + L.m.d * Y + L.m.f - L.Y0) * L.q; VX[o + 3] = a; VX[o + 4] = b; VX[o + 2] = z; };
+  M.forEach((m, i) => apunta(q0 + i, m, mat, m.a, m.f));
+  const lado = (i, m, h, w, v) => { const R = m.c.r * h; pon(i, m.c.x + m.a[0] * R, m.c.y + m.a[1] * R, m.c.z + m.a[2] * R, w, v); VX[i * 5 + 2] = m.c.z; };
+  for (let i = 0; i < n - 1; i++) {
+    const p = M[i], m = M[i + 1]; if (L.f + p.c.z < 20 || L.f + m.c.z < 20) continue;
+    lado(0, p, pf.a0, 0, 0); lado(1, p, pf.a1, 0, LN - 0.01); lado(2, m, pf.a1, 1, LN - 0.01); lado(3, m, pf.a0, 1, 0);
+    const tb = p.tan * p.c.r; pinta(L, 4, q0 + i, pf.o, (p.c.r + m.c.r) * 0.5 * max(0, -(p.f[2] + m.f[2]) * 0.5), p.c.s, m.c.s - p.c.s, corta && p.c.s < tb * 1.3 ? tb : -1);
   }
-  suavizaBordes(L, d, an);
-  CZ.putImageData(IM, 0, 0, 0, 0, W, H);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(LZ, 0, 0, W, H, L.X0, L.Y0, W / L.q, H / L.q); g.restore();
-}
-// Los bordes entre un tubo y otro (o el aire), sin dientes: donde cambia de golpe la profundidad, se mezcla con lo de al lado.
-function suavizaBordes({ w: W, h: H }, d, an) {
-  const { Z } = B, D = [];
-  for (let y = 1; y < H - 1; y++) for (let x = 1, p = y * W + 1; x < W - 1; x++, p++) { const z = Z[p]; if (abs(z - Z[p + 1]) > 7 || abs(z - Z[p + W]) > 7 || abs(z - Z[p - 1]) > 7 || abs(z - Z[p - W]) > 7) D.push(y * an + x); }
-  const N = new Uint32Array(D.length), m = [[0, 4], [1, 2], [-1, 2], [an, 2], [-an, 2], [an + 1, 1], [an - 1, 1], [1 - an, 1], [-1 - an, 1]];
-  for (let i = 0; i < D.length; i++) { let r = 0, v = 0, a = 0, al = 0; for (let h = 0; h < 9; h++) { const c = d[D[i] + m[h][0]], u = m[h][1] * (c >>> 24); al += u; r += (c & 255) * u; v += ((c >> 8) & 255) * u; a += ((c >> 16) & 255) * u; } N[i] = al ? ((al >> 4) << 24) | ((a / al) << 16) | ((v / al) << 8) | (r / al) : 0; }
-  for (let i = 0; i < D.length; i++) d[D[i]] = N[i];
-}
-
-// ================================================================ el haz
-// n centros apretados (una colmena redonda), cada uno con su radio; se empujan hasta caber.
-function apila(n, radios, apretado, semilla) {
-  const r = azar(semilla), R0 = radios.reduce((a, b) => a + b, 0) / n; let mejor;
-  for (const [ox, oy] of [[0, 0], [0.5, 0], [0.5, 0.2887]]) { const C = []; for (let j = -5; j <= 5; j++) for (let i = -6; i <= 6; i++) { const x = i + (j & 1) * 0.5 - ox, y = j * 0.866 - oy; C.push([x, y, hypot(x, y)]); } C.sort((a, b) => a[2] - b[2] || a[0] - b[0]); const D = C.slice(0, n), m = D.reduce((s, c) => s + c[2] ** 2, 0); if (!mejor || m < mejor.m) mejor = { m, D }; }
-  const P = mejor.D.map(([x, y]) => [x + (r() - 0.5) * 0.2, y + (r() - 0.5) * 0.2]), j = mez(1.0, 0.95, apretado), Q = P.map(([x, y]) => [x * 2 * R0, y * 2 * R0]);
-  for (let it = 0; it < 60; it++) { for (const q of Q) { q[0] *= 0.985; q[1] *= 0.985; } for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const dx = Q[b][0] - Q[a][0], dy = Q[b][1] - Q[a][1], d = hypot(dx, dy) || 1, m = (radios[a] + radios[b]) * j - d; if (m > 0) { const f = (m * 0.5) / d; Q[a][0] -= dx * f; Q[a][1] -= dy * f; Q[b][0] += dx * f; Q[b][1] += dy * f; } } }
-  return Q;
-}
-// La forma de la sección de la fibra i: redonda, y aplastada donde toca con las de al lado.
-function seccion(i, C, radios, holgura) {
-  const [x, y] = C[i], R = radios[i], cortes = [];
-  C.forEach(([a, b], j) => { if (j === i) return; const dx = a - x, dy = b - y, d = hypot(dx, dy); if (d < (R + radios[j]) * 1.35) cortes.push([Math.atan2(dx, dy), (d * d + R * R - radios[j] ** 2) / (2 * d) - holgura]); });
-  return (th) => { let s = pow(R * 1.06, -9); for (const [t, h] of cortes) { const c = cos(th - t); if (c > 0.2) s += pow(h / c, -9); } return pow(s, -1 / 9); };
-}
-
-export function haz(g, op = {}) {
-  const { x = 540, y = 900, ang = 1.05, largo = 1700, fibras: n = 12, r: R0 = 118, t = 0, escorzo = 0.6, giro = 0, semilla = 3, q = 0.8, desfase = 1, curva = 0.25, paso = 13 } = op;
-  const az = azar(semilla * 97 + 5), F = Array.from({ length: n }, (_, i) => ({ g: porI(op.grueso, i, 1), luz: porI(op.luz, i, 0), sale: 0, tam: 0.9 + az() * 0.22, f: az() * 7, ph: az(), az: az(), az2: az() }));
-  const radios = F.map((f) => R0 * f.tam * f.g), ap = lim((F.reduce((s, f) => s + f.g, 0) / n - 1) / 0.6), C0 = apila(n, radios, ap, semilla), C = C0.map(([a, b]) => [a * cos(giro) - b * sin(giro), a * sin(giro) + b * cos(giro)]), RT = max(...C.map(([a, b], i) => hypot(a, b) + radios[i]));
-  const L = abre(g, [x - largo - RT, y - largo - RT, x + largo + RT, y + largo + RT], q); if (!L) return;
-  // el eje: se curva despacio
-  const NS = 30, foco = 2300, sf0 = escorzo;
-  const ss = Array.from({ length: NS + 1 }, (_, i) => -330 + ((largo + 330) * i) / NS);
-  const dir = (s) => { const u = max(0, s) / largo, al = ang + curva * u * u, sf = sf0 * (1 - 0.35 * u), cf = sqrt(1 - sf * sf); return { al, sf, cf, ca: cos(al), sa: sin(al) }; };
-  const integra = (s) => { const N = 24; let x = 0, y = 0, z = 0; for (let i = 0; i < N; i++) { const d = dir((s * (i + 0.5)) / N), h = s / N; x += d.ca * d.cf * h; y += d.sa * d.cf * h; z += d.sf * h; } return [x, y, z]; };
-  const estacion = (s) => { const d = dir(s), [X, Y, Z] = integra(s); return { s, ...d, X, Y, Z }; };
-  const E = ss.map(estacion);
-  F.forEach((f, i) => { const [a, b] = C[i], ro = hypot(a, b) / RT; f.sale = desfase * (mez(90, -30, ro) + (f.az - 0.5) * 120); });
-  const d0 = dir(0), vL = [LUZ[0], LUZ[1], -LUZ[2]], Avec = [-d0.sa, d0.ca, 0], Fvec = [d0.sf * d0.ca, d0.sf * d0.sa, -d0.cf], la = k.pto(vL, Avec), lb = k.pto(vL, Fvec);
-  const orden = F.map((_, i) => i).sort((i, j) => C[j][1] - C[i][1]);
-  for (const i of orden) {
-    const f = F[i], [pa, pb] = C[i], rho = seccion(i, C, radios, 1.6), vec = C.map(([a, b], j) => ({ a: a - pa, b: b - pb, r: radios[j], j })).filter((v) => v.j !== i && hypot(v.a, v.b) < R0 * 5), pf = perfil(L, rho, vec, d0.sf, d0.cf, la, lb);
-    const ini = -f.sale, est = [estacion(ini), ...E.filter((e) => e.s > ini + 8)];
-    const anillo = (e) => {
-      const ab = 1 + 0.07 * exp(-max(0, e.s + 60) / 260), on = 0.05 * R0, a = pa * ab + on * sin(e.s * 0.0046 + f.f), b = pb * ab + on * cos(e.s * 0.0038 + f.f * 1.7), zz = e.Z - b * e.cf, es = foco / (foco + zz);
-      return { x: x + (e.X - e.sa * a + e.sf * e.ca * b) * es, y: y + (e.Y + e.ca * a + e.sf * e.sa * b) * es, z: zz, e: es, s: e.s - ini, ax: -e.sa, ay: e.ca, fx: e.sf * e.ca, fy: e.sf * e.sa, tx: e.ca * e.cf, ty: e.sa * e.cf, ph: f.ph, luz: f.luz, paso, niv: lim(Math.round(10 / (paso * es * L.e * 0.2 + 0.6)), 0, 15), nie: lim((e.s - 200) / largo) * 0.75, oc: escalon(e.s, ini - 10, 160), cam: f.g };
-    };
-    const an = est.map(anillo);
-    tuboR(L, an, pf, 0, 6);
-    caraR(L, an[0], rho, d0.cf, 1, { cam: f.g, oc: 1 });
+  if (cara && pto(m0.t, [m0.c.x, m0.c.y, m0.c.z + L.f]) > 0) { // el corte: un abanico desde el centro
+    const q = L.nA++, N = 30, c = m0.c; apunta(q, m0, 1, m0.A0, m0.F0); A.cam[q] = cara === true ? 1 : cara; A.ph[q] = ph;
+    const B3 = (i, th, w) => { const R = w * c.r * rho(th), a = R * sin(th), b = R * cos(th); pon(i, c.x + m0.A0[0] * a + m0.F0[0] * b, c.y + m0.A0[1] * a + m0.F0[1] * b, c.z + m0.A0[2] * a + m0.F0[2] * b, w * sin(th), w * cos(th)); };
+    for (let i = 0; i < N; i++) { B3(0, 0, 0); B3(1, (i / N) * VUELTA, 1); B3(2, ((i + 1) / N) * VUELTA, 1); pinta(L, 3, q, -1, 0, 0, 0, -1); }
   }
-  revela(L, g, { bolas: [bola("musculo"), bola("musculo")] });
-  return { r: RT };
+  return M;
 }
-export const _prueba = { bola, texturas, LUZ };
