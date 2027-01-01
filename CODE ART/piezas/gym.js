@@ -1,4 +1,6 @@
-// (en construcción) El gimnasio de Código Fit y sus cosas.
+// La sala del gimnasio (pieza), en metros y con la luz de sus lámparas calculada punto a punto: la usa `sala.js`, que es la que se importa para un
+// fondo desenfocado (`gymBorroso`). Aquí están sus medidas y su luz: `_dev` (el cascarón, las lámparas `LAMP`, las horas del día `HORAS` y la
+// proyección `P(x, y, z)` de metros a pantalla) y `pintaCascaron(imagen, luces)`, que la ilumina con las lámparas que le digas.
 import { Path2D } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { PAL, volumen, tubo, sombraSuelo, rgb, suaviza, contornoTubo } from "#piezas/pintura.js";

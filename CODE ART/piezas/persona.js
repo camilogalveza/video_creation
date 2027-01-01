@@ -1,4 +1,16 @@
-// El personaje de Código Fit y sus amigos (pieza). EN OBRAS.
+// El personaje de Código Fit y sus amigos (pieza), de frente o de lado: 15 caras, manos que llegan a donde les digas y pies que pisan.
+//   import { alcanza, alcanzaFrente, cabeza, CARAS, LOOKS, mano, mezCara, mezPose, persona, pisa, pisaFrente, POSES } from "#piezas/persona.js";
+//   const r = persona(g, { x: 540, y: 1000, e: 1, t, vista: "frente", look: LOOKS.amigo, cara: CARAS.feliz, pose: POSES.frente.dePie() });
+// (x, y): el centro de la cadera; e = 1: 1500 de alto (la coronilla, 755 más arriba; el suelo, 745 más abajo). Devuelve sus puntos en la pantalla:
+// cabeza, boca, ojos, pecho, panza, hombro, codo, mano, rodilla, pie… (los dobles, [0, 1]).
+//   vista: "frente" o "lado" · mira: 1 hacia la derecha, -1 hacia la izquierda · look: LOOKS.codigo, LOOKS.amigo o uno tuyo con esos campos
+//   cara: una de CARAS, o mezCara(a, b, u) para pasar de una a otra · gira: [a los lados, abajo], la cabeza · gota: sudor · vida: 0, ni parpadea ni respira
+//   agarra: { izq, der } de frente o { cerca, lejos } de lado: (g, { x, y, ang, e }) => lo que lleva en esa mano · detras, delante: lo que va detrás y delante
+// LA POSE: { x, y, torso, curva, cadera, cabeza, hombros: [i, d], gira, brazos: [{ h, c, mano }, …], piernas: [{ h, r, pie }, …] }, en grados desde
+// «colgando». Hay hechas en POSES (dePie, trota, corre, tapaAtras, sopla) y se mezclan con mezPose(a, b, u). Para no calcular ángulos:
+//   p.brazos[i] = alcanzaFrente(p, i, [x, y], { mano: "puno" }) o alcanza(…) de lado: la muñeca va a ese punto, medido desde la cadera
+//   p.piernas[i] = pisaFrente(p, i, [x, y]) o pisa(p, i, x, alto) de lado: el pie va a ese punto
+// Manos: relajada, abierta, apoyada, puno, bandeja, dorso. cabeza(g, { x, y, e }): primer plano. mano(g, { tipo }): una mano sola. silueta(g, …): un color.
 import { DOMMatrix, Path2D, PathOp } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { PAL } from "#piezas/pintura.js";

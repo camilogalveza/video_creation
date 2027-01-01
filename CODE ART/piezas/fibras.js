@@ -1,6 +1,9 @@
 // El mundo dentro del músculo (pieza): los hilos del bíceps en 3D de verdad, con su trama de estrías, su brillo húmedo y la luz
 // de la casa (arriba a la izquierda, contraluz por la derecha).
-// (cabecera de uso: al final)
+//   import { cables, haz } from "#piezas/fibras.js";
+//   haz(g, { x: 530, y: 1010, abre: 0, t });      un cable de fibras de punta: abre, de 0 (cerrado) a 1 (se abre como una flor); luz: 0 a 1, la orden lima
+//   const H = cables(g, { t, hilos: [{ y: 900, r: 90, lejos: 0, luz: 0, comba: 0, bulto: (x) => 1 }] });   hilos de lado a lado, para que pase algo encima:
+//     H[0].suelo(x) es la y de su borde de arriba. fondo: false, sin el fondo.
 import * as k from "#kit";
 import { PAL } from "#piezas/pintura.js";
 

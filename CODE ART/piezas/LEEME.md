@@ -1,7 +1,7 @@
 # Piezas
 
 Lo que ya se hizo bien en un video y sirve para otros: se importa, no se rehace. Cada pieza dice arriba cómo se usa.
-`muestras.jpg`: cómo se ven. Se importan con `#piezas/…` desde cualquier archivo de un proyecto.
+`muestras.jpg` y `muestras-codigo-fit.jpg` (las de Código Fit): cómo se ven. Se importan con `#piezas/…` desde cualquier archivo de un proyecto.
 
 | Pieza | Qué es | Para qué |
 |---|---|---|
@@ -21,6 +21,20 @@ Lo que ya se hizo bien en un video y sirve para otros: se importa, no se rehace.
 | `pesas.js` | La mancuerna, el disco (de cara o de canto), la barra que se arquea y a la que le caen discos, la cinta métrica suelta (`cinta`) y enroscada en un brazo marcando una medida (`cintaBrazo`). | gimnasio, fuerza, medidas |
 | `parque.js` | El parque: árboles, ciudad al fondo, camino y pasto que corren por capas; de lado (para correr) o de frente (el camino viene hacia la cámara); atardecer, mañana o noche. | correr, caminar, aire libre |
 | `bascula.js` | Una balanza de mercado con su reloj y su aguja (`aguja` la mueve con rebote); lo que se ponga encima va en `encima`. | pesos, antes y después |
+| `persona.js` | El personaje de Código Fit y su amigo, de frente o de lado: 15 caras que se mezclan (`CARAS`, `mezCara`), manos que llegan a un punto (`alcanzaFrente`, `alcanza`), pies que pisan (`pisa`), posturas (`POSES`: de pie, trota, corre, sopla) y lo que lleve en la mano (`agarra`). | cualquier escena con una persona |
+| `biceps.js` | Un bíceps que crece hasta ser una bola absurda encima del brazo de `persona`. | el antes y el después, el humor del gimnasio |
+| `extremidades.js` | Un brazo enorme con su mancuerna: se dobla, se hincha, se vuelve de vidrio y suelta agua por el codo como una manguera (`brazo`). | ver un músculo trabajar por dentro |
+| `organos.js` | El cuerpo de vidrio (rayos X, la firma de Código Fit) y sus órganos: pulmones, corazón, esófago, costillas, y las rutas por donde viaja algo (`RUTAS`, `enRuta`). | qué pasa dentro del cuerpo |
+| `celulas.js` | La grasa como oro: gelatina que tiembla, cubos, globos, gotas, burbujas; la sangre que corre (`vaso`), el oxígeno y el aliento. | grasa, sangre, respirar |
+| `fibras.js` | El músculo por dentro, en 3D: un cable de fibras que se abre (`haz`) e hilos de lado a lado para caminar encima (`cables`). | músculos, fuerza |
+| `neurona.js` | Un nervio con cara: tranquilo es lima; asustado se eriza como un gato y se pone rojo. | dolor, avisos del cuerpo |
+| `alarma.js` | Un despertador con cara que duerme, suena y se calma al apagarse; también por partes, para armarlo. | el dolor como aviso, despertar |
+| `comida.js` | Un plato servido visto desde la silla (huevos y frijoles) y el tenedor con su bocado. | nutrición, comer |
+| `casa.js` | La lata de refresco sin marca: anilla que se abre, gotas de frío y gas. | refrescos, bebidas, calor |
+| `cama.js` | La cama de noche vista desde el techo: almohada, reloj, cobija que respira, luz de luna que se mueve. | dormir, descanso |
+| `sala.js` | El gimnasio desenfocado de fondo, con las lámparas que le digas (`gymBorroso`). Su luz se calcula en `gym.js`. | escenas de gimnasio |
+| `escalera.js` | Una escalera de casa que baja hacia la cámara, con su baranda. | bajar escaleras, piernas adoloridas |
+| `cangrejo.js` | Un cangrejo de frente que camina de lado y levanta las pinzas. | un remate con humor |
 | `planos/susurro.js` | Plano entero: primer plano de una oreja de lado; unos labios con la mano ahuecada le susurran (para «la verdad…», un secreto). Cambia `SUSURRO` y `OYE` por tus palabras. | un secreto, una confesión |
 | `planos/comprar.js` | Plano entero: el botón COMPRAR, el pulgar lo aprieta, confeti. Cambia `APRIETA`, `BRILLA` y `TEXTO`. | el CTA de un video de venta |
 | `planos/cuentas.js` | Plano entero: tres capturas de cuentas en abanico; luego la de más vistas al frente con círculos rojos en sus vistas y la cifra que corre. Cambia las palabras de `T`, `CIFRA` y `ETIQUETAS`. | la prueba social de un video de venta |

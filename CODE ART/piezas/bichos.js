@@ -76,7 +76,7 @@ function boca(g, x, y, r, c, pal) {
 }
 function rostro(g, T, c, mira, t, semilla, pal, solo) {
   const [x, y, s] = T.ojos, r = 33 * s, sep = 39 * s, mx = mira[0] * 9 * s, my = mira[1] * 6 * s;
-  let q = c; if (t !== undefined && c.abre > 0.2) { const ciclo = 2.6 + ((semilla * 0.77) % 1.9), u = ((t + semilla * 1.37) % ciclo) / ciclo * ciclo; const p = u < 0.15 ? Math.abs(u / 0.075 - 1) : 1; q = { ...c, abre: c.abre * p }; }
+  let q = c; if (t !== undefined && c.abre > 0.2) { const ciclo = 2.6 + ((semilla * 0.77) % 1.9), u = ((t + semilla * 1.37) % ciclo) / ciclo * ciclo; const p = u < 0.15 ? Math.abs(u / 0.075 - 1) : 1; q = { ...c, abre: c.abre * p }; } if (c.cierra > 0) q = { ...q, abre: q.abre * (1 - c.cierra) };
   if (solo !== "ojos" && c.rubor > 0) for (const l of [-1, 1]) k.brillo(g, x + mx + l * sep * 1.42, y + my + r * 1.05, r * 2.1, k.mezRgb(rgb(pal, 0), "255,90,110", 0.6), 0.5 * c.rubor);
   if (solo !== "boca") { for (const l of [-1, 1]) ojo(g, x + mx + l * sep, y + my, r, l, q, mira, pal); for (const l of [-1, 1]) ceja(g, x + mx + l * sep, y + my, r, l, c, pal); }
   if (solo !== "ojos") boca(g, x + mx * 1.1, y + my + r * 1.78, r, c, pal);

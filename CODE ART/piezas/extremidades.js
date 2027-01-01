@@ -1,4 +1,11 @@
-// El brazo enorme de Código Fit (pieza, EN OBRAS).
+// El brazo enorme de Código Fit (pieza): llena la pantalla, se dobla con una mancuerna, se hincha y se vuelve de vidrio para ver el músculo y su agua.
+//   import { brazo } from "#piezas/extremidades.js";
+//   const P = brazo(g, { x: 130, y: 660, e: 1, giro: 20, codo: 105, biceps: 1, piel: 1, t });
+// (x, y): el hombro · giro: cuánto sube el brazo, en grados · codo: cuánto se dobla (0 estirado) · biceps, triceps: 1 normal; más, hinchado
+// piel: 1 piel, 0 vidrio (rayos X) · agua: lo lleno que está el músculo (false, sin agua) · chorro: 0 a 1, el agua que sale por el codo (como una
+// manguera; nudo: 1 se la cierra) · haciaChorro: hacia dónde · mancuerna: false, sin ella · tiembla: el temblor del esfuerzo
+// dentro(g, P): lo que se ve por dentro del vidrio, en píxeles de la pantalla · pecho(g, P): lo que lleva la camiseta
+// Devuelve en la pantalla { hombro, codo, muneca, puno, biceps: { x, y, ang, largo, alto } }.
 import { Path2D, PathOp } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { PAL } from "#piezas/pintura.js";

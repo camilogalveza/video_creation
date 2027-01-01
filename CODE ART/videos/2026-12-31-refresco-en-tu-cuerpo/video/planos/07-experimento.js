@@ -9,7 +9,7 @@ import { almuerzo, cuencoGomitas, destello, golpe, late, lim, llega, velo } from
 
 const { mez, suave, tramo } = k, { PI, abs, cos, exp, floor, max, min, sin } = Math, TAU = PI * 2, F = v.frase(8), T0 = F.inicio - 0.02, Tmi = F.t("mismas"), Tca = F.t("calorías"), Tgo = F.t("gomitas"), Tla = F.t("la"), Tco = F.t("comió"), Tme = F.t("menos"), Tde = F.t("después"), Ten = F.t("en", 2), Tre = F.t("refresco"), Tno = F.t("no"), FIN = v.frase(9).inicio - 0.02;
 export const desde = () => T0;
-export const caen = [T0 + 0.22, T0 + 0.42], igual = Tca + 0.02, saltan = Tgo + 0.02, llegan = [Tla + 0.02, Tla + 0.14], come1 = [Tco + 0.02, Tco + 0.24], aparta = Tme + 0.08, come2 = Array.from({ length: 6 }, (_, i) => Tre + 0.02 + i * 0.145), limpio = Tno + 0.04;
+export const caen = [T0 + 0.15, T0 + 0.33], igual = Tca + 0.02, saltan = Tgo + 0.02, llegan = [Tla + 0.02, Tla + 0.14], come1 = [Tco + 0.02, Tco + 0.24], aparta = Tme + 0.08, come2 = Array.from({ length: 6 }, (_, i) => Tre + 0.02 + i * 0.145), limpio = Tno + 0.04;
 
 const fijo = (w, h, f) => { let c; return () => { if (c) return c; c = k.lienzo(w, h); f(c.getContext("2d")); return k.fijar(c); }; };
 const tela = (a, b, c) => fijo(900, 2100, (g) => { const d = g.createRadialGradient(450, 900, 60, 450, 1000, 1150); d.addColorStop(0, a); d.addColorStop(0.6, b); d.addColorStop(1, c); g.fillStyle = d; g.fillRect(0, 0, 900, 2100); g.globalAlpha = 0.07; for (let y = 0; y < 2100; y += 14) { g.fillStyle = y % 28 ? "#FFFFFF" : "#000000"; g.fillRect(0, y, 900, 3); } for (let x = 0; x < 900; x += 14) { g.fillStyle = x % 28 ? "#FFFFFF" : "#000000"; g.fillRect(x, 0, 3, 2100); } g.globalAlpha = 1; g.strokeStyle = "rgba(255,255,255,0.14)"; g.lineWidth = 5; g.setLineDash([26, 20]); for (const q of [60, 840]) { g.beginPath(); g.moveTo(q, 0); g.lineTo(q, 2100); g.stroke(); } });
@@ -19,13 +19,13 @@ function bocadoDe(g, x, y, t, T, lado) { // el tenedor baja, pincha y se va
 }
 export function dibuja(g, t) {
   const fo = suave(tramo(t, Ten - 0.12, Ten + 0.12)), ini = suave(tramo(t, Tla - 0.1, Tla + 0.1)), lz = [mez(1, 1, ini) - 0.56 * fo, mez(1, 0.44, ini) + 0.56 * fo], sac = caen.reduce((a, T) => a + 10 * golpe(t, T, 8, 9), 0) + llegan.reduce((a, T) => a + 7 * golpe(t, T + 0.1, 8, 9), 0) + come2.reduce((a, T) => a + 3.5 * golpe(t, T, 11, 14), 0), sx = k.claves([[T0, 540], [Tla - 0.1, 540], [Tla + 0.12, 566], [Ten - 0.12, 572], [Ten + 0.12, 512], [FIN, 506]])(t), z = k.claves([[T0, 1.03], [Tla, 1.0], [Ten, 1.03], [limpio, 1.03], [limpio + 0.1, 1.08], [FIN, 1.1]])(t);
-  g.save(); g.translate(540, 1000 + sac); g.scale(z, z); g.translate(-540, -1000); const abre = suave(tramo(t, T0, T0 + 0.2));
+  g.save(); g.translate(540, 1000 + sac); g.scale(z, z); g.translate(-540, -1000); const abre = suave(0.35 + 0.65 * tramo(t, T0, T0 + 0.15));
   g.save(); g.beginPath(); g.rect(-200, -200, sx + 200, 2400); g.clip(); g.drawImage(IZQ(), -330 - 300 * (1 - abre), -60); g.restore(); g.save(); g.beginPath(); g.rect(sx, -200, 1400, 2400); g.clip(); g.drawImage(DER(), 510 + 300 * (1 - abre), -60); g.restore();
   // dos focos de luz
   g.save(); g.globalCompositeOperation = "screen"; for (const [i, x] of [270, 810].entries()) { g.save(); g.beginPath(); g.rect(i ? sx : -200, -200, i ? 1400 : sx + 200, 2400); g.clip(); g.translate(x, 980); g.scale(0.56, 1); const d = g.createRadialGradient(0, 0, 30, 0, 0, 760); d.addColorStop(0, `rgba(255,240,206,${0.36 * lz[i]})`); d.addColorStop(0.6, `rgba(255,240,206,${0.13 * lz[i]})`); d.addColorStop(1, "rgba(255,240,206,0)"); g.fillStyle = d; g.fillRect(-800, -800, 1600, 1600); g.restore(); } g.restore();
   // el cuenco y la lata
   const c0 = tramo(t, caen[0] - 0.16, caen[0]), c1 = tramo(t, caen[1] - 0.16, caen[1]), lat = t > caen[0] ? 0.07 * golpe(t, caen[0], 7, 8) : 0;
-  const gr = 1 - suave(tramo(t, Tla - 0.12, Tla + 0.14)), e0 = mez(0.78, 1.0, gr), e1 = mez(0.4, 0.62, gr), X0 = mez(272, 268, gr), Y0 = mez(772, 1010, gr), X1 = mez(812, 826, gr), Y1 = mez(896, 1216, gr), YG = mez(760, 1000, gr);
+  const gr = 1 - suave(tramo(t, Tla - 0.12, Tla + 0.14)), e0 = mez(0.78, 0.86, gr), e1 = mez(0.4, 0.62, gr), X0 = mez(272, 262, gr), Y0 = mez(772, 1010, gr), X1 = mez(812, 836, gr), Y1 = mez(896, 1216, gr), YG = mez(760, 1230, gr);
   if (c0 > 0) { g.save(); g.translate(X0, Y0 - 900 * (1 - c0 * c0)); g.scale(1 + lat, 1 - lat); cuencoGomitas(g, { x: 0, y: 0, e: e0, t, salta: max(0, golpe(t, saltan, 3.2, 3.4)) * 0.9 + 0.35 * max(0, golpe(t, caen[0], 4, 6)) }); g.restore(); }
   if (c1 > 0) { const q = 0.06 * golpe(t, caen[1], 7, 8); g.save(); g.fillStyle = "rgba(0,0,0,0.4)"; g.beginPath(); g.ellipse(X1 + 14, Y1 - 6, 290 * e1 * c1, 75 * e1 * c1, 0, 0, TAU); g.fill(); g.translate(X1, Y1 - 900 * (1 - c1 * c1)); g.scale(1 + q, 1 - q); lata(g, { x: 0, y: 0, e: e1, ang: 0.03 * golpe(t, caen[1], 5, 5), abierta: 1, frio: 1, t, ancla: "base", sombra: false }); g.restore(); }
   // las mismas calorías: «=»

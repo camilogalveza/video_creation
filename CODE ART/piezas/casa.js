@@ -1,4 +1,8 @@
-// (en obras)
+// La lata de refresco sin marca (pieza): aluminio de verdad, con su anilla que se abre, su hielo, sus gotas y su gas.
+//   import { lata } from "#piezas/casa.js";
+//   lata(g, { x: 540, y: 1500, e: 1, ang: 0, abierta: 0, frio: 1, t });
+// (x, y): el centro de su base (o su centro, con ancla: "centro"); e = 1: 900 de alto · abierta: 0 cerrada a 1 abierta · frio: 0 a 1, las gotas
+// gas: segundos desde que se abrió (-1, nada): el «psst» · sombra: 0, sin sombra
 import { Path2D } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { PAL, volumen, tubo, sombraSuelo, suaviza } from "#piezas/pintura.js";

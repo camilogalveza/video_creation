@@ -15,6 +15,7 @@ import { bocado } from "#piezas/comida.js";
 const { mez, suave, tramo, azar, lienzo, fijar } = k, { PI, abs, cos, exp, floor, hypot, max, min, sin } = Math, TAU = PI * 2;
 export const lim = (v, a = 0, b = 1) => max(a, min(b, v));
 export const llega = (t, t0, fre = 7, freno = 6) => (t <= t0 ? 0 : 1 - exp(-freno * (t - t0)) * cos(fre * (t - t0)));
+export const parpadeo = (t, ...T) => T.reduce((a, q) => Math.max(a, suave(tramo(t, q, q + 0.05)) * (1 - suave(tramo(t, q + 0.08, q + 0.15)))), 0); // 0 abiertos, 1 cerrados
 export const golpe = (t, t0, fre = 7, freno = 7) => (t <= t0 ? 0 : exp(-freno * (t - t0)) * sin(fre * TAU * 0.5 * (t - t0)));
 export const late = (t, t0, v = 6) => (t < t0 ? 0 : exp(-v * (t - t0)));
 const unaVez = (f) => { let c; return () => (c ||= f()); };

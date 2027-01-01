@@ -19,15 +19,15 @@ export function dibuja(g, t) { if (t < dentro) bebe(g, t); else boca(g, t); }
 // ---------------------------------------------------------------- afuera: se la toma de un tirón
 const PX = 470, PY = 2262, PE = 2.24;
 function bebe(g, t) {
-  const u = tramo(t, entra, dentro), Z = 10 ** (suave(u) ** 1.15), ap = llega(t, rayos, 8, 9), tr = tragos.reduce((a, T) => a + golpe(t, T, 6, 7), 0), fin = suave(tramo(t, T0, Tla)), C = [PX - 218, 962];
-  const c = [mez(C[0], 540, suave(u)), mez(C[1], 960, suave(u))]; g.save(); g.translate(...c); g.scale(Z, Z); g.translate(-C[0], -C[1]); const z0 = 1 + 0.05 * tramo(t, T0, Tla); g.translate(540, 1000); g.scale(z0, z0); g.translate(-540, -1000);
+  const z0 = 1 + 0.05 * tramo(t, T0, Tla), ap = llega(t, rayos, 8, 9), u = tramo(t, entra, dentro), Z = (10 / z0 / max(ap, 0.5)) ** (suave(u) ** 1.15), tr = tragos.reduce((a, T) => a + golpe(t, T, 6, 7), 0), fin = suave(tramo(t, T0, Tla)), C = [PX - 218, 962];
+  const c = [mez(C[0], 540, suave(u)), mez(C[1], 960, suave(u))]; g.save(); g.translate(...c); g.scale(Z, Z); g.translate(-540 - (C[0] - 540) * z0, -1000 - (C[1] - 1000) * z0); g.translate(540, 1000); g.scale(z0, z0); g.translate(-540, -1000);
   g.save(); g.translate(540, 960); g.scale(1.5, 1.5); g.translate(-540, -960); fonda(g, t, { luz: 0.92 }); g.restore();
   const cab = mez(-17, -27, fin) - 1.5 * tr, pose = { ...POSES.lado.dePie(), torso: mez(-2, -5, fin), curva: -7, cabeza: cab, gira: [1.2, 0], hombros: [26 + 4 * tr, 0] }; pose.brazos = [alcanza(pose, 0, [mez(66, 58, fin), mez(-541, -551, fin) - 5 * tr], { mano: "puno", m: 0 }), { h: 6, c: 22, mano: "relajada" }];
   const r = persona(g, { x: PX, y: PY, e: PE, vista: "lado", t, vida: 0, pose, cara: { ...CARAS.neutral, boca: 0.35, ojos: [0, 0] }, agarra: { cerca: (h, m) => lata(h, { x: m.x + 2, y: m.y - 4, e: 0.35, ang: mez(-2.02, -2.42, fin), ancla: "centro", abierta: 1, t }) } });
   // el trago, que baja encendido por dentro
   g.save(); g.globalCompositeOperation = "screen"; for (const T of tragos) { const w = tramo(t, T + 0.02, T + 0.5); if (w > 0 && w < 1) { const P = [[r.boca.x - 10, r.boca.y + 10], [r.cuello.x + 30, r.cuello.y - 40], [r.pecho.x - 40, r.pecho.y + 180]], q = w * 2, [a, b] = q < 1 ? [P[0], P[1]] : [P[1], P[2]], f = q % 1, x = mez(a[0], b[0], f), y = mez(a[1], b[1], f), al = sin(w * PI); k.brillo(g, x, y, 170, "255,150,60", 0.75 * al); k.brillo(g, x, y, 70, "255,226,170", 0.8 * al); } } g.restore();
   // la ventana de rayos X
-  if (ap > 0) { const W = 54 * ap, H = 96 * ap, rr = mez(34, 4, suave(tramo(u, 0.6, 0.95))), caja = (g, d) => { k.redondo(g, C[0] - W - d, C[1] - H - d, 2 * (W + d), 2 * (H + d), max(2, rr * ap + d)); }; g.save(); caja(g, 0); g.clip(); g.translate(...C); g.scale(0.1 * ap, 0.1 * ap); g.translate(-540, -960); boca(g, t); g.restore(); const q = 1 - suave(tramo(u, 0.5, 0.9)); if (q > 0) { for (const [w, a] of [[22, 0.18], [11, 0.4], [4.5, 1]]) { g.strokeStyle = `rgba(206,255,80,${a * q})`; g.lineWidth = w; caja(g, 2); g.stroke(); } k.brillo(g, ...C, 260, "200,255,62", 0.5 * late(t, rayos, 5)); } }
+  if (ap > 0) { const W = 58 * ap, H = 101.5 * ap, rr = mez(34, 4, suave(tramo(u, 0.6, 0.95))), caja = (g, d) => { k.redondo(g, C[0] - W - d, C[1] - H - d, 2 * (W + d), 2 * (H + d), max(2, rr * ap + d)); }; g.save(); caja(g, 0); g.clip(); g.translate(...C); g.scale(0.1 * ap, 0.1 * ap); g.translate(-540, -960); boca(g, t); g.restore(); const q = 1 - suave(tramo(u, 0.5, 0.9)); if (q > 0) { for (const [w, a] of [[22, 0.18], [11, 0.4], [4.5, 1]]) { g.strokeStyle = `rgba(206,255,80,${a * q})`; g.lineWidth = w; caja(g, 2); g.stroke(); } k.brillo(g, ...C, 260, "200,255,62", 0.5 * late(t, rayos, 5)); } }
   g.restore(); if (u < 0.5) velo(g, "5,14,14", 0.86 * (1 - 2 * u));
 }
 
