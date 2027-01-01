@@ -1,7 +1,40 @@
-// La sangre, la grasa y el aliento (pieza de Código Fit)
+// Por dentro del cuerpo: la grasa, la sangre y el aliento. La grasa es SIEMPRE oro (gelatina → globos → gotas → burbujas →
+// aliento), el agua azul y el oxígeno celeste. Todo es función de sus datos y de t. Las medidas, en píxeles de un cuadro de
+// 1080 × 1920. import { gelatina, tejidoGraso, vaso, transforma, aliento } from "#piezas/celulas.js";
+//
+// La gelatina. (x, y): el centro de su base.
+//   gelatina(g, { x: 540, y: 1400, w: 900, h: 860, t, tiembla: 0.5, u: 0 })      u: 0 entera · 0.72 encogida · 1 sorbida por un punto
+//     → { punto (por donde se va), cima, ancho, alto }
+//   corona(g, { x, y, u })                         el *plop*: en `punto`, u de 0 a 1 en medio segundo
+//   gelatina(g, { cubo: true, x, y, w: 240, t })   un cubo → { cima, ancho, alto }
+//   pilaCubos(g, { x: 540, y: 1400, w: 236, quedan: 10, t }) → [{ x, y, w, va }]   diez en pirámide; con quedan: 7.5 van dos y medio
+//   nube(g, { x, y, r: 130, u, va: [300, -200], t })   una nubecita que se abre y se deshace (cada cubo que se va, hecho nube)
+// Los globos de grasa. (x, y): su centro.
+//   tejidoGraso(g, { t, hunde: 0, rebota: [540, 1010], desinfla: 0 })   un mar de globos, a pantalla completa
+//     hunde: 0…1, el que queda debajo de `rebota` se hunde · desinfla: 0…1, se vacían en ola y el oro corre a la vena
+//     lleno: 1…0.25, o una función por globo · velo: lo que oscurece arriba, para los subtítulos → { globos, rebote, enVena(u) }
+//   celulaGrasa(g, { x, y, r: 400, lleno: 1, hunde: 0, t })   uno suelto → { radio, contorno, arriba, abajo }
+//   hiloOro(g, [x1, y1], [x2, y2], { u, ancho: 9, t })        un hilo de oro que corre, con sus gotas
+// La corriente de la sangre, a pantalla completa (la cámara va montada en ella).
+//   vaso(g, { t, vel: 3.2, lleva: [{ tipo: "grasa", cuantos: 15 }], foco: [560, 900] })   tipo: "grasa", "burbuja" u "oxigeno"
+//     si la velocidad cambia: const viaje = recorrido((s) => 3 + 5 * …, t0, t1); vaso(g, { t, viaje: viaje(t) })
+//     → { boca, en(x, y, z) } (en: dónde cae en pantalla algo que va en la corriente; x, y de −1 a 1, z de 1 a 9)
+//   globulo(g, x, y, r, inclinación, ángulo, al)
+// De grasa a gas. (x, y): el centro de la gota.
+//   transforma(g, { u, t, x: 540, y: 900, r: 240 })   u: 0…0.46 llega el oxígeno y gira · fogonazo · 0.5 cae la gotita de agua ·
+//     0.54…1 el géiser. Cada parte se puede llevar aparte, de 0 a 1: junta, destello, agua, gas → { agua: [x, y] }
+//   gotaGrasa(g, { x, y, r, punta: 0, t })  oxigeno(g, { x, y, r, ang })  gotaAgua(g, { x, y, r, punta, t })  fogonazo(g, { x, y, e })
+//   geiser(g, { x, y, u, t })               sale de (x, y); con u: 1 no para
+//   burbujas(g, { x, y, r: 200, n: 26, t })                                    un montoncito
+//   burbujas(g, { camino: [[x, y], …], desde: 0.2, hasta: 0.6, n: 30, ancho: 60, t })   una fila que va por un camino
+// El aliento. (x, y): los labios; dir: hacia dónde sopla, en radianes (0 a la derecha, Math.PI a la izquierda, −0.5 hacia arriba).
+//   aliento(g, { x, y, dir, u, fuerza: 0.5, t })   u: 0 nada · 0.45 llegó lejos · 0.6 deja de salir · 1 se deshizo (0.5 quieta: no para)
+//     fuerza: 0.1 un resoplido · 0.5 una bocanada · 1 un río que cruza la pantalla · oro: 0 vaho blanco … 1 oro · claro: 1 de día
+//     largo, ancho, sube (cuánto se levanta) → { punta, en(a, lado) } (en: un sitio del chorro, a de 0 a 1)
+//   llenaDeOro(g, { x, y, u, t })                  la nube que se viene encima y deja la pantalla del oro de la gelatina
 import { Path2D } from "@napi-rs/canvas";
 import * as k from "#kit";
-import { PAL, rgb, tubo, sombraSuelo } from "./pintura.js";
+import { PAL, rgb, tubo, suaviza, sombraSuelo } from "./pintura.js";
 
 const { azar, mez, suave, tramo } = k, TAU = 6.283185, { sin, cos, sqrt, exp, abs, min, max, hypot, floor, PI } = Math;
 const lim = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -42,7 +75,7 @@ function fotoBurbuja(tono) {
       const X = (x + 0.5 - T / 2) / r0, Y = (y + 0.5 - T / 2) / r0, r = sqrt(X * X + Y * Y); if (r > 1.03) continue;
       const z = sqrt(max(0, 1 - r * r)), lz = (X + Y) * 0.707, fr = Math.pow(1 - z, 2.6), al0 = lim((1 - r) * r0 + 0.5);
       const luna = exp(-Math.pow((r - 0.8) / 0.11, 2)) * lim(lz * 1.5 - 0.25), brillo = exp(-(Math.pow((X + 0.42) * 0.8 + (Y + 0.48) * 0.6, 2) / 0.014 + Math.pow((Y + 0.48) * 0.8 - (X + 0.42) * 0.6, 2) / 0.05)), chispa = exp(-(Math.pow(X - 0.46, 2) + Math.pow(Y - 0.5, 2)) / 0.004) * 0.8, somb = lim(-lz * 0.8 + 0.1) * (1 - fr);
-      const v = dentro ? lim(0.42 + 0.95 * luna + 0.5 * lz - 0.45 * fr * lim(-lz * 1.6)) : lim(0.35 + 0.5 * fr + 0.9 * luna + 0.25 * lz), al = dentro ? lim(0.2 + 0.75 * fr + 0.8 * luna + 0.3 * somb) : lim(0.13 + 0.8 * fr + 0.55 * luna + 0.1 * somb), w = lim(brillo + chispa), o = (y * T + x) * 4;
+      const v = dentro ? lim(0.42 + 0.95 * luna + 0.5 * lz - 0.45 * fr * lim(-lz * 1.6)) : lim(0.5 + 0.4 * fr + 0.7 * luna + 0.24 * lz), al = dentro ? lim(0.2 + 0.75 * fr + 0.8 * luna + 0.3 * somb) : lim((tono === "grasa" ? 0.36 : 0.16) + 0.16 * lz + 0.7 * fr + 0.55 * luna + 0.1 * somb), w = lim(brillo + chispa), o = (y * T + x) * 4;
       for (let c = 0; c < 3; c++) { const q = v < 0.5 ? mez(S[c], M[c], v * 2) : mez(M[c], L[c], v * 2 - 1); D[o + c] = mez(q, 255, w * 0.95); }
       D[o + 3] = 255 * al0 * max(al, w);
     }
@@ -54,8 +87,12 @@ export function burbuja(g, x, y, r, { al = 1, tono = "grasa" } = {}) { if (r < 0
 // ---------------------------------------------------------------- la gelatina
 // el perfil de un molde de dos pisos, blando: [altura, radio]
 const PERFIL = (() => { const q = k.curva([[0, 0.97], [0.05, 1], [0.12, 0.995], [0.3, 0.945], [0.42, 0.895], [0.5, 0.825], [0.56, 0.745], [0.62, 0.705], [0.72, 0.68], [0.82, 0.632], [0.89, 0.55], [0.94, 0.44], [0.975, 0.3], [1, 0.3]]); const t = new Float32Array(1026); for (let i = 0; i <= 1025; i++) { const v = min(1, i / 1024); t[i] = v < 0.93 ? q(v) : q(0.93) * sqrt(max(0, 1 - ((v - 0.93) / 0.07) ** 2)) * mez(1, 1, v); } const o = Float32Array.from(t); for (let n = 0; n < 14; n++) for (let i = 40; i < 1023; i++) o[i] = (o[i - 1] + 2 * o[i] + o[i + 1]) / 4; return o; })();
-const gajosDe = new Map();
-function hacerGajos(n, semilla) { const c = `${n}-${semilla}`; if (gajosDe.has(c)) return gajosDe.get(c); const r = azar(semilla * 31 + 7), f = [r() * TAU, r() * TAU, r() * TAU], N = 2048, L = new Float32Array(N + 1), D = new Float32Array(N + 1); for (let i = 0; i <= N; i++) { const p = (i / N) * TAU, q = (n * (p + 0.07 * sin(2 * p + f[0]) + 0.05 * sin(3 * p + f[1]))) / 2 + f[2]; L[i] = n ? sqrt(cos(q) * cos(q) + 0.035) - 1.017 : 0; } for (let i = 0; i <= N; i++) D[i] = ((L[(i + 1) % N] - L[(i + N - 1) % N]) * N) / TAU / 2; const o = { L, D, N }; gajosDe.set(c, o); return o; }
+const mezPx = (a, b, u) => { const w = (lim(u) * 256) | 0, v = 256 - w; return (0xff000000 | (((((a >> 16) & 255) * v + ((b >> 16) & 255) * w) >> 8) << 16) | (((((a >> 8) & 255) * v + ((b >> 8) & 255) * w) >> 8) << 8) | (((a & 255) * v + (b & 255) * w) >> 8)) >>> 0; };
+const gajosDe = new Map(), GA = 24, GX2 = 1600;
+function hacerGajos(n, semilla) { const c = `${n}-${semilla}`; if (gajosDe.has(c)) return gajosDe.get(c); const r = azar(semilla * 31 + 7), f = [r() * TAU, r() * TAU, r() * TAU], N = 2048, L = new Float32Array(N + 1), D = new Float32Array(N + 1); for (let i = 0; i <= N; i++) { const p = (i / N) * TAU, q = (n * (p + 0.07 * sin(2 * p + f[0]) + 0.05 * sin(3 * p + f[1]))) / 2 + f[2]; L[i] = n ? sqrt(cos(q) * cos(q) + 0.05) - 1.0247 : 0; } for (let i = 0; i <= N; i++) D[i] = ((L[(i + 1) % N] - L[(i + N - 1) % N]) * N) / TAU / 2; 
+  // qué ángulo se ve en cada sitio del ancho, según lo hondos que sean los gajos: así los pliegues se tapan bien y sin ruido
+  const V = Array.from({ length: GA + 1 }, (_, m) => { const am = (0.125 * m) / GA, F = new Float32Array(GX2 + 2).fill(9), Z = new Float32Array(GX2 + 2).fill(-9); let px, pz, pf; for (let i = 0; i <= 8000; i++) { const f = -1.75 + (3.5 * i) / 8000, cf = cos(f), R = 1 + am * lim(cf * 3.333) * L[(((f + TAU) % TAU) * N / TAU) | 0], x = (R * sin(f) + 1.08) * (GX2 / 2.16), z = R * cf; if (i) for (let k = Math.ceil(min(px, x)), k1 = floor(max(px, x)); k <= k1; k++) { const u = abs(x - px) < 1e-6 ? 0 : (k - px) / (x - px), zz = pz + (z - pz) * u; if (k >= 0 && k <= GX2 && zz > Z[k]) { Z[k] = zz; F[k] = pf + (f - pf) * u; } } px = x; pz = z; pf = f; } return { F, Z }; });
+  const o = { L, D, N, V }; gajosDe.set(c, o); return o; }
 
 // El cubo: una foto hecha una vez, con la luz entrando, doblándose y saliendo por la cara de atrás que le toque.
 const CUBOS = [];
@@ -98,8 +135,8 @@ export function pilaCubos(g, { x = 540, y = 1400, w = 236, quedan = 10, t = 0, t
 
 export function gelatina(g, op = {}) { const { x = 540, y = 1400, w = op.cubo ? 240 : 900, t = 0, tiembla = 0.5, u = 0, luz = 1, al = 1, semilla = 1 } = op; return op.cubo ? cubo(g, { x, y, w, t, tiembla, u, luz, al, semilla }) : montana(g, op); }
 function montana(g, { x = 540, y = 1400, w = 900, h = 860, t = 0, tiembla = 0.5, u = 0, luz = 1, gajos = 11, vista = 0.13, al = 1, semilla = 1, burbujas = 46 } = {}) {
-  const e1 = 1 - 0.66 * suave(tramo(u, 0, 0.72)), v1 = tramo(u, 0.72, 1), eW = e1 * Math.pow(1 - v1, 1.5), eH = e1 * Math.pow(1 - v1, 0.8) * (1 + 0.7 * sin(PI * v1)); if (eW < 0.004) return;
-  const resp = 1 + tiembla * 0.035 * sin(t * 10.1 + 0.6), W = (w / 2) * eW / sqrt(resp), H = h * eH * resp, yb = y - h * e1 * 0.4 * v1 + H * 0.45 * v1 * 0, Hh = H / W, E = escala(g);
+  const e1 = 1 - 0.66 * suave(tramo(u, 0, 0.72)), v1 = tramo(u, 0.72, 1), eW = e1 * Math.pow(1 - v1, 1.5), eH = e1 * Math.pow(1 - v1, 0.8) * (1 + 0.7 * sin(PI * v1)), punto = [x, y - h * e1 * 0.4]; if (eW < 0.004) return { punto, cima: punto, ancho: 0, alto: 0 };
+  const resp = 1 + tiembla * 0.035 * sin(t * 10.1 + 0.6), W = (w / 2) * eW / sqrt(resp), H = h * eH * resp, yb = y - h * e1 * 0.4 * v1, Hh = H / W, E = escala(g);
   const d1 = tiembla * (0.05 * sin(t * 8.2 + 0.5) + 0.018 * sin(t * 13.1)), d2 = tiembla * 0.03 * sin(t * 12.3 + 1.2), on = tiembla * 0.011, G = hacerGajos(gajos, semilla), GN = G.N, esN = GN / TAU;
   const corre = (v) => d1 * v * sqrt(v) + d2 * sin(v * 4.2);                                   // cuánto se va a un lado a cada altura
   const aG = (v) => 0.125 * (1 - v * v * v * v) * (0.3 + 0.7 * lim(v * 9));
@@ -115,29 +152,35 @@ function montana(g, { x = 540, y = 1400, w = 900, h = 860, t = 0, tiembla = 0.5,
   g.save(); g.globalCompositeOperation = "lighter"; g.translate(x, yb + vista * W * 0.6); g.scale(1, 0.2); const q0 = g.createRadialGradient(W * 0.12, 0, 0, 0, 0, W * 1.55); q0.addColorStop(0, `rgba(255,190,60,${0.55 * luz * (1 - v1)})`); q0.addColorStop(0.5, `rgba(255,150,20,${0.22 * luz * (1 - v1)})`); q0.addColorStop(1, "rgba(255,140,10,0)"); g.fillStyle = q0; g.beginPath(); g.arc(0, 0, W * 1.55, 0, 6.28); g.fill(); g.restore();
   // lo de dentro, píxel a píxel
   const mg = 0.12, x0 = x - W * (1.02 + mg), y0 = yb - H - 4, an = W * 2 * (1.02 + mg), al2 = H + vista * W * 1.05 + 8, paso = max(2.5 / E, an / 620, al2 / 700), bw = Math.ceil(an / paso), bh = Math.ceil(al2 / paso), B = bufer(bw, bh), px32 = B.px, BW = B.w, { R: oR, G: oG, B: oB } = ORO;
-  const tw = t * 15;
+  const tw = t * 15, chica = 0.13 * (1 - eW);
   for (let j = 0; j < bh; j++) {
-    const Ys = (yb - (y0 + (j + 0.5) * paso)) / W, v0 = lim(Ys / Hh), dx0 = corre(v0); const alta = Ys > 0.9 * Hh; let Z = 0.5, o = j * BW;
+    const Ys = (yb - (y0 + (j + 0.5) * paso)) / W, v0 = lim(Ys / Hh), dx0 = corre(v0); const alta = Ys > 0.9 * Hh; let Z = 0.5, o = j * BW, fa = 9, xa = 0;
     for (let i = 0; i < bw; i++, o++) {
-      let X = (x0 + (i + 0.5) * paso - x) / W - dx0, v = 0, f = 0, gi = 0, R = 1, a = 0, fuera = 0;
+      const X = (x0 + (i + 0.5) * paso - x) / W - dx0; let v = 0, f = 0, gi = 0, gl = 0, gd = 0, R = 1, a = 0, fuera = 0, xb = 0, TT = null;
       if (alta) { // la tapa: se mira desde un poco arriba, y hay que buscar el primer punto que toca la mirada
         let lo = -1, hi = 1; for (let q = 0.8; q > -0.8; q -= 0.09) { v = (Ys + vista * q) / Hh; if (v < 1) { R = PERFIL[v < 0 ? 0 : (v * 1024) | 0]; if (X * X + q * q <= R * R) { lo = q; hi = q + 0.09; break; } } }
         if (lo === -1) fuera = 1; else for (let n = 0; n < 5; n++) { const q = (lo + hi) / 2; v = (Ys + vista * q) / Hh; R = v < 1 ? PERFIL[(v * 1024) | 0] : 0; if (X * X + q * q <= R * R) lo = q; else hi = q; }
         Z = lo === -1 ? 0.02 : lo; v = lim((Ys + vista * Z) / Hh); if (v > 0.9995) v = 0.9995; f = at2(X, Z); gi = ((f < 0 ? f + TAU : f) * esN) | 0; a = 0; R = max(0.02, PERFIL[(v * 1024) | 0]);
-      } else for (let n = 0, lado = X * X > 0.42, N = lado ? 5 : 2; n < N; n++) { v = (Ys + vista * Z) / Hh; v = v < 0 ? 0 : v > 0.9995 ? 0.9995 : v; f = at2(X, Z); gi = ((f < 0 ? f + TAU : f) * esN) | 0; a = 0.125 * (1 - v * v * v * v) * (0.3 + 0.7 * (v * 9 > 1 ? 1 : v * 9)) * (Z > 0.3 ? 1 : Z * 3.333); R = PERFIL[(v * 1024) | 0] * (1 + a * G.L[gi]) + on * sin(9 * v * Hh - tw + 2 * f); const q = R * R - X * X; if (q > 0.0004) Z = lado ? 0.45 * Z + 0.55 * sqrt(q) : sqrt(q); else { Z = 0.02; fuera = 1; } }
-      if (fuera && X * X > R * R * 1.12) { px32[o] = 0; continue; }
-      const vi = (v * 1024) | 0, Ry = ((PERFIL[vi + 1] - PERFIL[max(0, vi - 1)]) * 512 / Hh) * (1 + a * G.L[gi]) + on * 9 * cos(9 * v * Hh - tw + 2 * f), Rf = (PERFIL[vi] * a * G.D[gi] + 2 * on * cos(9 * v * Hh - tw + 2 * f)) / R, sf = X / R, cf = Z / R;
+      } else {
+        let p = 1, a0 = 0; for (let n = 0; n < 3; n++) {
+          v = (Ys + vista * Z) / Hh; v = v < 0 ? 0 : v > 0.9995 ? 0.9995 : v; p = PERFIL[(v * 1024) | 0]; a0 = 0.125 * (1 - v * v * v * v) * (0.3 + 0.7 * (v * 9 > 1 ? 1 : v * 9)); let xs = (X / p + 1.08) * (GX2 / 2.16); fuera = xs <= 60 || xs >= GX2 - 60 ? 1 : 0; xs = xs < 0 ? 0 : xs > GX2 ? GX2 : xs; xb = xs;
+          const T = (TT = G.V[(a0 * (GA / 0.125) + 0.5) | 0]), k0 = xs | 0, u = xs - k0; f = T.F[k0]; Z = T.Z[k0]; if (f > 8) { f = X > 0 ? 1.55 : -1.55; Z = 0.02; fuera = 1; } else { const f1 = T.F[k0 + 1]; if (abs(f1 - f) < 0.14) { f += (f1 - f) * u; Z += (T.Z[k0 + 1] - Z) * u; } } if (Z < 0.02) Z = 0.02; a = a0 * (Z > 0.3 ? 1 : Z * 3.333); Z *= p; }
+        const gf = (f < 0 ? f + TAU : f) * esN, u = gf - (gf | 0); gi = gf | 0; gl = G.L[gi] + (G.L[gi + 1] - G.L[gi]) * u; gd = G.D[gi] + (G.D[gi + 1] - G.D[gi]) * u; R = p * (1 + a * gl) + on * sin(9 * v * Hh - tw + 2 * f); }
+      if (fuera && X * X > R * R * 1.12) { px32[o] = 0; fa = 9; continue; }
+      const vi = (v * 1024) | 0, Ry = ((PERFIL[vi + 1] - PERFIL[max(0, vi - 1)]) * 512 / Hh) * (1 + a * gl) + on * 9 * cos(9 * v * Hh - tw + 2 * f), Rf = (PERFIL[vi] * a * gd + 2 * on * cos(9 * v * Hh - tw + 2 * f)) / R, sf = X / R, cf = Z / R;
       let Nx = sf - Rf * cf, Ny = -Ry, Nz = cf + Rf * sf; const nl = 1 / sqrt(Nx * Nx + Ny * Ny + Nz * Nz); Nx *= nl; Ny *= nl; Nz *= nl; if (Nz < 0.02) Nz = 0.02;
       // la luz entra, se dobla y sale por detrás: lo que se ve dentro es la luz de allá
       const kN = 0.75 * Nz - sqrt(1 - 0.5625 * (1 - Nz * Nz)), ch = 2 * Z, X2 = X + kN * Nx * ch * 1.5, Y2 = v * Hh + kN * Ny * ch * 1.5, fb = at2(X2, -Z), lb = G.L[((fb < 0 ? fb + TAU : fb) * esN) | 0];
       const c1 = (X2 - 0.02) * (X2 - 0.02) + (Y2 - 0.36 * Hh) * (Y2 - 0.36 * Hh) * 0.8, c2 = (X2 - 0.52) * (X2 - 0.52) + (Y2 - 0.2 * Hh) * (Y2 - 0.2 * Hh) * 1.3, c3 = (X2 + 0.55) * (X2 + 0.55) + (Y2 - 0.62 * Hh) * (Y2 - 0.62 * Hh);
       const fr = 1 - Nz, f2 = fr * fr, pie = v < 0.07 ? 0.5 + 7 * v : 1, atras = 1 + (v > 0.8 ? max(0, 0.93 - v) * 7.7 : 1) * 0.6 * lb;
-      let q = (0.27 + luz * (0.33 * exp(-c1 * 1.6) + 0.3 * exp(-c1 * 8)) + 0.46 * exp(-c2 * 4.2) - 0.12 * exp(-c3 * 4)) * atras * (1 - 0.1 * ch) + 0.1 * max(0, Ny) + 0.22 * f2; q *= pie;
+      let q = (0.27 + luz * (0.33 * exp(-c1 * 1.6) + 0.3 * exp(-c1 * 8)) + 0.46 * exp(-c2 * 4.2) - 0.12 * exp(-c3 * 4)) * atras * (1 - 0.1 * ch) + 0.1 * max(0, Ny) + 0.22 * f2 + chica; q *= pie; if (q > 0.78) q = 0.78 + 0.17 * (1 - exp((0.78 - q) * 4));
       // las ventanas: reflejos nítidos, arriba a la izquierda y otro tenue abajo a la derecha
       const rx = 2 * Nz * Nx, ry = 2 * Nz * Ny, w1 = lim((0.13 - abs(rx + 0.5)) * 14) * lim((0.24 - abs(ry - 0.56)) * 9), w2 = lim((0.1 - abs(rx - 0.66)) * 9) * lim((0.3 - abs(ry - 0.12)) * 5) * 0.3, vel = 0.2 * lim(1 - abs(rx + 0.45) * 1.6) * lim(1 - abs(ry - 0.5) * 1.5);
       const sp = w1 * 0.92 + w2 + vel, rim = f2 * f2 * (Nx > 0 ? Nx : 0) * 1.1;
       const qi = q > 1 ? 1024 : q < 0 ? 0 : (q * 1024) | 0, s = sp > 1 ? 1 : sp, r = oR[qi] + s * (255 - oR[qi]) + rim * 190, gg = oG[qi] + s * (252 - oG[qi]) + rim * 245, b = oB[qi] + s * (235 - oB[qi]) + rim * 120;
       px32[o] = (0xff000000 | ((b > 255 ? 255 : b) << 16) | ((gg > 255 ? 255 : gg) << 8) | (r > 255 ? 255 : r)) >>> 0;
+      // donde un gajo tapa a otro: el corte cae entre dos píxeles; se reparte el color según dónde caiga, y la línea sale lisa
+      if (TT && fa < 8 && abs(f - fa) > 0.14 && xb > xa) { let c = xa | 0; const fin = xb | 0; while (c < fin && abs(TT.F[c + 1] - TT.F[c]) < 0.1) c++; const u = lim((c + 0.5 - xa) / (xb - xa)); if (u < 0.5) px32[o - 1] = mezPx(px32[o - 1], px32[o], 0.5 - u); else px32[o] = mezPx(px32[o], px32[o - 1], u - 0.5); } fa = TT ? f : 9; xa = xb;
     }
   }
   g.save(); g.clip(P); vuelca(g, B, bw, bh, x0, y0, paso);
@@ -146,6 +189,7 @@ function montana(g, { x = 540, y = 1400, w = 900, h = 860, t = 0, tiembla = 0.5,
   g.restore();
   // el filo
   g.globalCompositeOperation = "screen"; g.lineWidth = max(1.5, W * 0.006); g.strokeStyle = "rgba(255,226,140,0.5)"; g.stroke(P); g.restore();
+  return { punto, cima: [px(0, 1), yb - H], ancho: W * 2, alto: H };
 }
 
 // ---------------------------------------------------------------- los globos de grasa
@@ -272,7 +316,7 @@ const GALTO = Array.from({ length: 91 }, (_, i) => { const a = (i / 180) * PI; l
 export function globulo(g, x, y, r, inc = 0.6, ang = 0, al = 1) {
   if (r < 0.6 || al <= 0.003) return; let a = ((inc % PI) + PI) % PI; if (a > PI / 2) { a = PI - a; ang += PI; }
   let b = -2.2 - ang, m = 1; b = Math.atan2(sin(b), cos(b)); if (cos(b) < 0) { m = -1; b = Math.atan2(sin(b), -cos(b)); }
-  const fi = (a / (PI / 2)) * GI, i0 = min(GI - 1, floor(fi)), fj = ((b + PI / 2) / PI) * GLZ, j0 = min(GLZ - 1, floor(fj)), chico = r < 15, u = chico ? Math.round(fi - i0) : fi - i0, v = chico ? Math.round(fj - j0) : fj - j0, E = altoG(a), A = g.globalAlpha * al, e = r / GR, AT = atlasGlobulos(); let suma = 0;
+  const fi = (a / (PI / 2)) * GI, i0 = min(GI - 1, floor(fi)), fj = ((b + PI / 2) / PI) * GLZ, j0 = min(GLZ - 1, floor(fj)), chico = r < 15, u = chico ? Math.round(fi - i0) : r < 70 ? tramo(fi - i0, 0.2, 0.8) : fi - i0, v = chico ? Math.round(fj - j0) : tramo(fj - j0, 0.3, 0.7), E = altoG(a), A = g.globalAlpha * al, e = r / GR, AT = atlasGlobulos(); let suma = 0;
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(m, 1);
   for (const [i, j, w] of [[i0, j0, (1 - u) * (1 - v)], [i0 + 1, j0, u * (1 - v)], [i0, j0 + 1, (1 - u) * v], [i0 + 1, j0 + 1, u * v]]) { if (w < 0.02) continue; suma += w; g.globalAlpha = A * min(1, w / suma); const sy = E / altoG(((i / GI) * PI) / 2); g.drawImage(AT, j * GT, i * GT, GT, GT, (-GT / 2) * e, (-GT / 2) * e * sy, GT * e, GT * e * sy); }
   g.restore();
@@ -334,14 +378,14 @@ const TN = 512; let PARED; const pared = () => (PARED ??= (() => {
 })());
 const RV = {}, rampaVaso = (c) => (RV[c] ??= c === "sangre" ? rampa([[0, "#12020a"], [0.14, "#380410"], [0.32, "#760a1d"], [0.5, "#b4172b"], [0.64, "#dd3b3c"], [0.78, "#f9704a"], [0.9, "#ffa75e"], [1, "#ffd08a"]]) : (() => { const [L, M, S] = PAL[c], o = (u) => "#" + hexN(S).map((v) => Math.round(v * u).toString(16).padStart(2, "0")).join(""); return rampa([[0, o(0.15)], [0.2, o(0.5)], [0.42, S], [0.68, M], [0.9, L], [1, L]]); })());
 const NZ = 52, ZZ = Float64Array.from({ length: NZ }, (_, i) => 0.42 * Math.pow(26 / 0.42, i / (NZ - 1))), LVL = Uint8Array.from(ZZ, (z) => max(0, min(6, floor(Math.log2(z * z * 0.25))))), [CXZ, CYZ, RRZ, NBZ, ATZ, DXZ, DYZ, DRZ] = Array.from({ length: 8 }, () => new Float64Array(NZ));
-const FV = 760, niebla = (z) => 1 - exp(-Math.pow(z / 9.5, 1.9));
+const FV = 760, niebla = (z) => 1 - exp(-Math.pow(z / 8, 2));
 // El eje del túnel delante de la cámara, a una distancia z (el radio es 1): ondula al avanzar, pasa por el foco y al fondo dobla.
 function ejeVaso(viaje, foco, curva) {
   const ax = 2.2 * curva, ay = 1.6 * curva, C = (q) => [ax * sin(q * 0.17 + 0.6), ay * sin(q * 0.13 + 2.2)], c0 = C(viaje), d0 = [ax * 0.17 * cos(viaje * 0.17 + 0.6), ay * 0.13 * cos(viaje * 0.13 + 2.2)], rel = (z) => { const c = C(viaje + z); return [c[0] - c0[0] - z * d0[0], c[1] - c0[1] - z * d0[1]]; }, zA = 7.5, a = rel(zA), g = 2.5 + 0.8 * sin(viaje * 0.06), Dx = (foco[0] - 540) / FV, Dy = (foco[1] - 960) / FV;
   return (z) => { const c = rel(z), q = 0.03 * max(0, z - 5) ** 2; return [Dx * z + c[0] - (z / zA) * a[0] + cos(g) * q, Dy * z + c[1] - (z / zA) * a[1] - sin(g) * q * 0.8]; };
 }
-function pintaPared(g, s, eje, luz, tonos) {
-  const T0 = pared(), paso = 3, w = 360, h = 640, b = bufer(w, h), px = b.px, BW0 = b.w, { R: rR, G: rG, B: rB } = tonos;
+function pintaPared(g, s, eje, luz, tonos, boca) {
+  const T0 = pared(), paso = 3.375, w = 320, h = 576, bx0 = boca[0] / paso, by0 = boca[1] / paso, k1 = paso / 520, k2 = paso / 150, b = bufer(w, h), px = b.px, BW0 = b.w, { R: rR, G: rG, B: rB } = tonos;
   for (let i = 0; i < NZ; i++) { const z = ZZ[i], c = eje(z), q = s + z; CXZ[i] = c[0]; CYZ[i] = c[1]; RRZ[i] = 1 + 0.07 * sin(0.95 * q) + 0.04 * sin(2.2 * q + 1); NBZ[i] = niebla(z); ATZ[i] = 1 / (1 + 0.05 * Math.pow(max(0, 11 - z), 1.75)); }
   for (let i = 0; i < NZ; i++) { const a = max(0, i - 1), c = min(NZ - 1, i + 1), d = ZZ[c] - ZZ[a]; DXZ[i] = (CXZ[c] - CXZ[a]) / d; DYZ[i] = (CYZ[c] - CYZ[a]) / d; DRZ[i] = (RRZ[c] - RRZ[a]) / d; }
   const corte = (x, y) => { const dx = (x * paso - 540) / FV, dy = (y * paso - 960) / FV; let i = 0; for (; i < NZ; i++) { const a = ZZ[i] * dx - CXZ[i], c = ZZ[i] * dy - CYZ[i]; if (a * a + c * c >= RRZ[i] * RRZ[i]) break; } return i; };
@@ -356,8 +400,9 @@ function pintaPared(g, s, eje, luz, tonos) {
     const hu = T[p0] * w00 + T[p1] * w10 + T[p2] * w01 + T[p3] * w11, hv = T[p0 + 1] * w00 + T[p1 + 1] * w10 + T[p2 + 1] * w01 + T[p3 + 1] * w11, tn = T[p0 + 2] * w00 + T[p1 + 2] * w10 + T[p2 + 2] * w01 + T[p3 + 2] * w11;
     let Nx = -nx + hu * ny, Ny = -ny - hu * nx, Nz = nx * DXZ[i] + ny * DYZ[i] + DRZ[i] - hv; const n = 1 / sqrt(Nx * Nx + Ny * Ny + Nz * Nz); Nx *= n; Ny *= n; Nz *= n;
     const X = z * dx, Y = z * dy, lx = kx - X, ly = ky - Y, lz = kz - z, l2 = lx * lx + ly * ly + lz * lz, E1 = max(0, (Nx * lx + Ny * ly + Nz * lz) / sqrt(l2)) / (1 + 0.5 * l2), E2 = max(0, 0.18 + 0.95 * Nz + 0.5 * (Nx * DXZ[i] + Ny * DYZ[i])) * ATZ[i];       // la luz de cerca y la del fondo, rasante
-    const vl = 1 / sqrt(dx * dx + dy * dy + 1), dn = (dx * Nx + dy * Ny + Nz) * vl; let sp = max(0, vl - 2 * dn * Nz); sp *= sp; sp *= sp; sp *= sp; const nb = NBZ[i0] + (NBZ[i] - NBZ[i0]) * q; let v = ((0.06 + 0.66 * E1 + 1.2 * E2 * luz) * (0.62 + 0.5 * tn) + sp * 0.2 * ATZ[i] * (0.4 + 0.6 * tn) * luz) * (1 - 0.8 * nb) + nb * (0.62 + 0.24 * tn + 0.25 * Nz) * luz;
-    if (pico > -0.14) v = mez(v, 0.3, lim((pico + 0.14) * 7.5));                                          // el borde del recodo, sin dientes
+    const vl = 1 / sqrt(dx * dx + dy * dy + 1), dn = (dx * Nx + dy * Ny + Nz) * vl; let sp = max(0, vl - 2 * dn * Nz); sp *= sp; sp *= sp; sp *= sp; const nb = NBZ[i0] + (NBZ[i] - NBZ[i0]) * q; let v = ((0.06 + 0.66 * E1 + 1.2 * E2 * luz) * (0.62 + 0.5 * tn) + sp * 0.2 * ATZ[i] * (0.4 + 0.6 * tn) * luz) * (1 - 0.8 * nb) + nb * (0.72 + 0.2 * tn + 0.25 * Nz) * luz;
+    if (pico > -0.14) v += (0.3 - v) * lim((pico + 0.14) * 7.5);                                          // el borde del recodo, sin dientes
+    const ex = x - bx0, ey = (y - by0) * 0.86, d2 = ex * ex + ey * ey, f1 = 1 / (1 + d2 * k1 * k1), f2 = 1 / (1 + d2 * k2 * k2), cx = (x - w / 2) * paso, cy = (y - h / 2) * paso, ori = (cx * cx + cy * cy) * 7.2e-7; v += (0.95 - v) * luz * (0.32 * f1 * f1 + 0.56 * f2 * f2); v *= 1 - 0.62 * (ori > 1 ? 1 : ori * ori * (3 - 2 * ori));
     const e = v >= 1 ? 1024 : v <= 0 ? 0 : (v * 1024) | 0; px[o] = (0xff000000 | (rB[e] << 16) | (rG[e] << 8) | rR[e]) >>> 0;
   } }
   vuelca(g, b, w, h, 0, 0, paso);
@@ -367,18 +412,16 @@ export function recorrido(vel, t0 = 0, t1 = 60) { const P = [0], h = 1 / 120; fo
 const CARGA = new Map(); function carga(tipo, n, semilla) { const c = `${tipo}-${n}-${semilla}`; if (!CARGA.has(c)) { const r = azar(semilla * 53 + n + tipo.length * 7); CARGA.set(c, Array.from({ length: n }, (_, i) => ({ a: r() * TAU, r: sqrt(r()) * 0.74, z: (i + r()) / n, q: r() - 0.5, s: r(), f: r() * TAU, g: (r() - 0.5) * 2 }))); } return CARGA.get(c); }
 let SOMB; const sombrita = () => (SOMB ??= (() => { const l = k.lienzo(64), g = l.getContext("2d"), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(20,0,4,0.85)"); q.addColorStop(0.55, "rgba(20,0,4,0.5)"); q.addColorStop(1, "rgba(20,0,4,0)"); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return k.fijar(l); })());
 
-export function vaso(g, { t = 0, vel = 3.2, viaje = t * vel, globulos = 74, lleva = [], corriente = 0.82, color = "sangre", luz = 1, foco = [560, 900], curva = 1, velo = 0.3, semilla = 1 } = {}) {
-  const eje = ejeVaso(viaje, foco, curva); pintaPared(g, viaje, eje, luz, rampaVaso(color));
-  const en = (x, y, z) => { const c = eje(z); return [540 + ((c[0] + x) * FV) / z, 960 + ((c[1] + y) * FV) / z, FV / z]; }, L = 16, calida = color === "sangre" ? "255,120,58" : rgb(color, 0), b0 = en(0, 0, 8.5);
-  k.brillo(g, b0[0], b0[1], 1500, calida, 0.3 * luz);
-  const cosas = [], pon = (c, z, f) => { const giro = c.a + viaje * 0.035 + 0.25 * sin(t * 0.7 + c.f), rr = c.r + 0.04 * sin(t * 1.3 + c.f * 2), p = en(cos(giro) * rr, sin(giro) * rr, z), al = tramo(z, 0.42, 0.95) * (1 - 0.9 * niebla(z * 1.02)) * tramo(z, L, L * 0.8); if (al > 0.01 && p[0] > -400 && p[0] < 1480 && p[1] > -400 && p[1] < 2320) cosas.push({ z, dibuja: () => f(p[0], p[1], p[2], al) }); };
-  for (const c of carga("globulo", globulos, semilla)) { const z = ((((c.z * L - viaje * (1 - corriente + c.q * 0.34)) % L) + L) % L) + 0.3; pon(c, z, (x, y, e, al) => { const r = e * (0.165 + 0.035 * c.s); if (z < 6) { g.save(); g.globalAlpha *= 0.5 * al; g.drawImage(sombrita(), x - r * 1.35, y - r * 1.2, r * 3.2, r * 3.2); g.restore(); } globulo(g, x, y, r, c.f + t * (0.5 + c.s) * (c.g > 0 ? 1 : -1) + viaje * 0.1, c.a * 2 + t * c.g * 0.5, al); }); }
+export function vaso(g, { t = 0, vel = 3.2, viaje = t * vel, globulos = 92, lleva = [], corriente = 0.82, color = "sangre", luz = 1, foco = [560, 900], curva = 1, velo = 0.3, semilla = 1 } = {}) {
+  const eje = ejeVaso(viaje, foco, curva), en = (x, y, z) => { const c = eje(z); return [540 + ((c[0] + x) * FV) / z, 960 + ((c[1] + y) * FV) / z, FV / z]; }, L = 13, b0 = en(0, 0, 9); pintaPared(g, viaje, eje, luz, rampaVaso(color), b0);
+  const cosas = [], pon = (c, z, f) => { const giro = c.a + viaje * 0.035 + 0.25 * sin(t * 0.7 + c.f), rr = c.r + 0.04 * sin(t * 1.3 + c.f * 2), p = en(cos(giro) * rr, sin(giro) * rr, z), al = tramo(z, 0.5, 1.05) * (1 - 0.88 * niebla(z * 0.92)) * tramo(z, L, L * 0.8); if (al > 0.01 && p[0] > -400 && p[0] < 1480 && p[1] > -400 && p[1] < 2320) cosas.push({ z, dibuja: () => f(p[0], p[1], p[2], al) }); };
+  for (const c of carga("globulo", globulos, semilla)) { const z = ((((c.z * L - viaje * (1 - corriente + c.q * 0.34)) % L) + L) % L) + 0.3; pon(c, z, (x, y, e, al) => { const r = e * (0.165 + 0.035 * c.s); if (z < 4) { g.save(); g.globalAlpha *= 0.55 * al * (1 - z / 4); g.drawImage(sombrita(), x - r * 1.35, y - r * 1.2, r * 3.2, r * 3.2); g.restore(); } globulo(g, x, y, r, c.f + t * (0.6 + 1.1 * c.s) * (c.g > 0 ? 1 : -1) + viaje * 0.1, c.a * 2, al); }); }
   // lo que va montado en la corriente corre con nosotros: no se queda atrás
-  for (const { tipo, cuantos = 12, tam = 1, al: aq = 1, cerca = 1.7, lejos = 9 } of lleva) for (const c of carga(tipo, cuantos, semilla + 3)) { const z = cerca + (lejos - cerca) * Math.pow(c.z, 1.5) + 0.35 * sin(t * (0.6 + c.s * 0.5) + c.f); pon(c, z, (x, y, e, al) => { const r = e * tam * (0.13 + 0.08 * c.s), A = al * aq; if (tipo === "grasa") { k.brillo(g, x, y, r * 4.4, "255,170,40", 0.34 * A); const q = 0.07 * sin(t * 7 + c.f); bola(g, x, y, r, "grasa", A, 1 + q, 1 - q, c.f + t * 0.4); } else if (tipo === "burbuja") burbuja(g, x, y, r, { al: A }); else if (tipo === "oxigeno") oxigeno(g, { x, y, r: r * 0.62, ang: c.f + t * c.g, al: A }); }); }
+  for (const { tipo, cuantos = 12, tam = 1, al: aq = 1, cerca = 1.7, lejos = 9 } of lleva) for (const c of carga(tipo, cuantos, semilla + 3)) { const z = cerca + (lejos - cerca) * Math.pow(c.z, 1.5) + 0.35 * sin(t * (0.6 + c.s * 0.5) + c.f); pon(c, z, (x, y, e, al) => { const r = e * tam * (0.13 + 0.08 * c.s), A = al * aq; if (tipo === "grasa") { resplandor(g, x, y, r * 2.5, 0.85 * A, "255,160,30"); const q = 0.07 * sin(t * 7 + c.f); bola(g, x, y, r, "grasa", A, 1 + q, 1 - q, c.f + t * 0.4); } else if (tipo === "burbuja") burbuja(g, x, y, r, { al: A }); else if (tipo === "oxigeno") oxigeno(g, { x, y, r: r * 0.62, ang: c.f + t * c.g, al: A }); }); }
   // motas que pasan volando con la pared: dan la velocidad
-  for (const c of carga("mota", 46, semilla)) { const z = ((((c.z * L - viaje) % L) + L) % L) + 0.25; pon({ ...c, r: 0.3 + c.r * 0.85 }, z, (x, y, e, al) => k.brillo(g, x, y, e * (0.03 + 0.05 * c.s), "255,150,120", 0.5 * al)); }
+  for (const c of carga("mota", 46, semilla)) { const z = ((((c.z * L - viaje) % L) + L) % L) + 0.25; pon({ ...c, r: 0.3 + c.r * 0.85 }, z, (x, y, e, al) => resplandor(g, x, y, e * (0.03 + 0.05 * c.s), 0.8 * al, "255,150,120")); }
   k.deLejosACerca(cosas);
-  const q = g.createRadialGradient(540, 960, 560, 540, 960, 1180); q.addColorStop(0, "rgba(16,1,6,0)"); q.addColorStop(1, "rgba(16,1,6,0.62)"); g.fillStyle = q; g.fillRect(0, 0, 1080, 1920); if (velo) { const v = g.createLinearGradient(0, 100, 0, 640); v.addColorStop(0, `rgba(20,2,8,${velo * 1.2})`); v.addColorStop(0.6, `rgba(20,2,8,${velo})`); v.addColorStop(1, "rgba(20,2,8,0)"); g.fillStyle = v; g.fillRect(0, 0, 1080, 640); }
+  if (velo) { const v = g.createLinearGradient(0, 100, 0, 640); v.addColorStop(0, `rgba(20,2,8,${velo * 1.2})`); v.addColorStop(0.6, `rgba(20,2,8,${velo})`); v.addColorStop(1, "rgba(20,2,8,0)"); g.fillStyle = v; g.fillRect(0, 0, 1080, 640); }
   return { boca: [b0[0], b0[1]], en };
 }
 
@@ -402,18 +445,20 @@ const GAS = {}; const gas = (oro) => { const n = Math.round(lim(oro) * 12); retu
 const aLaVista = (g) => { const m = g.getTransform(), D = m.a * m.d - m.b * m.c || 1, W = g.canvas.width, H = g.canvas.height, P = [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => [(m.d * (x - m.e) - m.c * (y - m.f)) / D, (m.a * (y - m.f) - m.b * (x - m.e)) / D]), X = P.map((p) => p[0]), Y = P.map((p) => p[1]); return [min(...X), min(...Y), max(...X), max(...Y)]; };
 let NQ = new Float32Array(0), NA = new Float32Array(0);
 // Pinta los copos [{ x, y, r, rl (largo, en la dirección d), d, giro, o (opacidad), q (claridad), v }], de atrás adelante.
-function pintaCopos(g, L, { oro = 1, al = 1, detalle = 150000 } = {}) {
+function pintaCopos(g, L, { oro = 1, al = 1, claro = 0, detalle = 150000 } = {}) {
   const V = aLaVista(g); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; L = L.filter((c) => { const m = max(c.r, c.rl ?? c.r); return c.o > 0.004 && c.x + m > V[0] && c.x - m < V[2] && c.y + m > V[1] && c.y - m < V[3]; }); if (!L.length) return;
   for (const c of L) { const m = max(c.r, c.rl ?? c.r); x0 = min(x0, c.x - m); y0 = min(y0, c.y - m); x1 = max(x1, c.x + m); y1 = max(y1, c.y + m); } x0 = max(x0, V[0]); y0 = max(y0, V[1]); x1 = min(x1, V[2]); y1 = min(y1, V[3]);
   const paso = max(2 / escala(g), sqrt(((x1 - x0) * (y1 - y0)) / detalle)), w = Math.ceil((x1 - x0) / paso) + 1, h = Math.ceil((y1 - y0) / paso) + 1, n = w * h, K = copos(), T = gas(oro); if (NQ.length < n) { NQ = new Float32Array(n); NA = new Float32Array(n); } const Q = NQ, A = NA; Q.fill(0, 0, n); A.fill(0, 0, n);
   for (const c of L) {
     const k0 = K[c.v % 7], d = c.d ?? 0, rl = (c.rl ?? c.r) / paso, rw = c.r / paso, cD = cos(d), sD = sin(d), cR = cos(c.giro || 0), sR = sin(c.giro || 0), cx = (c.x - x0) / paso, cy = (c.y - y0) / paso, hx = hypot(rl * cD, rw * sD), hy = hypot(rl * sD, rw * cD), i0 = max(0, floor(cx - hx)), i1 = min(w - 1, Math.ceil(cx + hx)), j0 = max(0, floor(cy - hy)), j1 = min(h - 1, Math.ceil(cy + hy)), C2 = CT / 2;
-    const m00 = ((cD / rl) * cR - (sD / rw) * sR) * C2, m01 = ((sD / rl) * cR + (cD / rw) * sR) * C2, m10 = (-(cD / rl) * sR - (sD / rw) * cR) * C2, m11 = (-(sD / rl) * sR + (cD / rw) * cR) * C2, le = -0.58 * cD - 0.66 * sD, lf = 0.58 * sD - 0.66 * cD, lx = (le * cR + lf * sR) * 0.4, ly = (-le * sR + lf * cR) * 0.4, lz = 0.48 * 0.4, o = c.o, q0 = c.q ?? 0.56;
+    const m00 = ((cD / rl) * cR - (sD / rw) * sR) * C2, m01 = ((sD / rl) * cR + (cD / rw) * sR) * C2, m10 = (-(cD / rl) * sR - (sD / rw) * cR) * C2, m11 = (-(sD / rl) * sR + (cD / rw) * cR) * C2, le = -0.58 * cD - 0.66 * sD, lf = 0.58 * sD - 0.66 * cD, lx = (le * cR + lf * sR) * 0.4, ly = (-le * sR + lf * cR) * 0.4, lz = 0.48 * 0.4, o = c.o, q0 = c.q ?? 0.56, fino = max(rl, rw) * 2 > CT * 1.15;
     for (let j = j0; j <= j1; j++) { const dy = j + 0.5 - cy; let dx = i0 + 0.5 - cx, kx = m00 * dx + m01 * dy + C2, ky = m10 * dx + m11 * dy + C2, p = j * w + i0; for (let i = i0; i <= i1; i++, p++, kx += m00, ky += m10) {
-      if (kx < 0 || ky < 0 || kx >= CT || ky >= CT) continue; const n4 = ((ky | 0) * CT + (kx | 0)) << 2, e = k0[n4 + 3]; if (e < 0.004) continue; const a = e * o, q = q0 + k0[n4] * lx + k0[n4 + 1] * ly + k0[n4 + 2] * lz + 0.07 * (1 - e); Q[p] += (q - Q[p]) * a; A[p] += (1 - A[p]) * a;
+      if (kx < 1 || ky < 1 || kx >= CT - 1 || ky >= CT - 1) continue; let n4 = ((ky | 0) * CT + (kx | 0)) << 2, e = k0[n4 + 3], q;
+      if (fino) { const X = kx - 0.5, Y = ky - 0.5, xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, a0 = (yi * CT + xi) << 2, a1 = a0 + 4, a2 = a0 + CT * 4, a3 = a2 + 4, w0 = (1 - fx) * (1 - fy), w1 = fx * (1 - fy), w2 = (1 - fx) * fy, w3 = fx * fy; e = k0[a0 + 3] * w0 + k0[a1 + 3] * w1 + k0[a2 + 3] * w2 + k0[a3 + 3] * w3; if (e < 0.004) continue; q = (k0[a0] * w0 + k0[a1] * w1 + k0[a2] * w2 + k0[a3] * w3) * lx + (k0[a0 + 1] * w0 + k0[a1 + 1] * w1 + k0[a2 + 1] * w2 + k0[a3 + 1] * w3) * ly + (k0[a0 + 2] * w0 + k0[a1 + 2] * w1 + k0[a2 + 2] * w2 + k0[a3 + 2] * w3) * lz; }
+      else { if (e < 0.004) continue; q = k0[n4] * lx + k0[n4 + 1] * ly + k0[n4 + 2] * lz; } q += q0 + 0.07 * (1 - e); const a = e * o; Q[p] += (q - Q[p]) * a; A[p] += (1 - A[p]) * a;
     } }
   }
-  const b = bufer(w, h), px = b.px, { R, G, B } = T; for (let j = 0; j < h; j++) for (let i = 0, p = j * w, o = j * b.w; i < w; i++, p++, o++) { const a = A[p]; if (a < 0.004) continue; let q = Q[p] / a; const tope = 0.6 + 0.42 * a; if (q > tope) q = tope; const e = q >= 1 ? 1024 : q <= 0 ? 0 : (q * 1024) | 0; px[o] = (((a * 255) << 24) | (B[e] << 16) | (G[e] << 8) | R[e]) >>> 0; }
+  const b = bufer(w, h), px = b.px, { R, G, B } = T; for (let j = 0; j < h; j++) for (let i = 0, p = j * w, o = j * b.w; i < w; i++, p++, o++) { const a = A[p]; if (a < 0.004) continue; let q = Q[p] / a; const tope = mez(0.38 + 0.24 * a + 0.4 * a * a * a, 0.62 + 0.4 * a, claro); if (q > tope) q = tope; const e = q >= 1 ? 1024 : q <= 0 ? 0 : (q * 1024) | 0; px[o] = (((a * 255) << 24) | (B[e] << 16) | (G[e] << 8) | R[e]) >>> 0; }
   g.save(); g.globalAlpha *= al; vuelca(g, b, w, h, x0, y0, paso); g.restore();
 }
 // Un resplandor de un color, sin centro blanco.
@@ -422,19 +467,89 @@ const RESP = {}; export function resplandor(g, x, y, r, al = 1, color = "255,150
 function chispa(g, x, y, r, al) { resplandor(g, x, y, r * 6, 0.8 * al, "255,196,70"); g.save(); g.globalAlpha *= al; g.fillStyle = "#FFEDB0"; g.beginPath(); g.arc(x, y, r, 0, 6.28); g.fill(); g.restore(); }
 
 // La bocanada. u: 0 nada · 0.45 ya llegó lejos · hasta 0.6 sigue saliendo · 1 se deshizo. Con u quieta en 0.5 no para de soplar.
-export function aliento(g, { x = 540, y = 960, dir = 0, u = 0.5, fuerza = 0.5, t = 0, oro = 1, largo, ancho = 1, sube = 1, halo = 1, al = 1, semilla = 1 } = {}) {
+export function aliento(g, { x = 540, y = 960, dir = 0, u = 0.5, fuerza = 0.5, t = 0, oro = 1, largo, ancho = 1, sube = 1, halo = 1, claro = 0, al = 1, semilla = 1 } = {}) {
   const F = lim(fuerza), L = largo ?? 260 + 1950 * F ** 1.3, w0 = (7 + 15 * F) * ancho, tg = (0.14 + 0.11 * F) * ancho, vida = 1.15 + 0.95 * F, cD = cos(dir), sD = sin(dir), fr = tramo(u, 0, 0.45) * 1.12, co = tramo(u, 0.6, 1) * 1.15 - 0.02, W = (s) => w0 + s * tg;
   // dónde va lo que salió hace a (0…1), a un lado l (−1…1)
   const en = (a, l, f) => { const s = L * (1 - Math.pow(1 - a, 1.75)), w = W(s), e = w * (l * 0.74 + 0.34 * tramo(a, 0.05, 0.5) * sin(s * 0.0042 - t * 2.1 + f)); return { s, w, x: x + cD * s - sD * e, y: y + sD * s + cD * e - sube * (0.1 * L * a * a * (1 - 0.55 * F)) }; };
   const vis = (a) => lim((fr - a) * 9) * lim((a - co) * 9) * lim(a * 40), n = Math.round(40 + 60 * F), C = []; if (u <= 0 || u >= 1) return { punta: [x, y] };
   if (halo) for (const a of [0.1, 0.3, 0.55]) { const p = en(a, 0, 0), v = vis(a) * halo * al * oro; resplandor(g, p.x, p.y, p.w * 3.4 + 60, 0.5 * v); }
   for (let i = 0; i < 16; i++) { const a = ((i + ((t / vida) * 32) % 1) / 16) * 0.4, p = en(a, 0, 0); C.push({ x: p.x, y: p.y, r: p.w * 1.05, rl: p.w * 1.1 + L * 0.06, d: dir, v: 6, o: vis(a) * 0.55 * (1 - a / 0.4) * mez(0.3, 1, oro), q: 0.74 - 0.4 * a, k: -0.2 }); }
-  for (const c of carga("copo", n, semilla)) { const a = (c.z + t / vida) % 1, v = vis(a); if (v <= 0) continue; const l = (c.r / 0.74) * (c.g > 0 ? 1 : -1), p = en(a, l, 0), es = 1 + 2.2 * (1 - a) ** 6, r = p.w * (0.66 + 0.42 * c.s) * (1 + 0.25 * exp(-(((a - fr + 0.1) / 0.09) ** 2)) * (fr < 1.1 ? 1 : 0)); C.push({ x: p.x, y: p.y, r, rl: r * es, d: dir, giro: c.f + l * (2.2 * a + t * 0.25) * 1.6, v: floor(c.s * 6), o: v * (0.74 - 0.24 * a) * (1 - tramo(a, 0.55, 1)) * mez(0.34, 1, oro), q: 0.45 + 0.1 * (1 - a) ** 2 - 0.06 * l + 0.07 * c.q - 0.03 * a + 0.1 * exp(-l * l * 5) * (1 - a), k: c.q }); }
-  C.sort((a, b) => a.k - b.k); pintaCopos(g, C, { oro, al });
+  for (const c of carga("copo", n, semilla)) { const a = (c.z + t / vida) % 1, v = vis(a); if (v <= 0) continue; const l = (c.r / 0.74) * (c.g > 0 ? 1 : -1), p = en(a, l, 0), es = 1 + 2.2 * (1 - a) ** 6, r = p.w * (0.66 + 0.42 * c.s) * (1 + 0.25 * exp(-(((a - fr + 0.1) / 0.09) ** 2)) * (fr < 1.1 ? 1 : 0)); C.push({ x: p.x, y: p.y, r, rl: r * es, d: dir, giro: c.f + l * (2.2 * a + t * 0.25) * 1.6, v: floor(c.s * 6), o: v * (0.74 - 0.24 * a) * (1 - tramo(a, 0.55, 1)) * mez(0.34, 1, oro), q: 0.45 + 0.1 * (1 - a) ** 2 - 0.085 * l * (0.66 * cD - 0.58 * sD) + 0.07 * c.q - 0.03 * a + 0.1 * exp(-l * l * 5) * (1 - a), k: c.q }); }
+  C.sort((a, b) => a.k - b.k); pintaCopos(g, C, { oro, al, claro });
   // las cintas de luz que corren por dentro: son las que dicen hacia dónde va
   g.save(); g.lineJoin = "round"; for (const c of carga("cinta", Math.round(4 + 6 * F), semilla + 2)) { const a0 = ((c.z + (t / vida) * 1.1) % 1.3) - 0.25, l0 = c.g * 0.8, N = 22, P = []; for (let i = 0; i <= N; i++) { const a = a0 + (i / N) * (0.3 + 0.16 * c.s); if (a < 0.005 || a > 0.97) continue; const p = en(a, l0 * tramo(a, 0, 0.4) + 0.42 * tramo(a, 0.02, 0.4) * sin(a * 9 + c.f - t * 1.5), 0), e = sin((i / N) * PI); P.push([p.x, p.y, (1 + p.w * 0.035) * e, vis(a) * (1 - tramo(a, 0.7, 0.95)) * e]); }
     for (let i = 1; i < P.length; i++) { const p = P[i - 1], q = P[i], v = (p[3] + q[3]) * 0.5 * al * oro; if (v < 0.02) continue; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.lineCap = "butt"; g.strokeStyle = `rgba(255,226,130,${0.16 * v})`; g.lineWidth = (p[2] + q[2]) * 2.4; g.stroke(); g.strokeStyle = `rgba(255,250,226,${0.8 * v})`; g.lineWidth = (p[2] + q[2]) * 0.5; g.stroke(); } } g.restore();
   // las chispas y las burbujitas que lleva dentro
   const m = Math.round((30 + 130 * F) * (0.25 + 0.75 * oro)); for (const c of carga("chispa", m, semilla + 1)) { const a = (c.z + (t / vida) * 1.25) % 1, v = vis(a) * (1 - tramo(a, 0.75, 1)) * al; if (v <= 0.02) continue; const p = en(a, c.g * 1.35 + 0.2 * sin(t * 4 + c.f), 0), br = 0.55 + 0.45 * sin(t * 9 * (0.5 + c.s) + c.f); if (c.s > 0.86) burbuja(g, p.x, p.y, (5 + p.w * 0.075) * (0.7 + c.q), { al: v }); else chispa(g, p.x, p.y, (1.3 + 2.6 * c.s * c.s + p.w * 0.006) * (0.7 + 0.5 * br), v * (0.4 + 0.6 * br)); }
   const f = en(min(1, fr), 0, 0); return { punta: [f.x, f.y], en: (a, l = 0) => { const p = en(a, l, 0); return [p.x, p.y, p.w]; } };
+}
+
+// Una nubecita suelta (un cubo que se hace nube, el resto de una bocanada). u: 0 recién hecha, apretada · 1 se abrió y ya no está.
+export function nube(g, { x = 540, y = 960, r = 130, u = 0.3, va = [0, -160], t = 0, oro = 1, claro = 0, chispas = 12, al = 1, semilla = 1 } = {}) {
+  if (u >= 1 || al <= 0) return; const e = 1 - (1 - u) ** 2, X = x + va[0] * e, Y = y + va[1] * e, C = [], o = (1 - tramo(u, 0.35, 1)) * al;
+  C.push({ x: X, y: Y, r: r * mez(0.95, 1.7, e), rl: r * mez(1.1, 2.1, e), v: 6, o: 0.7 * mez(0.3, 1, oro), q: 0.56, k: -1 }); for (const c of carga("nube", 9, semilla)) { const d = r * (c.r / 0.74) * mez(0.4, 1.15, e), a = c.a + t * 0.25 * c.g; C.push({ x: X + cos(a) * d * 1.2, y: Y + sin(a) * d * 0.75, r: r * (0.62 + 0.4 * c.s) * mez(0.85, 1.4, e), giro: c.f + t * 0.5 * c.g, v: floor(c.s * 6), o: 0.56 * mez(0.4, 1, oro), q: 0.5 + 0.06 * c.q - 0.06 * sin(a), k: c.q }); }
+  C.sort((a, b) => a.k - b.k); if (oro > 0.3) resplandor(g, X, Y, r * 2.6, 0.45 * o); pintaCopos(g, C, { oro, al: o, claro, detalle: 60000 });
+  for (const c of carga("chispa", chispas, semilla + 4)) { const d = r * (0.3 + 1.5 * c.s) * mez(0.5, 1.6, e), a = c.a + 0.4 * sin(t + c.f); chispa(g, X + cos(a) * d, Y + sin(a) * d * 0.8 - 30 * e, (1.5 + 2.5 * c.s) * (0.7 + 0.3 * sin(t * 8 + c.f)), min(1, o * 1.6) * oro * (1 - tramo(u, 0.7, 1))); }
+}
+// La nube que se viene encima y lo llena todo de oro. u: 0 un punto en (x, y) · 1 la pantalla entera, del oro de la gelatina.
+export function llenaDeOro(g, { x = 540, y = 960, u = 0.5, t = 0, al = 1, semilla = 1 } = {}) {
+  if (u <= 0) return; const C = [], V = aLaVista(g), D = hypot(V[2] - V[0], V[3] - V[1]); resplandor(g, x, y, D * mez(0.15, 1, u), 0.8 * al * min(1, u * 3));
+  for (const c of carga("frente", 46, semilla)) { const a = lim(u * 1.5 - c.z * 0.5), z = 1 - 0.86 * a, e = a <= 0 ? 0 : (1 / z - 1) / 6.14, d = (0.1 + 0.9 * c.r / 0.74) * D * 0.6 * e, an = c.a + 0.25 * sin(t * 0.8 + c.f); if (e <= 0.003) continue; C.push({ x: x + cos(an) * d, y: y + sin(an) * d, r: D * (0.03 + 0.3 * e) * (0.75 + 0.6 * c.s), giro: c.f + c.g * (1.4 * a + t * 0.2), v: floor(c.s * 6), o: mez(0.3, 0.58, lim(e * 5)) * lim(a * 8), q: 0.52 + 0.07 * c.q + 0.1 * (1 - c.r / 0.74), k: c.r * 2 + c.q }); }
+  C.sort((a, b) => b.k - a.k); const e0 = (1 / (1 - 0.86 * lim(u * 1.5 - 0.1)) - 1) / 6.14; C.unshift({ x, y, r: D * (0.05 + 0.5 * e0), v: 6, o: 0.8, q: 0.58 }); const v = tramo(u, 0.72, 1); if (v > 0) { g.save(); g.globalAlpha *= v * al; g.fillStyle = "#F6A61F"; g.fillRect(V[0], V[1], V[2] - V[0], V[3] - V[1]); g.restore(); } pintaCopos(g, C, { al });
+  for (const c of carga("chispa", 60, semilla + 2)) { const a = (c.z + t * 0.5) % 1, d = D * 0.7 * a * a * u; chispa(g, x + cos(c.a) * d, y + sin(c.a) * d, 2 + 7 * a * u, al * lim(a * 5) * (1 - a) * u); }
+}
+
+// ---------------------------------------------------------------- gotas, burbujas y el cambio de grasa a gas
+// La gota enorme: el mismo oro translúcido, pero líquido: se mece entera. punta: 0 redonda · 1 con pico arriba.
+export function gotaGrasa(g, { x = 540, y = 960, r = 260, t = 0, meneo = 1, punta = 0, luz = 1, halo = 1, al = 1, semilla = 1 } = {}) {
+  const fase = (semilla * 2.399) % TAU, c = formaGlobo({ x, y, r, lleno: 1, t: t * 1.5, luz, fase, gota: true, meneo: 1.6 * meneo, punta, inc: 0, amp: 0 }), E = escala(g), an = c.m * 2 + 8, paso = max(2 / E, an / 560), n = Math.ceil(an / paso), b = bufer(n, n), x0 = x - an / 2, y0 = y - an / 2; pintaGlobo(b, c, x0, y0, paso, n, n, true);
+  g.save(); g.globalAlpha *= al; if (halo) resplandor(g, x, y, r * 2.1, 0.6 * halo); g.save(); g.clip(c.camino); vuelca(g, b, n, n, x0, y0, paso); const z = azar(semilla * 7 + 2); for (let i = 0; i < 9; i++) { const f = z(), bx = (z() - 0.5) * 1.1, s = (0.02 + 0.05 * z() ** 2) * r, v = 0.1 + 0.08 * z(), q = (t * v + f) % 1, yy = sqrt(1 - bx * bx) * 0.8; burbuja(g, x + (bx + 0.03 * sin(t * 2.6 + i)) * r, y + mez(yy, -yy, q) * r, s, { al: min(1, q * 7, (1 - q) * 7), tono: "dentro" }); } g.restore();
+  g.lineWidth = max(1.5, r * 0.009); g.strokeStyle = "rgba(255,240,186,0.6)"; g.stroke(c.camino); g.restore(); return { radio: c.rr, contorno: c.camino };
+}
+// Una gotita de agua, limpia y azul. punta: 1 cayendo · 0 flotando.
+export function gotaAgua(g, { x = 540, y = 960, r = 26, punta = 1, t = 0, al = 1 } = {}) {
+  if (al <= 0) return; g.save(); g.globalAlpha *= al; resplandor(g, x, y, r * 4.2, 0.75, "90,180,255"); g.translate(x, y); const q = 0.06 * sin(t * 8); g.scale(1 + q, 1 - q); const h = r * (1 + 1.15 * punta), c = g.createRadialGradient(r * 0.25, r * 0.4, 0, 0, 0, r * 1.5); c.addColorStop(0, "#DDF3FF"); c.addColorStop(0.35, "#6CB8FF"); c.addColorStop(0.75, "#2C78E0"); c.addColorStop(1, "#1B4FA8");
+  g.beginPath(); g.moveTo(0, -h); g.bezierCurveTo(r * 0.3, -h * 0.72, r, -r * 0.55, r, 0); g.bezierCurveTo(r, r * 0.56, r * 0.56, r, 0, r); g.bezierCurveTo(-r * 0.56, r, -r, r * 0.56, -r, 0); g.bezierCurveTo(-r, -r * 0.55, -r * 0.3, -h * 0.72, 0, -h); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = r * 0.07; g.strokeStyle = "rgba(220,245,255,0.7)"; g.stroke();
+  g.fillStyle = "rgba(255,255,255,0.92)"; g.beginPath(); g.ellipse(-r * 0.4, -r * 0.3, r * 0.15, r * 0.3, 0.45, 0, 6.28); g.fill(); g.restore();
+}
+// Un montoncito de burbujas apretadas (colocadas una vez, empujándose).
+const MONTON = {}; function monton(n, semilla) { return (MONTON[`${n}-${semilla}`] ??= (() => { const z = azar(semilla * 19 + n), P = Array.from({ length: n }, (_, i) => ({ x: (z() - 0.5) * 2, y: (z() - 0.5) * 2, r: 0.5 + 0.9 * z() ** 2.2, f: z() * TAU, k: z() })); for (let v = 0; v < 140; v++) { for (const p of P) { p.x *= 0.975; p.y *= 0.975; } for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, d = hypot(dx, dy) || 1e-3, q = (a.r + b.r) * 0.9 - d; if (q > 0) { const w = (q / d) * 0.5; a.x -= dx * w; a.y -= dy * w; b.x += dx * w; b.y += dy * w; } } } const m = max(...P.map((p) => hypot(p.x, p.y) + p.r)); for (const p of P) { p.x /= m; p.y /= m; p.r /= m; } return P.sort((a, b) => a.k - b.k); })()); }
+// Burbujas sueltas: amontonadas en un círculo, o en fila por un camino [[x, y], …] (la fila ocupa de `desde` a `hasta`, 0…1).
+export function burbujas(g, { x = 540, y = 960, r = 200, n = 26, t = 0, camino, desde = 0, hasta = 1, ancho = 60, tam = 1, halo = 1, al = 1, semilla = 1 } = {}) {
+  const S = []; if (!camino) { if (halo) resplandor(g, x, y, r * 1.9, 0.55 * halo * al); for (const p of monton(n, semilla)) S.push([x + (p.x + 0.045 * sin(t * 2.1 + p.f)) * r, y + (p.y + 0.055 * sin(t * 1.7 + p.f * 2)) * r, p.r * r * tam * (1 + 0.05 * sin(t * 3 + p.f))]); }
+  else { const C = suaviza(camino, 12), L = [0]; for (let i = 1; i < C.length; i++) L.push(L[i - 1] + hypot(C[i].x - C[i - 1].x, C[i].y - C[i - 1].y)); const T = L[L.length - 1], en = (v) => { const s = v * T; let i = 1; while (i < L.length - 1 && L[i] < s) i++; const f = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), a = C[i - 1], b = C[i], l = L[i] - L[i - 1] || 1; return [mez(a.x, b.x, f), mez(a.y, b.y, f), -(b.y - a.y) / l, (b.x - a.x) / l]; };
+    for (const c of carga("fila", n, semilla)) { const v = desde + (hasta - desde) * c.z; if (v < 0 || v > 1) continue; const p = en(v), o = (c.g * 0.5 + 0.25 * sin(t * 2.3 + c.f)) * ancho, s = ancho * (0.12 + 0.3 * c.s * c.s) * tam * min(1, v * 14 + 0.2, (1 - v) * 14 + 0.2); S.push([p[0] + p[2] * o, p[1] + p[3] * o, s]); } if (halo) for (let i = 0; i < 6; i++) { const v = desde + ((hasta - desde) * (i + 0.5)) / 6; if (v > 0 && v < 1) { const p = en(v); resplandor(g, p[0], p[1], ancho * 2.4 + (T * abs(hasta - desde)) / 9, 0.28 * halo * al); } } }
+  for (const b of S) burbuja(g, b[0], b[1], b[2], { al }); return S;
+}
+// El géiser: sale de un punto, sube, se abre y llena la pantalla; unas suben y otras se vienen encima. u: hasta dónde llegó.
+export function geiser(g, { x = 540, y = 1150, u = 1, t = 0, n = 250, tam = 1, vapor = 1, halo = 1, al = 1, semilla = 1 } = {}) {
+  if (u <= 0) return; const S = [], vida = 2.6, fr = u * 1.15, alto = y + 320; if (halo) { resplandor(g, x, y - 260 * u, 760 * min(1, u * 1.6 + 0.2), 0.7 * halo * al); resplandor(g, x, y - 800 * u, 1300 * u, 0.6 * halo * al); }
+  if (vapor) { const C = []; for (const c of carga("vapor", 30, semilla)) { const a = (c.z + t / vida) % 1, v = lim((fr - a) * 7) * lim(a * 25) * (1 - tramo(a, 0.5, 1)); if (v > 0) C.push({ x: x + c.g * (20 + 420 * a) + 30 * a * sin(t * 1.6 + c.f), y: y - alto * (1 - (1 - a) ** 1.5), r: (40 + 330 * a) * (0.7 + 0.5 * c.s), d: PI / 2, rl: (40 + 330 * a) * (0.9 + 0.5 * c.s + (1 - a) ** 4), giro: c.f + c.g * (a * 2 + t * 0.3), v: floor(c.s * 6), o: 0.5 * v * vapor, q: 0.5 + 0.12 * (1 - a) + 0.05 * c.q, k: c.q }); } C.sort((a, b) => a.k - b.k); pintaCopos(g, C, { al, detalle: 90000 }); }
+  for (const c of carga("geiser", n, semilla)) { const a = (c.z + t / vida) % 1, v = lim((fr - a) * 8) * lim(a * 30) * lim((1 - a) * 6); if (v <= 0.02) continue; const R = (17 + 92 * c.s ** 2.2) * tam, me = 14 * sin(t * 2.2 + c.f);
+    if (c.q + 0.5 < 0.6) S.push([x + c.g * (34 + 650 * a ** 1.1) + me, y - alto * (0.72 + 0.5 * ((c.f * 7) % 1)) * (1 - (1 - a) ** 1.5), R * (0.2 + 0.8 * tramo(a, 0, 0.45)), v, a + c.s * 0.4]);
+    else { const d = 50 + 1300 * a ** 1.35; S.push([x + cos(c.a) * d * 0.72 + me, y + sin(c.a) * d * (sin(c.a) > 0 ? 0.8 : 1), R * (0.2 + 1.8 * a ** 1.3), v, a * 1.4 + c.s * 0.4]); } }
+  S.sort((a, b) => a[4] - b[4]); for (const b of S) burbuja(g, b[0], b[1], b[2], { al: b[3] * al });
+}
+// El fogonazo cálido. e: 0…1, crece de golpe y se va.
+export function fogonazo(g, { x = 540, y = 960, e = 0.3, r = 1500, al = 1 } = {}) {
+  if (e <= 0 || e >= 1) return; const f = min(1, e / 0.16) * (1 - tramo(e, 0.24, 0.9)), V = aLaVista(g), R = r * (0.4 + 0.6 * min(1, e / 0.3)), v = tramo(e, 0.25, 0.8), W = V[2] - V[0], H = V[3] - V[1];
+  g.save(); g.globalAlpha *= al; g.globalCompositeOperation = "screen"; const q = g.createRadialGradient(x, y, 0, x, y, R), c = (a, b, al2) => `rgba(${[0, 1, 2].map((i) => Math.round(mez(a[i], b[i], v))).join(",")},${al2 * f})`; q.addColorStop(0, c([255, 252, 236], [255, 196, 90], 1)); q.addColorStop(0.22, c([255, 236, 176], [255, 168, 50], 1)); q.addColorStop(0.55, c([255, 186, 70], [230, 110, 16], 0.85)); q.addColorStop(1, c([235, 120, 20], [150, 50, 0], 0.5)); g.fillStyle = q; g.fillRect(V[0], V[1], W, H);
+  const d = r * 0.8 * (1 - (1 - e) ** 2.4); for (const [w, a] of [[120, 0.1], [60, 0.16], [16, 0.5]]) { g.lineWidth = w * (1 - e); g.strokeStyle = `rgba(255,222,140,${a * (1 - e) * min(1, e * 8)})`; g.beginPath(); g.arc(x, y, d, 0, 6.28); g.stroke(); } g.restore();
+}
+// La corona de gotitas: lo que salta cuando algo de oro se va de golpe por un punto (*plop*). u: 0…1.
+export function corona(g, { x = 540, y = 1000, r = 330, n = 17, u = 0.3, al = 1, semilla = 1 } = {}) {
+  if (u <= 0 || u >= 1) return; const z = azar(semilla * 23 + n), e = 1 - (1 - u) ** 2.6; resplandor(g, x, y, r * 1.5, 0.9 * (1 - u) * al); g.save(); g.globalAlpha *= (1 - u) ** 1.5 * al; for (const [w, a] of [[34, 0.14], [18, 0.22], [5, 0.9]]) { g.lineWidth = w * (1 - u); g.strokeStyle = `rgba(255,212,110,${a})`; g.beginPath(); g.ellipse(x, y, r * 0.72 * e, r * 0.72 * e * 0.9, 0, 0, 6.28); g.stroke(); } g.restore();
+  for (let i = 0; i < n; i++) { const a = ((i + 0.7 * (z() - 0.5)) / n) * TAU - PI / 2, d = r * (0.72 + 0.55 * z()) * e, s = r * (0.03 + 0.055 * z()) * (1 - tramo(u, 0.55, 1)) * min(1, u * 9), vx = cos(a), vy = sin(a), es = 1 + 0.9 * (1 - u) ** 3; bola(g, x + vx * d, y + vy * d * 0.9 + r * 0.9 * u * u, s, "grasa", al, es, 1 / sqrt(es), a); }
+}
+// De grasa a gas. u lleva todo: 0–.46 llega el oxígeno y gira cada vez más rápido · .46 fogonazo · .5 cae UNA gotita de agua y se
+// va · .54–1 el géiser llena la pantalla. Cada parte se puede llevar aparte (0…1): junta, destello, agua, gas.
+export function transforma(g, { u = 0, t = 0, x = 540, y = 900, r = 240, pares = 9, junta = tramo(u, 0, 0.46), destello = lim((u - 0.44) / 0.2), agua = lim((u - 0.5) / 0.3), gas = lim((u - 0.54) / 0.46), aguaA = [770, 1390], burbujasN = 250, semilla = 1 } = {}) {
+  const j = junta, vivo = destello < 0.2, D = [], z = azar(semilla * 41 + pares), cerca = 1 - tramo(j, 0.8, 1);
+  if (gas > 0) geiser(g, { x, y: y + 120, u: gas, t, n: burbujasN, semilla });
+  if (vivo) { const tb = 1 + 0.014 * j * sin(t * 42), e = (1 - 0.22 * tramo(j, 0.75, 1)) * tb; D.push({ z: 0, dibuja: () => { resplandor(g, x, y, r * (2 + 1.6 * j * j), 0.35 + 0.65 * j * j); gotaGrasa(g, { x, y, r: r * e, t: t * (1 + j), meneo: 0.55 + 0.75 * j, luz: 1 + 0.5 * j * j, halo: 0, semilla }); } }); }
+  if (vivo && j > 0) for (let i = 0; i < pares; i++) { const k3 = i % 3, inc = [-0.42, 0.5, 1.35][k3], lle = tramo(j, 0.02 + 0.035 * i, 0.3 + 0.035 * i), R = mez(1350, r * (1.62 + 0.16 * k3), 1 - (1 - lle) ** 2) * (0.12 + 0.88 * cerca), a0 = ((floor(i / 3) + k3 / 3) / Math.ceil(pares / 3)) * TAU + z() * 0.3, an = (q) => a0 + (0.5 * q + 3.4 * q ** 3) * TAU + t * 0.5, P = (a) => { const X = cos(a) * R, Y = sin(a) * R * 0.34; return [x + X * cos(inc) - Y * sin(inc), y + X * sin(inc) + Y * cos(inc), sin(a)]; }, a = an(j), p = P(a), s = r * 0.185 * (1 + 0.28 * p[2]) * (0.6 + 0.4 * cerca), vel = lle * lim(j * j * 1.3);
+    D.push({ z: -p[2], dibuja: () => { if (vel > 0.05) { const A = [], B = [], lg = 1.35 * vel; for (let m = 0; m <= 12; m++) { const c = P(a - (m / 12) * lg), d = P(a - (m / 12) * lg - 0.02), l = hypot(c[0] - d[0], c[1] - d[1]) || 1, w = s * 1.15 * (1 - m / 12) ** 0.7; A.push([c[0] - ((c[1] - d[1]) / l) * w, c[1] + ((c[0] - d[0]) / l) * w]); B.unshift([c[0] + ((c[1] - d[1]) / l) * w, c[1] - ((c[0] - d[0]) / l) * w]); } const e = P(a - lg), q = g.createLinearGradient(p[0], p[1], e[0], e[1]); q.addColorStop(0, `rgba(120,222,255,${0.75 * lim(vel * 1.6)})`); q.addColorStop(1, "rgba(60,170,240,0)"); g.fillStyle = q; g.beginPath(); for (const c of [...A, ...B]) g.lineTo(c[0], c[1]); g.closePath(); g.fill(); } oxigeno(g, { x: p[0], y: p[1], r: s, ang: a * 1.7 + i, al: min(1, lle * 9) }); } }); }
+  k.deLejosACerca(D); fogonazo(g, { x, y, e: destello });
+  let gota; if (agua > 0) { const c = min(1, agua / 0.62), q = c * c, f = tramo(agua, 0.55, 1); gota = [mez(x, aguaA[0], 0.25 * q + 0.75 * f), mez(y + r * 0.25, aguaA[1], min(1, q * 0.9 + 0.1 * f)) + 12 * f * sin(t * 2.4)]; gotaAgua(g, { x: gota[0], y: gota[1], r: 30 * min(1, agua * 7), punta: lim(c * 1.4 - 0.2) * (1 - f), t }); }
+  return { agua: gota };
 }

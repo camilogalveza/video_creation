@@ -90,17 +90,25 @@ export const CARAS = {
   neutral: cara({}),
   feliz: cara({ sube: 0.8, bajo: [0.3, 0.3], boca: 1.15, cejas: [0.35, 0.15], sesgo: 0.2 }),
   sonrisaGrande: cara({ sube: 1, abre: 0.75, bajo: [0.5, 0.5], boca: 1.3, cejas: [0.5, 0.5], rubor: 0.55 }),
-  sorpresa: cara({ ojos: [1.32, 1.32], bajo: [0, 0], pupila: 0.72, cejas: [1.5, 1.5], arco: [0.9, 0.9], boca: 0.95, sube: -0.1, abre: 0.72, redonda: 0.85 }),
+  sorpresa: cara({ ojos: [1.34, 1.34], bajo: [0, 0], pupila: 0.7, cejas: [1.6, 1.6], frunce: [-0.7, -0.7], arco: [0.5, 0.5], boca: 0.95, sube: -0.1, abre: 0.72, redonda: 0.85 }),
   preocupado: cara({ ojos: [1.05, 1.05], bajo: [0.1, 0.1], cejas: [0.55, 0.55], frunce: [-1.25, -1.25], arco: [-0.3, -0.3], boca: 0.86, sube: -0.62, mira: [0.15, 0.3], rubor: 0.25 }),
   sopla: cara({ ojos: [0.82, 0.82], bajo: [0.5, 0.5], cejas: [0.75, 0.75], frunce: [-0.25, -0.25], boca: 0.66, sube: 0, abre: 0.3, redonda: 1, infla: 1, rubor: 0.85 }),
+  // resopla: los cachetes a reventar y la boca en «o»
+  resopla: cara({ ojos: [1.08, 1.08], bajo: [0.3, 0.3], cejas: [1.05, 1.05], frunce: [-0.55, -0.55], arco: [0.2, 0.2], boca: 0.84, sube: 0, abre: 0.46, redonda: 1, infla: 1.45, rubor: 1 }),
   jadea: cara({ ojos: [0.72, 0.72], bajo: [0.25, 0.25], cejas: [0.35, 0.35], frunce: [-0.95, -0.95], boca: 1.12, sube: 0.1, abre: 0.78, redonda: 0.3, lengua: 2, rubor: 0.95 }),
   mareado: cara({ ojos: [1.15, 1.02], bajo: [0, 0.1], cejas: [0.9, 0.2], frunce: [-0.9, -0.5], boca: 1.05, sube: -0.15, ondula: 1, rubor: 0.55, espiral: 1 }),
   alivio: cara({ ojos: [0, 0], bajo: [0.05, 0.05], cejas: [0.75, 0.75], frunce: [-0.45, -0.45], boca: 1.05, sube: 0.75, rubor: 0.55 }),
   esfuerzo: cara({ ojos: [0.55, 0.42], bajo: [0.85, 0.9], cejas: [-0.55, -0.75], frunce: [1.25, 1.25], boca: 1.2, sube: -0.12, abre: 0.5, juntos: 1, rubor: 0.95 }),
+  serio: cara({ ojos: [0.84, 0.84], bajo: [0.2, 0.2], cejas: [-0.25, -0.25], frunce: [0.45, 0.45], boca: 0.95, sube: -0.3, rubor: 0.45 }),
+  muerde: cara({ ojos: [0.95, 0.95], bajo: [0.35, 0.35], cejas: [0.5, 0.5], boca: 1, sube: 0.2, abre: 0.8, redonda: 0.35, mira: [0.3, 0.5] }),
+  mastica: cara({ ojos: [0.8, 0.8], bajo: [0.5, 0.5], cejas: [0.3, 0.3], boca: 0.8, sube: 0.35, infla: 0.85, sesgo: 0.5, rubor: 0.55 }),
   picaro: cara({ ojos: [0.78, 0.9], bajo: [0.5, 0.35], cejas: [-0.25, 1.15], frunce: [0.35, -0.1], arco: [0, 0.7], boca: 1.1, sube: 0.5, sesgo: -0.95, mira: [0.55, 0], rubor: 0.45 }),
 };
 const mezTodo = (a, b, u) => (typeof a === "number" ? mez(a, b ?? a, u) : Array.isArray(a) ? a.map((v, i) => mezTodo(v, b?.[i] ?? v, u)) : a && typeof a === "object" ? Object.fromEntries(Object.keys({ ...a, ...b }).map((q) => [q, a[q] === undefined ? b[q] : b?.[q] === undefined ? a[q] : mezTodo(a[q], b[q], u)])) : u < 0.5 ? a : b);
 export const mezCara = (a, b, u) => mezTodo(a, b, u);
+// Resopla como una locomotora: u de 0 a 1 es una bocanada (coge aire por la boca, infla los cachetes y suelta).
+const COGE = cara({ ojos: [1.15, 1.15], bajo: [0.1, 0.1], cejas: [1.2, 1.2], frunce: [-0.5, -0.5], boca: 0.9, sube: 0, abre: 0.62, redonda: 0.75, infla: -0.25, rubor: 0.9 }), SUELTA = cara({ ojos: [0.72, 0.72], bajo: [0.6, 0.6], cejas: [0.2, 0.2], frunce: [0.35, 0.35], boca: 0.66, sube: 0, abre: 0.34, redonda: 1, infla: 1.1, rubor: 1 });
+export function resopla(u) { const v = ((u % 1) + 1) % 1, a = k.suave; return v < 0.3 ? mezTodo(SUELTA, COGE, a(v / 0.3)) : v < 0.5 ? mezTodo(COGE, CARAS.resopla, a((v - 0.3) / 0.2)) : mezTodo(CARAS.resopla, SUELTA, a(k.tramo(v, 0.5, 0.9))); }
 
 // ---------------------------------------------------------------- looks
 export const LOOKS = {
@@ -200,7 +208,7 @@ function boca(g, P, f, look) {
   toque(g, ...q(-w * 0.16, yb + 3.2 * vol, 6), w * 0.42, 2.2 * vol, "#FFE6D8", 0.75);
   if (r > 0.6) for (const x of [-0.75, -0.3, 0.3, 0.75]) { pincelada(g, [q(x * w * 1.15, yt - 2), q(x * w * 1.6, yt - 7)], 1.3, A(Sp, 0.5 * r * Math.max(0, 1 - 1.6 * f.abre))); pincelada(g, [q(x * w * 1.1, yb + 2), q(x * w * 1.5, yb + 8)], 1.3, A(Sp, 0.45 * r * Math.max(0, 1 - 1.6 * f.abre))); }
   g.save(); g.clip(hueco);
-  const fuera = Math.max(0, f.lengua - 1), [tx, ty] = q(0, yb + h * 0.06); g.fillStyle = "#E36B66"; g.beginPath(); g.ellipse(tx, ty, w * 0.62, h * 0.42, 0, 0, 6.2832); g.fill(); toque(g, tx - 3, ty - h * 0.2, w * 0.4, h * 0.16, "#FFC1B4", 0.7);
+  const fuera = Math.max(0, f.lengua - 1), [tx, ty] = q(0, yb + h * 0.06), asoma = 1 - r * Math.max(0, Math.min(1, f.infla * 1.5)); g.fillStyle = A("#E36B66", asoma); g.beginPath(); g.ellipse(tx, ty, w * 0.62, h * 0.42, 0, 0, 6.2832); g.fill(); toque(g, tx - 3, ty - h * 0.2, w * 0.4, h * 0.16, "#FFC1B4", 0.7 * asoma);
   const dh = mez(Math.min(12.5, 4 + h * 0.3), h + 9, f.juntos), D = camino([[...q(-w * 0.98, yL - 3), 0.6], q(0, yt - 6), [...q(w * 0.98, yR - 3), 0.6], q(w * 0.6, mez(yR, yt, 0.8) + dh * 0.86), q(0, yt + dh), q(-w * 0.6, mez(yL, yt, 0.8) + dh * 0.86)]), ad = Math.max(0, 1 - 1.7 * Math.max(0, r - 0.25)), gA = g.globalAlpha;
   g.globalAlpha = gA * ad; g.fillStyle = "#FFFDF7"; g.fill(D); if (f.juntos > 0.4) g.fill(hueco);
   g.save(); g.clip(f.juntos > 0.4 ? hueco : D); g.strokeStyle = "rgba(130,95,90,0.4)"; g.lineWidth = 0.9; for (const x of [-0.66, -0.42, -0.2, 0, 0.2, 0.42, 0.66]) { const a = q(x * w, yt - 8), c = q(x * w * 0.97, yt + dh + 3); g.beginPath(); g.moveTo(...a); g.lineTo(...c); g.stroke(); }
@@ -333,6 +341,8 @@ const PELOS = {
       g.save(); g.clip(masa); g.lineCap = "round";
       const rizo = (x, y, R, a) => { const gr = g.createRadialGradient(x - R * 0.35, y - R * 0.4, R * 0.1, x, y, R); gr.addColorStop(0, tono(M, L, 0.62)); gr.addColorStop(0.5, tono(M, L, 0.14)); gr.addColorStop(1, S); g.fillStyle = gr; g.beginPath(); g.arc(x, y, R, 0, 6.2832); g.fill(); g.strokeStyle = A(S, 0.6); g.lineWidth = R * 0.17; g.beginPath(); g.arc(x + R * 0.06, y + R * 0.1, R * 0.42, a, a + 4.4); g.stroke(); g.strokeStyle = A(L, 0.5); g.lineWidth = R * 0.12; g.beginPath(); g.arc(x, y, R * 0.7, 3, 4.9); g.stroke(); };
       for (let i = 0; i < 46; i++) { const fx = ((i * 0.618) % 1) * 2 - 1, [X, Y] = o(fx * 92, mez(-84, -160 + 36 * fx * fx, r())); rizo(X, Y, 8 + r() * 4, r() * 6.28); }
+      for (const [x, y, R] of bolas.slice(0, 13)) rizo(x, y, R * 0.98, r() * 6.28);
+      for (let i = 0; i < 15; i++) { const fx = i / 7 - 1, [X, Y] = o(fx * 80 + r() * 5 - 2.5, -135 + 30 * fx * fx + r() * 6 - 3); rizo(X, Y, 10 + r() * 3, r() * 6.28); }
       for (let i = 0; i < 88; i++) { const fx = ((i * 0.618) % 1) * 2 - 1, fy = Math.pow(1 - i / 88, 0.9), [X, Y] = q(fx * 84 + r() * 6 - 3, mez(-79 + 11 * fx * fx, -144 + 26 * fx * fx, fy) + r() * 6 - 3, 72 * (1 - fy) * (1 - fx * fx * 0.6)); rizo(X, Y, 6.4 + r() * 4.2, r() * 6.28); }
       g.globalCompositeOperation = "screen"; toque(g, ...q(-30, -124, 30), 62, 20, L, 0.5, -0.2); g.restore();
       contraluz(g, masa, 0.6, 1.1, camino([[20, -185, 1], [150, -185, 1], [150, -60, 1], [86, -60, 1], [86, -90, 1], [60, -120, 1], [20, -140, 1]]));
@@ -361,6 +371,14 @@ function cuello(g, look, ch = 0, jaw = 0) {
   pinta(g, cu, look.piel, { hondo: 20, contra: 0.7, claro: 0.2, caja: [-60, 40, 60, 176] }); if (SIL) return;
   g.save(); g.clip(cu); toque(g, 8 + ch, 112 + jaw, 78, 48, S, 0.95); toque(g, 8 + ch, 106 + jaw, 62, 30, tono(S, "#2A0E08", 0.5), 0.75);
   toque(g, -30, 150, 12, 26, L, 0.16, -0.5); toque(g, 24, 152, 7, 24, S, 0.35, 0.5); toque(g, 0, 166, 9, 12, S, 0.3); g.restore();
+}
+
+// Una gota de sudor: (x, y), su centro; r, su tamaño; estira: más larga al caer.
+export function gota(g, x, y, r, al = 1, estira = 1) {
+  if (r < 0.3 || al <= 0) return; g.save(); g.translate(x, y); g.globalAlpha *= al;
+  const z = (q) => q.map(([a, b, c]) => [a * r, b * r * estira, c]), p = camino(z([[0, -1.9, 0.9], [0.34, -1], [0.84, -0.12], [0.86, 0.5], [0.4, 1.02], [-0.4, 1.02], [-0.86, 0.5], [-0.84, -0.12], [-0.34, -1]]));
+  toque(g, r * 0.5, r * 0.7, r * 1.25, r * 1.5, "#3A1710", 0.42); const b = g.createLinearGradient(-r * 0.6, -r * 1.6, r * 0.5, r); b.addColorStop(0, "#F2FCFF"); b.addColorStop(0.45, "#A8DDF5"); b.addColorStop(1, "#4FA3D1"); g.fillStyle = b; g.fill(p);
+  g.save(); g.clip(p); toque(g, r * 0.25, r * 0.62, r * 0.7, r * 0.5, "#E9FBFF", 0.85); filo(g, p, "#2B77A6", 0.5, r * 0.5, -0.7, -0.4); g.restore(); pincelada(g, [[-0.3 * r, -0.95 * r], [-0.52 * r, -0.2 * r], [-0.42 * r, 0.3 * r]], r * 0.3, "rgba(255,255,255,0.95)", 12); g.restore();
 }
 
 // La cabeza entera, en sus coordenadas. Devuelve dónde quedan la boca, la nariz y los ojos.
@@ -394,10 +412,12 @@ function testa(g, f, look) {
   pelo.lados(g, G, look); oreja(g, -lado, G, look, cerca);
   ceja(g, P, -1, f, look); ceja(g, P, 1, f, look);
   pelo.arriba(g, G, look);
+  if (f.gota != null) { const u = f.gota, s = gx > 0.2 ? -1 : 1, v = k.tramo(u, 0.12, 1), y = mez(-58, 66, v * v * 0.55 + v * 0.45), [X, Y] = P(s * (y < 0 ? 77 : mez(77, 66, y / 66)), y, 4); gota(g, X, Y, 9.5 * redondea(Math.min(1, u / 0.14)), Math.min(1, (1 - u) / 0.1), 1 + 0.35 * v * (1 - v) * 4); }
   return puntos;
 }
 
 // ---------------------------------------------------------------- el cuerpo: huesos con carne
+const fuera = (g, f) => { const [x0, y0, x1, y1] = f.getBounds(), T = g.getTransform(), X = [], Y = []; for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { X.push(T.a * x + T.c * y + T.e); Y.push(T.b * x + T.d * y + T.f); } return Math.max(...X) < -20 || Math.max(...Y) < -20 || Math.min(...X) > g.canvas.width + 20 || Math.min(...Y) > g.canvas.height + 20; };
 // Un marco pegado a un hueso que va de a hacia b: f(x, y) → punto; y, a lo largo; x, hacia fuera (v = ±1 dice qué lado es «fuera»).
 const marco = (a, b, v = 1) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l; return Object.assign((x, y, r) => [a[0] + ux * y + uy * x * v, a[1] + uy * y - ux * x * v, r || 0], { l }); };
 // Un miembro de dos huesos, A → B → C, de un solo contorno: perfiles [[u, fuera, dentro], …] (medio grueso a cada lado). Por
@@ -436,10 +456,10 @@ function dedo(g, pts, W, piel, { ini = 0, fin = 0.9, u = 0.76, lado = 0, suelto 
     if (!suelto) { pinta1 = g.createLinearGradient(...x0, ...x1); pinta1.addColorStop(0, A(col, 0)); pinta1.addColorStop(1, col); }
     pincelada(g, [...pts.slice(0, -1), [c[0] - d[0] * m, c[1] - d[1] * m]].map(([x, y]) => [x + hx * o, y + hy * o]), (v) => Math.max(0, W(v) - 2 * m), pinta1, 22);
   }
-  if (u) { const an = Math.atan2(d[0], d[1]), x = mez(b[0], c[0], u) + lado * w * 0.1, y = mez(b[1], c[1], u); una(g, x + 0.3, y + 0.9, w * 0.29, w * 0.35, an, 0.25); una(g, x, y, w * 0.265, w * 0.33, an, 0.6); }
+  if (u) { const an = Math.atan2(d[0], d[1]), q = w * 0.33 + 2.4, x = c[0] - d[0] * q + lado * w * 0.1, y = c[1] - d[1] * q; una(g, x + 0.3, y + 0.8, w * 0.285, w * 0.34, an, 0.22); una(g, x, y, w * 0.26, w * 0.32, an, 0.55); }
 }
 const nudillos = (g, N, piel) => { for (const [x, y] of N) toque(g, x - 1, y - 3, 9, 8, piel[0], 0.42); };
-const pulgarW = (w) => (u) => w * (u < 0.35 ? 0.86 + 0.14 * redondea(u / 0.35) : u < 0.62 ? 1 - 0.07 * Math.sin((Math.PI / 2) * (u - 0.35) / 0.27) : u < 0.76 ? 0.93 + 0.05 * Math.sin((Math.PI / 2) * (u - 0.62) / 0.14) : Math.sqrt(Math.max(0, 1 - ((u - 0.76) / 0.24) ** 2)) * 0.98 + 0.001);
+const pulgarW = (w) => (u) => w * (u < 0.35 ? 0.5 + 0.5 * redondea(u / 0.35) : u < 0.62 ? 1 - 0.07 * Math.sin((Math.PI / 2) * (u - 0.35) / 0.27) : u < 0.76 ? 0.93 + 0.05 * Math.sin((Math.PI / 2) * (u - 0.62) / 0.14) : Math.sqrt(Math.max(0, 1 - ((u - 0.76) / 0.24) ** 2)) * 0.98 + 0.001);
 const pulgar = (g, pts, w, piel, lado) => { if (SIL) pincelada(g, pts, pulgarW(w), g.fillStyle, 30); else dedo(g, pts, pulgarW(w), piel, { ini: 0.25, fin: 1.15, u: 0.68, lado }); };
 const PALMA = [[-13, -30], [-18.5, -12], [-21, 6], [-30, 28], [-35, 50], [-29, 64], [0, 71], [26, 65], [34, 50], [30, 28], [21, 6], [18.5, -12], [13, -30]];
 const forma1 = (D) => D.map(([w, ...p]) => pincelada(null, p, dedoW(w), null, 26)), yema = (w) => (u) => w * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 4)), 0.5) * (1 + 0.04 * Math.sin(u * 3.1));
@@ -451,43 +471,49 @@ const MANOS = {
   apoyada: () => plana([[18, [-24, 44], [-28, 67], [-23, 86]], [20, [-7, 48], [-9, 77], [-4, 97]], [21, [10, 50], [11, 81], [15, 102]], [20, [26, 46], [30, 74], [32, 93]]], [[-25, 55], [-7, 61], [10, 62], [26, 56]], [[6, 4], [32, 22], [49, 40], [56, 60]]),
   // el puño por el lado de la palma: los dedos cierran por delante de lo que agarra; la barra, a lo largo de x
   puno: () => {
-    const D = [[18.5, [-27, 72], [-29, 54], [-26, 34]], [20, [-9, 78], [-10.5, 56], [-9, 30]], [20.5, [10, 79], [9.5, 56], [10, 29]], [19.5, [28, 74], [29, 55], [27, 34]]], P = [[16, 2], [38, 17], [35, 40], [8, 48]], F = D.map(([w, ...p]) => pincelada(null, p, yema(w), null, 26));
+    const D = [[18.5, [-27, 72], [-29, 54], [-26, 34]], [20, [-9, 78], [-10.5, 56], [-9, 30]], [20.5, [10, 79], [9.5, 56], [10, 29]], [19.5, [28, 74], [29, 55], [27, 34]]], P = [[2, 4], [34, 15], [36, 39], [8, 48]], F = D.map(([w, ...p]) => pincelada(null, p, yema(w), null, 26));
     return { largo: 54, base: une(camino([[-13, -30], [-18.5, -12], [-24, 6], [-37, 25], [-40, 52], [-34, 72], [0, 79], [35, 73], [40, 51], [36, 25], [24, 6], [18.5, -12], [13, -30]]), ...F, pincelada(null, P, pulgarW(24), null, 30)), encima(g, piel) {
       F.forEach((f, i) => { if (SIL) { g.fill(f); return; } const [w, a, b, [x, y]] = D[i]; g.fillStyle = tono(piel[1], piel[2], 0.72); g.fill(f); dedo(g, [a, b, [x, y]], yema(w), piel, { suelto: true, u: 0 }); pincelada(g, [[x - w * 0.34, 61], [x, 63], [x + w * 0.34, 61]], 2.2, A(piel[2], 0.35)); una(g, x, y + 5, w * 0.25, w * 0.27, 0, 0.5); });
       if (!SIL) toque(g, 24, 50, 22, 12, piel[2], 0.5); pulgar(g, P, 24, piel, -1);
     } };
   },
+  // en bandeja, vista de canto: los dedos hacia delante y el pulgar encima del borde. Lo que lleva se apoya en [16, 62]
+  bandeja: () => {
+    const P = [[6, 12], [22, 28], [25, 48], [22, 66]], palma = camino([[-13, -30], [-18.5, -12], [-22, 8], [-22, 34], [-17, 58], [-9, 84], [0, 103], [8, 104], [11, 92], [10, 70], [13, 44], [18, 18], [18.5, -12], [13, -30]]);
+    return { largo: 62, agarre: [17, 64], base: une(palma, pincelada(null, P, pulgarW(21), null, 30)), encima(g, piel) { if (!SIL) { const S = piel[2]; for (const [w, al] of [[7, 0.16], [2.6, 0.4]]) { pincelada(g, [[-12, 50], [-5, 78], [5, 100]], w, A(S, al)); pincelada(g, [[-19, 46], [-12, 74], [-3, 96]], w, A(S, al * 0.8)); } toque(g, -12, 30, 10, 40, S, 0.3); una(g, 7, 96, 4, 6, -0.25, 0.5); } pulgar(g, P, 21, piel, 1); } };
+  },
   // el puño por fuera (el dorso): lo que agarra queda detrás de la mano
   dorso: () => {
-    const D = [[19, [-25, 48], [-30, 66], [-25, 82]], [20.5, [-8, 54], [-10, 75], [-6, 90]], [21, [10, 54], [11, 76], [12, 91]], [20, [27, 48], [30, 68], [28, 83]]], P = [[10, 3], [35, 24], [44, 49], [31, 73]];
-    return { largo: 52, detras: true, base: une(camino([[-13, -30], [-18.5, -12], [-23, 8], [-35, 30], [-38, 54], [-32, 69], [0, 77], [31, 71], [38, 52], [32, 26], [23, 6], [18.5, -12], [13, -30]]), ...forma1(D), pincelada(null, P, pulgarW(24), null, 30)), encima(g, piel) {
-      if (!SIL) { for (const [w, ...p] of D) dedo(g, p, dedoW(w), piel, { u: 0, fin: 0.9 }); for (const [x, y] of [[-26, 59], [-9, 66], [10, 67], [27, 61]]) { toque(g, x - 1, y - 5, 10, 8, piel[0], 0.5); pincelada(g, [[x - 7, y + 4], [x, y + 7], [x + 7, y + 4]], 3, A(piel[2], 0.25)); } } pulgar(g, P, 24, piel, 1);
+    const D = [[20, [-26, 44], [-30, 58], [-26, 71]], [21.5, [-8.5, 50], [-10, 66], [-7, 79]], [22, [10, 51], [11, 67], [11, 80]], [21, [28, 46], [30, 60], [27, 73]]], P = [[2, 6], [33, 22], [45, 44], [33, 66]];
+    return { largo: 46, detras: true, base: une(camino([[-13, -30], [-18.5, -12], [-23, 8], [-36, 29], [-40, 50], [-33, 64], [0, 72], [33, 66], [40, 48], [32, 26], [23, 6], [18.5, -12], [13, -30]]), ...forma1(D), pincelada(null, P, pulgarW(24), null, 30)), encima(g, piel) {
+      if (!SIL) { for (const [w, ...p] of D) dedo(g, p, dedoW(w), piel, { u: 0, fin: 0.9 }); for (const [x, y] of [[-27, 49], [-9, 56], [10, 57], [28, 51]]) toque(g, x - 1, y - 2, 11, 9, piel[0], 0.6); } pulgar(g, P, 24, piel, 1);
     } };
   },
 };
 const hechas = {}, laMano = (q) => (hechas[q] ??= MANOS[q]());
 
-// Un brazo entero: la piel del hombro a la punta de los dedos, de una pieza. v: hacia dónde es «fuera»; mano: { tipo, pulgar (±1),
-// giro (grados), tam, dentro (lo que agarra) }. Devuelve dónde queda la mano.
-function brazo(g, S, E, W, v, look, { biceps = 0, mano: m } = {}) {
-  const ax = E[0] - S[0], ay = E[1] - S[1], bx = W[0] - E[0], by = W[1] - E[1], cz = ax * by - ay * bx, dob = Math.atan2(Math.abs(cz), ax * bx + ay * by), fl = (cz < 0 ? 1 : -1) * v, B = 24 * k.tramo(dob, 0.5, 2.3) * (1 + 0.7 * biceps), piel = look.piel, [L, , Sm] = piel;
+// Un brazo entero: la piel del hombro a la punta de los dedos, de una pieza, y la manga. v: hacia dónde es «fuera»; mano: { tipo,
+// pulgar (±1), giro (grados), tam, dentro (lo que agarra) }. Si el brazo se dobla del todo, el antebrazo pasa por delante.
+function brazo(g, S, E, W, v, look, { biceps = 0, mano: m, manga: ropa } = {}) {
+  const ax = E[0] - S[0], ay = E[1] - S[1], bx = W[0] - E[0], by = W[1] - E[1], cz = ax * by - ay * bx, dob = Math.atan2(Math.abs(cz), ax * bx + ay * by), plegado = dob > 2.15, fl = (cz < 0 ? 1 : -1) * v, B = 24 * k.tramo(dob, 0.5, 2.3) * (1 + 0.7 * biceps) * (plegado ? 0.4 : 1), piel = look.piel, [L, , Sm] = piel;
   const pa = [[0.08, 24, 24], [0.18, 38, 37], [0.34, 40, 40], [0.54, 36.5, 39], [0.74, 33.5, 35], [0.9, 32, 32.5], [1, 31.5, 31.5]].map(([u, f, d], i) => { const b = B * [0, 0.12, 0.7, 1, 0.6, 0.15, 0][i], t = B * 0.24 * [0, 0.5, 1, 0.9, 0.4, 0.1, 0][i]; return [u, f + (fl > 0 ? b : t), d + (fl > 0 ? t : b)]; });
   const pb = [[0, 31.5, 31.5], [0.1, 35, 33], [0.24, 38.5, 34], [0.42, 35, 31.5], [0.62, 29.5, 28], [0.8, 25, 24.5], [0.93, 23.5, 23.5], [1.02, 22, 22], [1.06, 16, 16]];
-  const H = laMano(m.tipo), a = Math.atan2(bx, by) + (m.giro ?? 0) * RAD, ux = Math.sin(a), uy = Math.cos(a), p = m.pulgar, tam = (m.tam ?? 1) * 1.2, mat = [p * uy * tam, -p * ux * tam, ux * tam, uy * tam, W[0], W[1]];
-  const enMano = (fn) => { g.save(); g.transform(...mat); fn(); g.restore(); };
-  const forma = miembro(S, E, W, pa, pb, v, 1.06), { M, N } = forma, suelta = new Path2D(H.base).transform(new DOMMatrix(mat)), todo = new Path2D(forma).op(suelta, PathOp.Union);
-  if (H.detras && m.dentro) enMano(() => m.dentro(g));
-  if (SIL) { g.fill(todo); enMano(() => H.encima(g, piel)); } else {
-    pinta(g, todo, piel, { plano: true, luz: 0.26, hondo: 26, sombra: 0.66, claro: 0.3, filo: 1.7, contra: 0.65 });
-    g.save(); g.clip(forma); const la = Math.atan2(ay, ax), lb = Math.atan2(by, bx), [lx, ly] = haciaAqui(g)(-8, -9), luz = (P, r, w, an, al) => toque(g, P[0] + lx, P[1] + ly, r, w, L, al, an);
-    luz(M(0, M.l * 0.5), M.l * 0.45, 20, la, 0.5); if (N.l > 60) { luz(N(3, N.l * 0.3), N.l * 0.36, 19, lb, 0.5); luz(N(0, N.l * 0.78), N.l * 0.24, 9, lb, 0.35); }
-    if (B > 4) { const q = B / 40; toque(g, ...suma(M(fl * (26 + B * 0.55), M.l * 0.48), [lx * 0.5, ly * 0.5]), 50, 21, L, 0.65 * q, la); for (const [w, al] of [[13, 0.2], [7, 0.3], [3, 0.3]]) pincelada(g, [M(fl * 24, M.l * 0.16), M(fl * 6, M.l * 0.46), M(fl * 17, M.l * 0.84)], w, A(Sm, al * q * 1.2)); }
-    const ple = k.tramo(dob, 0.35, 1.3); for (const [w, al] of [[9, 0.22], [4, 0.4]]) pincelada(g, [suma(E, [0, 0]), N(fl * 15, 15), N(fl * 36, 9)], w * ple, A(Sm, al));   // el pliegue del codo
-    for (const [w, al] of [[10, 0.1], [5, 0.12]]) pincelada(g, [N(-fl * 6, N.l * 0.1), N(-fl * 13, N.l * 0.36), N(-fl * 5, N.l * 0.74)], w, A(Sm, al)); g.restore();
-    if (!H.detras && m.dentro) enMano(() => { toque(g, 2, 56, 42, 26, Sm, 0.5); m.dentro(g); });
-    enMano(() => H.encima(g, piel));
+  const H = laMano(m.tipo), a = Math.atan2(bx, by) + (m.giro ?? 0) * RAD, ux = Math.sin(a), uy = Math.cos(a), p = m.pulgar, tam = (m.tam ?? 1) * 1.2, mat = [p * uy * tam, -p * ux * tam, ux * tam, uy * tam, W[0], W[1]], sale = { x: W[0] + ux * H.largo * tam, y: W[1] + uy * H.largo * tam, ang: Math.atan2(-p * ux, p * uy) };
+  const enMano = (fn) => { g.save(); g.transform(...mat); fn(); g.restore(); }, M = marco(S, E, v), N = marco(E, W, v), lados = (F, q, l) => [...q.map(([u, f]) => F(f, u * l)), ...q.map(([u, , d]) => F(-d, u * l)).reverse()];
+  const conMano = (f) => new Path2D(f).op(new Path2D(H.base).transform(new DOMMatrix(mat)), PathOp.Union), la = Math.atan2(ay, ax), lb = Math.atan2(by, bx), [lx, ly] = haciaAqui(g)(-8, -9), luz = (P, r, w, an, al) => toque(g, P[0] + lx, P[1] + ly, r, w, L, al, an), base = { plano: true, luz: 0.26, hondo: 26, sombra: 0.66, claro: 0.3, filo: 1.7, contra: 0.65 };
+  const deArriba = () => { luz(M(0, M.l * 0.5), M.l * 0.45, 20, la, 0.5); if (B > 4) { const q = B / 40; toque(g, ...suma(M(fl * (26 + B * 0.55), M.l * 0.48), [lx * 0.5, ly * 0.5]), 50, 21, L, 0.65 * q, la); for (const [w, al] of [[13, 0.2], [7, 0.3], [3, 0.3]]) pincelada(g, [M(fl * 24, M.l * 0.16), M(fl * 6, M.l * 0.46), M(fl * 17, M.l * 0.84)], w, A(Sm, al * q * 1.2)); } toque(g, ...M(2, 118 * Math.min(1, M.l / BRAZO.humero)).slice(0, 2), 52, 18, Sm, 0.6, la + Math.PI / 2); };
+  const deAbajo = () => { if (N.l > 60) { luz(N(3, N.l * 0.3), N.l * 0.36, 19, lb, 0.5); luz(N(0, N.l * 0.78), N.l * 0.24, 9, lb, 0.35); } for (const [w, al] of [[10, 0.1], [5, 0.12]]) pincelada(g, [N(-fl * 6, N.l * 0.1), N(-fl * 13, N.l * 0.36), N(-fl * 5, N.l * 0.74)], w, A(Sm, al)); };
+  const cierra = () => { if (!H.detras && m.dentro) enMano(() => { toque(g, 2, 56, 42, 26, Sm, 0.5); m.dentro(g); }); enMano(() => H.encima(g, piel)); };
+  if (plegado) {
+    const arriba = camino([...pa.map(([u, f]) => M(f, u * M.l)), M(23, M.l + 20), M(0, M.l + 31), M(-23, M.l + 20), ...pa.map(([u, , d]) => M(-d, u * M.l)).reverse()]), abajo = conMano(camino([N(0, -32), N(23, -21), ...lados(N, pb, N.l), N(-23, -21)]));
+    pinta(g, arriba, piel, base); if (!SIL) { g.save(); g.clip(arriba); deArriba(); toque(g, ...N(6, N.l * 0.4).slice(0, 2), N.l * 0.6 + 20, 48, Sm, 0.6, lb); g.restore(); } ropa?.();
+    if (!SIL) toque(g, ...suma(N(0, N.l * 0.5 + 20).slice(0, 2), [8, 14]), N.l * 0.5 + 60, 46, tono(Sm, "#1A2A08", 0.5), 0.34, lb);
+    if (H.detras && m.dentro) enMano(() => m.dentro(g)); pinta(g, abajo, piel, base); if (!SIL) { g.save(); g.clip(abajo); deAbajo(); g.restore(); } cierra(); return sale;
   }
-  return { x: W[0] + ux * H.largo * tam, y: W[1] + uy * H.largo * tam, ang: Math.atan2(-p * ux, p * uy) };
+  const forma = miembro(S, E, W, pa, pb, v, 1.06), todo = conMano(forma); if (fuera(g, todo)) { ropa?.(); return sale; }
+  if (H.detras && m.dentro) enMano(() => m.dentro(g));
+  pinta(g, todo, piel, base); if (!SIL) { g.save(); g.clip(forma); deArriba(); const ple = k.tramo(dob, 0.35, 1.3); for (const [w, al] of [[9, 0.22], [4, 0.4]]) pincelada(g, [suma(E, [0, 0]), N(fl * 15, 15), N(fl * 36, 9)], w * ple, A(Sm, al)); deAbajo(); g.restore(); }
+  cierra(); ropa?.(); return sale;
 }
 
 // Un antebrazo con su mano, para un primer plano: (x, y) es la muñeca; ang, hacia dónde apuntan los dedos (0 abajo, 90 a la derecha).
@@ -496,6 +522,9 @@ export function mano(g, { x = 540, y = 960, e = 3, tipo = "relajada", ang = 0, p
 }
 
 // ---------------------------------------------------------------- la ropa
+const TINTA = (look) => look.pantaloneta ?? ["#5C8672", "#1F382C", "#08130E"];
+// El mismo look en penumbra, para el brazo y la pierna de atrás.
+const oscuros = new WeakMap(), lejos = (look) => { let r = oscuros.get(look); if (!r) { const v = (x, c, q) => (Array.isArray(x) ? x.map((y) => v(y, c, q)) : typeof x === "string" && x[0] === "#" ? tono(x, c, q) : x); r = Object.fromEntries(Object.entries({ blanco: PAL.blanco, pantaloneta: TINTA(look), ...look }).map(([n, x]) => [n, n === "piel" ? v(x, "#4A2416", 0.36) : v(x, "#0E2622", 0.34)])); oscuros.set(look, r); } return r; };
 // El símbolo de la marca: < mancuerna >, de ancho w.
 function simbolo(g, x, y, w, c) {
   g.save(); g.translate(x, y); g.scale(w / 850, w / 850); g.strokeStyle = g.fillStyle = c; g.lineWidth = 84; g.lineCap = g.lineJoin = "round";
@@ -510,7 +539,7 @@ const mangaForma = (S, E, v) => { const M = marco(S, E, v), fy = Math.max(0.3, M
 const telaBase = (g, T, [L, M, S]) => { const c = T(-60, -380), b = g.createRadialGradient(c[0], c[1], 20, c[0], c[1], 560); b.addColorStop(0, tono(M, L, 0.62)); b.addColorStop(0.3, tono(M, L, 0.18)); b.addColorStop(0.55, M); b.addColorStop(1, tono(M, S, 0.46)); return b; };
 function bordeTela(g, parte, todo, [L, , S]) { g.save(); g.clip(parte); filo(g, todo, S, 0.5, 30, -0.75, -0.35); filo(g, todo, L, 0.3, 9, 0.7, 0.6, "screen"); contraluz(g, todo, 0.6, 1.8); g.restore(); }
 function torsoFrente(g, look, aire, T, mangas) {
-  const C = look.camiseta, [L, , S] = C, i = 5 * aire, p = cuerpoTorso(T, i), todo = une(p, ...mangas); if (SIL) { g.fill(p); return todo; }
+  const C = look.camiseta, [L, , S] = C, i = 5 * aire, p = cuerpoTorso(T, i), todo = une(p, ...mangas); if (SIL) { g.fill(p); g.fill(camino([[-58, -488], [58, -488], [40, -436], [-40, -436]].map(([x, y]) => T(x, y)))); return todo; }
   const to = (x, y, rx, ry, c, al, a) => toque(g, ...T(x, y).slice(0, 2), rx, ry, c, al, a), pl = (w, al, ...pts) => pliegue(g, pts.map(([x, y]) => T(x, y)), w, C, al);
   g.fillStyle = telaBase(g, T, C); g.fill(p); g.save(); g.clip(p);
   // el pecho, el vientre y los costados
@@ -526,43 +555,52 @@ function torsoFrente(g, look, aire, T, mangas) {
   return todo;
 }
 function cuelloAtras(g, look, T) { const p = camino([[-58, -488], [-30, -502], [0, -506], [30, -502], [58, -488], [0, -458]].map(([x, y]) => T(x, y))); if (!SIL) g.fillStyle = tono(look.camiseta[2], "#101A08", 0.45); g.fill(p); }
-function manga(g, m, look, T, todo) {
+function manga(g, m, look, T, todo, deLado) {
   const C = look.camiseta, [L, , Sm] = C, { q, S, E } = m; if (SIL) { g.fill(m); return; }
   const an = -Math.atan2(E[0] - S[0], E[1] - S[1]), pl = (w, al, ...pts) => pliegue(g, pts.map(([x, y]) => q(x, y)), w, C, al), to = (x, y, ...r) => toque(g, ...q(x, y).slice(0, 2), ...r);
   g.fillStyle = telaBase(g, T, C); g.fill(m); g.save(); g.clip(m);
   to(0, 40, 26, 58, L, 0.34, an); to(-44, 84, 18, 46, Sm, 0.34, an); to(0, 122, 60, 13, Sm, 0.34, an);
   pl(14, 0.42, [-46, 34], [-16, 46], [18, 38]); pl(12, 0.38, [-50, 62], [-14, 77], [26, 67]); pl(10, 0.3, [50, 90], [26, 98], [4, 88]);
   g.strokeStyle = A(Sm, 0.42); g.lineWidth = 1.5; g.stroke(camino([q(56, 97), q(24, 107), q(-20, 108), q(-54, 97)], false));
+  if (deLado) { filo(g, m, Sm, 0.34, 26, -0.7, -0.5); for (const [w, al] of [[9, 0.16], [3, 0.3]]) for (const s of [-1, 1]) pincelada(g, [q(s * 34, -22), q(s * 45, 4), q(s * 46, 34)], w, A(Sm, al)); }
   g.restore(); bordeTela(g, m, todo, C);
 }
+const abertura = (f) => { const c = Math.sqrt(Math.max(0, 1 - f * f)); return c * k.suave(k.tramo(c, 0.16, 0.7)); };   // 0 colgando, hasta ~0.9 con el muslo hacia ti
+function bocaTela(g, H, K, s, look) { // lo de detrás del muslo: el hueco oscuro y el borde de abajo
+  const F = marco(H, K, s), f = Math.min(1, F.l / PIERNA.femur), c = abertura(f); if (c < 0.02) return; const [L, M, S] = TINTA(look), [x, y] = F(-0.5, 236 * f), rx = 76.5 * (1 + 0.04 * c), ry = 60 * c;
+  g.save(); g.translate(x, y); g.rotate(-Math.atan2(K[0] - H[0], K[1] - H[1])); const el = (a, b, dy = 0) => { g.beginPath(); g.ellipse(0, dy, a, b, 0, 0, 6.2832); }; if (SIL) { el(rx, ry + 5 * c); g.fill(); g.restore(); return; }
+  const b = g.createLinearGradient(-rx, -ry, rx, ry + 6); b.addColorStop(0, tono(M, L, 0.5)); b.addColorStop(0.5, M); b.addColorStop(1, tono(M, S, 0.4)); g.fillStyle = b; el(rx, ry + 6 * c, 1); g.fill(); // el ribete
+  const h = g.createLinearGradient(0, -ry, 0, ry); h.addColorStop(0, tono(S, "#000000", 0.45)); h.addColorStop(0.6, tono(S, "#000000", 0.2)); h.addColorStop(1, tono(S, M, 0.55)); g.fillStyle = h; el(rx - 4.5, Math.max(0.1, ry - 2.5 * c), -1); g.fill(); g.restore();
+}
 function pantalonetaFrente(g, H, K, look) {
-  const T = ["#5C8672", "#1F382C", "#08130E"], [L, M, S] = T, lados = [-1, 1].map((s, i) => { const F = marco(H[i], K[i], s), f = Math.max(0.25, Math.min(1, F.l / PIERNA.femur)), c = Math.sqrt(Math.max(0, 1 - f * f)), q = (x, y, r) => F(x * (1 + 0.1 * c), y > 0 ? y * f : y, r); return { s, f, c, q, forma: camino([q(-82, -40, 0.5), q(36, -40, 0.5), q(50, -6), q(61, 34), q(70, 118), q(76, 232, 0.7), q(50, 243 + 50 * c), q(2, 249 + 74 * c), q(-48, 246 + 54 * c), q(-77, 236, 0.7), q(-80, 160), q(-85, 92)]) }; });
-  const pelvis = camino([[-120, -60], [120, -60], [138, 10], [118, 84], [0, 108], [-118, 84], [-138, 10]].map(([x, y]) => [x + (H[0][0] + H[1][0]) / 2, y + (H[0][1] + H[1][1]) / 2])), p = une(pelvis, lados[0].forma, lados[1].forma);
+  const T = TINTA(look), [L, M, S] = T, lados = [-1, 1].map((s, i) => { const F = marco(H[i], K[i], s), f = Math.max(0.25, Math.min(1, F.l / PIERNA.femur)), c = Math.sqrt(Math.max(0, 1 - f * f)), q = (x, y, r) => F(x * (1 + 0.04 * c), y > 0 ? y * f : y, r), ab = abertura(f), borde = (d = 0) => [0, 22, 45, 68, 90, 112, 135, 158, 180].map((an, i) => { const u = Math.cos(an * RAD), v = Math.sin(an * RAD); return F(-0.5 + 76.5 * (1 + 0.04 * ab) * u, (236 - d) * f + 12 * v * (1 - k.tramo(ab, 0, 0.3)) - 60 * ab * v, i % 8 ? 0 : 0.6); }); return { s, f, c: ab, q, borde, forma: camino([q(-82, -40, 0.5), q(36, -40, 0.5), q(50, -6), q(61, 34), q(70, 118), ...borde(), q(-80, 160), q(-85, 92)]) }; });
+  const pelvis = camino([[-120, -60], [120, -60], [138, 10], [118, 84 - 74 * lados[1].c], [0, 108 - 34 * Math.max(lados[0].c, lados[1].c)], [-118, 84 - 74 * lados[0].c], [-138, 10]].map(([x, y]) => [x + (H[0][0] + H[1][0]) / 2, y + (H[0][1] + H[1][1]) / 2])), p = une(pelvis, lados[0].forma, lados[1].forma); if (fuera(g, p)) return;
   if (SIL) { g.fill(p); return; }
   pinta(g, p, T, { hondo: 34, sombra: 0.6, claro: 0.35, luz: 0.42, oscuro: 0.35, filo: 2.2, contra: 0.75 });
   g.save(); g.clip(p); const cx = (H[0][0] + H[1][0]) / 2, cy = (H[0][1] + H[1][1]) / 2;
-  for (const { s, q, c } of lados) {
+  for (const { s, q, c, borde } of lados) {
     const an = -Math.atan2(q(0, 100)[0] - q(0, 0)[0], q(0, 100)[1] - q(0, 0)[1]);
     toque(g, ...q(-8 * s - 10, 130), 30, 110, L, s < 0 ? 0.32 : 0.2, an); toque(g, ...q(-74, 170), 22, 110, S, 0.7, an);
     for (const [w, al, ...pts] of [[12, 0.6, [-84, 74], [-46, 92], [6, 84]], [11, 0.5, [-80, 108], [-40, 134], [2, 136]], [10, 0.42, [70, 60], [40, 76], [14, 70]], [9, 0.4, [-40, 250], [-30, 200], [-36, 150]], [9, 0.36, [36, 250], [30, 206], [38, 160]]]) pliegue(g, pts.map(([x, y]) => q(x, y)), w, T, al);
     const fr = look.franja, b = camino([q(40, -60), q(50, 20), q(60, 110), q(64, 262, 1), q(94, 262, 1), q(90, 110), q(84, 20), q(74, -60)]); g.fillStyle = tono(fr[1], fr[2], s > 0 ? 0.22 : 0.06); g.fill(b); pincelada(g, [q(50, 20), q(60, 130), q(64, 240)], 2, A(S, 0.5)); // la franja
-    g.strokeStyle = A(L, 0.35); g.lineWidth = 1.4; g.stroke(camino([q(78, 222), q(50, 233 + 50 * c), q(2, 239 + 74 * c), q(-48, 236 + 54 * c), q(-79, 226)], false));
+    g.strokeStyle = A(L, 0.35); g.lineWidth = 1.4; g.stroke(camino(borde(11), false)); if (c > 0.1) { const b4 = borde(4)[4]; toque(g, b4[0], b4[1] - 14, 60, 24, L, 0.35 * c); }
     filo(g, lados[s < 0 ? 0 : 1].forma, S, 0.4, 14, -0.6, -0.75);
   }
   pincelada(g, [[cx, cy + 10], [cx + 3, cy + 60], [cx, cy + 104]], 5, A(S, 0.7)); g.restore(); contraluz(g, p, 0.6, 2);
 }
 function piernaFrente(g, H, K, T, s, look) {
-  const piel = look.piel, [L, , Sm] = piel, forma = miembro(H, K, T, [[0.45, 66, 60], [0.62, 60, 55], [0.78, 52, 49], [0.92, 46, 44.5], [1, 45, 43.5]], [[0, 45, 43.5], [0.07, 44, 43], [0.17, 48.5, 46], [0.29, 53, 50], [0.43, 48, 48.5], [0.6, 37.5, 39], [0.78, 29, 29.5], [0.94, 26, 26.5], [1.03, 27, 27]], s, 1.02), { N } = forma; if (SIL) { g.fill(forma); return; }
+  bocaTela(g, H, K, s, look);
+  const piel = look.piel, [L, , Sm] = piel, cu = Math.sqrt(Math.max(0, 1 - Math.min(1, Math.hypot(K[0] - H[0], K[1] - H[1]) / PIERNA.femur) ** 2)), forma = miembro(H, K, T, [[mez(0.36, 0.2, cu), 50, 46], [mez(0.46, 0.34, cu), 62, 57], [0.56, 62, 58], [0.68, 58, 54.5], [0.78, 52, 49], [0.92, 46, 44.5], [1, 45, 43.5]], [[0, 45, 43.5], [0.07, 44, 43], [0.17, 48.5, 46], [0.29, 53, 50], [0.43, 48, 48.5], [0.6, 37.5, 39], [0.78, 29, 29.5], [0.94, 26, 26.5], [1.03, 27, 27]], s, 1.02), { N } = forma; if (fuera(g, forma)) return; if (SIL) { g.fill(forma); return; }
   pinta(g, forma, piel, { plano: true, luz: 0.24, hondo: 32, sombra: 0.68, claro: 0.28, filo: 1.9, contra: 0.65 });
   g.save(); g.clip(forma); const an = Math.atan2(T[1] - K[1], T[0] - K[0]), [lx, ly] = haciaAqui(g)(-11, -10), am = Math.atan2(K[1] - H[1], K[0] - H[0]);
   toque(g, ...suma(pol(K, 0, -90), [lx, ly]), 70, 26, L, 0.45, am); toque(g, K[0] + lx, K[1] + ly * 0.4, 27, 25, L, 0.55); toque(g, ...suma(N(5, N.l * 0.33), [lx, ly]), 88, 24, L, 0.5, an); toque(g, ...suma(N(2, N.l * 0.72), [lx * 0.6, 0]), 66, 9, L, 0.45, an);
   for (const [w, al] of [[13, 0.16], [6, 0.26]]) { pincelada(g, [suma(K, [-27, 14]), suma(K, [-15, 31]), suma(K, [3, 36]), suma(K, [21, 26])], w, A(Sm, al)); pincelada(g, [suma(K, [-31, -14]), suma(K, [-25, -32]), suma(K, [-8, -41])], w * 0.8, A(Sm, al * 0.6)); pincelada(g, [suma(K, [26, -28]), suma(K, [33, -6]), suma(K, [27, 18])], w, A(Sm, al * 0.8)); pincelada(g, [N(-40, N.l * 0.12), N(-25, N.l * 0.34), N(-24, N.l * 0.58)], w, A(Sm, al * 0.8)); pincelada(g, [N(33, N.l * 0.18), N(23, N.l * 0.4), N(13, N.l * 0.64)], w, A(Sm, al * 0.5)); }
-  toque(g, ...forma.M(0, 262 * Math.min(1, forma.M.l / PIERNA.femur)).slice(0, 2), 78, 20, Sm, 0.6); g.restore();   // la sombra de la pantaloneta
+  { const f = Math.min(1, forma.M.l / PIERNA.femur), ab = abertura(f); toque(g, ...forma.M(0, 258 * f - 54 * ab).slice(0, 2), 78, 22 + 12 * ab, Sm, 0.62); } if (cu > 0.3) toque(g, K[0] - 8, K[1] - 10, 34, 32, L, 0.6 * cu); g.restore();   // la sombra de la pantaloneta
 }
 // Media y tenis de frente. Origen: el tobillo; x, hacia fuera. cae: 0 apoyado, 1 colgando (se ve más el empeine).
 function pieFrente(g, T, s, look, { ang = 0, cae = 0, tam = 1 } = {}) {
-  const B = PAL.blanco, F = look.franja, n = look.camiseta;
-  g.save(); g.translate(...T); g.rotate(ang * RAD); g.scale(s * tam, tam);
+  const B = look.blanco ?? PAL.blanco, F = look.franja, n = look.detalle ?? look.camiseta;
+  if (fuera(g, disco(...T, 130))) return; g.save(); g.translate(...T); g.rotate(ang * RAD); g.scale(s * tam, tam);
   const media = camino([[-27, -52, 0.5], [0, -48], [27, -52, 0.5], [29, -24], [32, 10], [-31, 10], [-29, -24]]); pinta(g, media, B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
   if (!SIL) { g.save(); g.clip(media); g.fillStyle = F[1]; g.fill(camino([[-32, -42], [0, -37], [32, -42], [32, -34], [0, -29], [-32, -34]])); g.strokeStyle = A(B[2], 0.5); g.lineWidth = 1; for (let i = -5; i <= 5; i++) { g.beginPath(); g.moveTo(i * 5.4, -50); g.lineTo(i * 5.8, 6); g.stroke(); } toque(g, 2, 2, 34, 12, B[2], 0.7); g.restore(); }
   const y = (v) => v * (1 + 0.42 * cae), suela = camino([[-43, y(40), 0.3], [8, y(33)], [57, y(38), 0.3], [62, y(52)], [56, y(61)], [8, y(64)], [-40, y(60)], [-46, y(50)]]), pala = camino([[-33, -8, 0.4], [-18, -2], [0, 1], [18, -2], [34, -9, 0.4], [41, 10], [52, y(28)], [59, y(44)], [52, y(52)], [8, y(55)], [-36, y(51)], [-43, y(42)], [-40, y(24)], [-36, 8]]);
@@ -580,7 +618,32 @@ function pieFrente(g, T, s, look, { ang = 0, cae = 0, tam = 1 } = {}) {
   g.restore();
 }
 
+// ---------------------------------------------------------------- envuelto en plástico
+// Una pieza envuelta (tronco o muslo). forma: lo que tapa; F(x, y): su marco; ancho(y): medio ancho; y0…y1: de dónde a dónde.
+function plastico(g, forma, F, ancho, y0, y1, semilla, { paso = 46, sudor = 1 } = {}) {
+  if (SIL) { g.fill(forma); return; } const r = k.azar(semilla), B = "#FFFFFF", en = (x, y) => F(x, y).slice(0, 2), [lx, ly] = haciaAqui(g)(-1, -1); g.save(); g.clip(forma);
+  const [x0, a0, x1, a1] = forma.getBounds(), tinte = g.createLinearGradient(x0, a0, x1, a1); tinte.addColorStop(0, "rgba(240,250,255,0.42)"); tinte.addColorStop(0.45, "rgba(205,230,240,0.2)"); tinte.addColorStop(1, "rgba(150,195,212,0.34)"); g.fillStyle = tinte; g.fill(forma);
+  for (let y = y0 - paso * 0.4, i = 0; y < y1; y += paso, i++) { // cada vuelta de la cinta, un poco ladeada, con su borde
+    const w = ancho(y) + 14, s = (i % 2 ? 1 : -1) * (9 + 13 * r()), cae = 15 + 6 * r(), arriba = (q) => en(q * w, y + s * q + cae * (1 - q * q)), abajo = (q) => en(q * w, y + paso * 1.3 + s * 0.7 * q + cae * (1 - q * q));
+    const Q = [-1, -0.5, 0, 0.5, 1], banda = camino([...Q.map(arriba), ...Q.map(abajo).reverse()].map(([a, b], j) => [a, b, j % 5 === 0 || j % 5 === 4 ? 1 : 0])); g.fillStyle = `rgba(255,255,255,${0.05 + 0.07 * r()})`; g.fill(banda);
+    pincelada(g, Q.map((q) => { const [a, b] = abajo(q); return [a + 1, b + 4]; }), 6, "rgba(8,34,42,0.2)"); pincelada(g, Q.map(abajo), (u) => 2.6 * (0.35 + 0.65 * Math.abs(Math.sin(u * 7 + i))), `rgba(255,255,255,${0.55 + 0.3 * r()})`, 30);
+    for (let n = 0; n < 7; n++) { // arrugas que salen de los lados
+      const l = r() < 0.5 ? -1 : 1, q0 = l * (1 - 0.5 * r() * r()), q1 = q0 - l * (0.16 + 0.34 * r()), yy = y + paso * (0.15 + r()), dy = (r() - 0.5) * 34, a = 0.22 + 0.42 * r(), P = [en(q0 * w, yy), en(((q0 + q1) / 2) * w, yy + dy * 0.35 + 5), en(q1 * w, yy + dy)]; pincelada(g, P.map(([m, o]) => [m + 1.6, o + 2.4]), 3, `rgba(10,40,48,${a * 0.4})`, 12); pincelada(g, P, 1.4 + 1.5 * r(), `rgba(255,255,255,${a})`, 12);
+    }
+    for (const [q, an, al] of [[-0.62, 7, 0.9], [-0.5, 3.4, 0.6], [-0.2, 2.6, 0.35], [0.46, 4.5, 0.5], [0.84, 4, 0.5]]) if (r() < 0.85) { const j = (r() - 0.5) * 0.2, h = paso * (0.7 + 0.6 * r()), c = (r() - 0.5) * 0.06, v = [en((q + j) * w, y + 2), en((q + j + c) * w, y + 2 + h * 0.5), en((q + j + c * 1.5) * w, y + 2 + h)]; pincelada(g, v, an * 2.4, A(B, al * 0.22), 14); pincelada(g, v, (u) => an * (0.7 + 0.5 * r()) * Math.sin(Math.PI * u), A(B, al), 14); } // brillos
+  }
+  for (let n = 0; n < 11 * sudor; n++) { const y = mez(y0, y1, r()), q = (r() * 2 - 1) * 0.8, [a, b] = en(q * ancho(y), y), t = 2.4 + 2.6 * r(); g.fillStyle = "rgba(20,70,90,0.28)"; g.beginPath(); g.ellipse(a + 1, b + 1.4, t, t * 1.3, 0, 0, 6.2832); g.fill(); g.fillStyle = "rgba(225,246,255,0.75)"; g.beginPath(); g.ellipse(a, b, t, t * 1.3, 0, 0, 6.2832); g.fill(); g.fillStyle = B; g.beginPath(); g.arc(a - t * 0.3 + lx, b - t * 0.5 + ly, t * 0.35, 0, 6.2832); g.fill(); }
+  filo(g, forma, B, 0.5, 9, 0.7, 0.5, "screen"); filo(g, forma, "#12343C", 0.3, 16, -0.8, -0.4); g.restore(); g.save(); g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 1.6; g.stroke(forma); g.restore(); contraluz(g, forma, 0.8, 1.8);
+}
+
 // ---------------------------------------------------------------- el personaje de frente
+// Luz dentro de los músculos de las piernas, para señalarlos: luces { muslo, pantorrilla } de 0 a 1 (o [izq, der]) y color.
+function ilumina(g, H, K, T, luces) {
+  if (!luces || SIL) return; const c = luces.color ?? "#C8FF3E", v = (q, i) => (Array.isArray(q) ? q[i] : q) ?? 0;
+  for (const i of [0, 1]) for (const [a, b, al, w, u0] of [[H[i], K[i], v(luces.muslo, i), 62, 0.5], [K[i], T[i], v(luces.pantorrilla, i), 44, 0.32]]) { if (al <= 0) continue; const an = Math.atan2(b[1] - a[1], b[0] - a[0]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = mez(a[0], b[0], u0), y = mez(a[1], b[1], u0); g.save(); g.globalCompositeOperation = "screen"; toque(g, x, y, l * 0.62 + 20, w * 1.5, c, 0.55 * al, an); toque(g, x, y, l * 0.42 + 14, w * 0.85, tono(c, "#FFFFFF", 0.35), 0.75 * al, an); toque(g, x, y, l * 0.26 + 8, w * 0.4, "#FFFFFF", 0.5 * al, an); g.restore(); }
+}
+// Dónde queda cada músculo de la pierna: centro, giro (el largo va en el eje y local), largo y ancho.
+const musculo = (A1, B1, u, ancho) => ({ x: mez(A1[0], B1[0], u), y: mez(A1[1], B1[1], u), ang: -Math.atan2(B1[0] - A1[0], B1[1] - A1[1]), largo: Math.hypot(B1[0] - A1[0], B1[1] - A1[1]), ancho });
 const ESQ = { hombro: [TORSO.hombro.x, TORSO.hombro.y], cadera: [TORSO.cadera.x, TORSO.cadera.y], cuello: TORSO.clavicula.y };
 const rota = ([x, y], a) => { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return [x * c - y * s, x * s + y * c]; };
 function deFrente(g, po, f, look, o) {
@@ -588,45 +651,170 @@ function deFrente(g, po, f, look, o) {
   const Sh = [-1, 1].map((s, i) => suma(rota([s * (ESQ.hombro[0] - 4 * (po.hombros?.[i] ?? 0) / 30), ESQ.hombro[1] - (po.hombros?.[i] ?? 0) - 3 * o.aire], tr), d)), br = po.brazos, pi = po.piernas;
   const E = br.map((b, i) => pol(Sh[i], (i ? 1 : -1) * b.h, BRAZO.humero * (b.lh ?? 1))), W = br.map((b, i) => pol(E[i], (i ? 1 : -1) * b.c, BRAZO.antebrazo * (b.lc ?? 1)));
   const K = pi.map((b, i) => pol(H[i], (i ? 1 : -1) * b.h, PIERNA.femur * (b.lh ?? 1))), T = pi.map((b, i) => pol(K[i], (i ? 1 : -1) * b.r, PIERNA.tibia * (b.lc ?? 1))), M = [];
-  const en = (x, y, r) => [...suma(rota([x, y], tr), d), r || 0], Mg = [0, 1].map((i) => mangaForma(Sh[i], E[i], i ? 1 : -1)); let todo;
-  const pon = (i) => { const s = i ? 1 : -1, b = br[i]; M[i] = brazo(g, Sh[i], E[i], W[i], s, look, { biceps: b.biceps, mano: { tipo: b.mano ?? "relajada", pulgar: (b.pulgar ?? -1) * s, giro: s * (b.m ?? 0), tam: b.tam, dentro: o.agarra(i) } }); if (!SIL) { const { q, fy } = Mg[i]; g.save(); g.clip(camino([q(-60, 100), q(60, 100), q(60, 150), q(-60, 150)])); toque(g, ...q(4, 122).slice(0, 2), 50, 17, look.piel[2], 0.6, -Math.atan2(E[i][0] - Sh[i][0], E[i][1] - Sh[i][1])); g.restore(); } manga(g, Mg[i], look, en, todo ?? Mg[i]); };
+  const en = (x, y, r) => [...suma(rota([x, y - (po.hombros?.[x < 0 ? 0 : 1] ?? 0) * k.tramo(Math.abs(x), 50, 185) * k.tramo(-y, 300, 420)], tr), d), r || 0], Mg = [0, 1].map((i) => mangaForma(Sh[i], E[i], i ? 1 : -1)); let todo;
+  const pon = (i) => { const s = i ? 1 : -1, b = br[i]; M[i] = brazo(g, Sh[i], E[i], W[i], s, look, { biceps: b.biceps, mano: { tipo: b.mano ?? "relajada", pulgar: (b.pulgar ?? -1) * s, giro: s * (b.m ?? 0), tam: b.tam, dentro: o.agarra(i) }, manga: () => manga(g, Mg[i], look, en, todo ?? Mg[i]) }); };
   for (const i of [0, 1]) { piernaFrente(g, H[i], K[i], T[i], i ? 1 : -1, look); pieFrente(g, T[i], i ? 1 : -1, look, { ang: pi[i].pie ?? 0, cae: pi[i].cae ?? 0, tam: pi[i].tam ?? 1 }); }
   pantalonetaFrente(g, H, K, look);
+  const env = o.envuelto ?? 0, hasta = env > 0 && env < 1 ? mez(-500, 340, env) : null, corta = (fn) => { g.save(); if (hasta != null) { g.beginPath(); g.rect(d[0] - 900, d[1] - 900, 1800, 900 + hasta); g.clip(); } fn(); g.restore(); };
+  ilumina(g, H, K, T, o.luces);
+  if (env > 0) corta(() => { for (const i of [0, 1]) { const s = i ? 1 : -1, F = marco(H[i], K[i], s), f = Math.min(1, F.l / PIERNA.femur), c = Math.sqrt(Math.max(0, 1 - f * f)), q = (x, y, r) => F(x * (1 + 0.1 * c), y > 0 ? y * f : y, r), fin = [[56, 338], [2, 346], [-54, 340]].map(([x, y]) => q(x, y + 26 * c)); plastico(g, camino([q(-84, 8, 0.5), q(54, 0, 0.5), q(66, 60), q(75, 130), q(80, 214), q(72, 262), q(58, 306), ...fin, q(-57, 306), q(-70, 262), q(-80, 210), q(-85, 110)]), q, (y) => mez(84, 54, k.tramo(y, 180, 320)), 4, 336, 31 + i, { paso: 48, sudor: 0.6 }); } });
   const cab = suma(rota([0, CABEZA.centro - 2 * o.aire - ((po.hombros?.[0] ?? 0) + (po.hombros?.[1] ?? 0)) * 0.1], tr), d), an = (po.cabeza ?? 0) + tr * 0.4;
   for (const i of [0, 1]) if (br[i].atras) pon(i);
   cuelloAtras(g, look, en);
   g.save(); g.translate(...cab); g.rotate((an * 0.4 + tr * 0.6) * RAD); cuello(g, look, f.gira[0] * 20, f.abre * 8 + f.gira[1] * 6); g.restore();
   todo = torsoFrente(g, look, o.aire, en, Mg.filter((_, i) => !br[i].atras));
+  if (env > 0) corta(() => { const j = 5 * o.aire; plastico(g, camino(espejo([[0, -444], [32, -452], [62, -478, 0.5], [104, -473], [146, -461], [184, -444], [204, -410], [196, -372], [183, -345], [171 + j, -312], [155 + j, -250], [143, -192], [144, -120], [149, -50], [152, 20], [142, 62], [96, 74], [0, 78]]).map(([x, y, r]) => en(x, y, r))), en, (y) => (y < -330 ? 196 : mez(170, 146, k.tramo(y, -320, -190))), -440, 58, 77, { paso: 50 }); });
   for (const i of [0, 1]) if (!br[i].atras && !br[i].encima) pon(i);
   const cuelloP = suma(rota([0, -520], tr), d); g.save(); g.translate(...cuelloP); g.rotate(an * RAD); g.translate(0, CABEZA.centro + 520); const pc = testa(g, f, look); g.restore();
   for (const i of [0, 1]) if (br[i].encima) pon(i);
   const enCab = ([x, y]) => suma(rota([x, y + CABEZA.centro + 520], an), cuelloP), P2 = (x, y) => en(x, y).slice(0, 2);
-  return { cabeza: enCab([0, 0]), boca: enCab(pc.boca), nariz: enCab(pc.nariz), ojos: pc.ojos.map(enCab), frente: enCab(pc.frente), cuello: P2(0, -480), pecho: P2(0, -375), panza: P2(0, -170), cadera: d, caderas: H, hombro: Sh, codo: E, muneca: W, mano: M, rodilla: K, tobillo: T, pie: T.map(([x, y], i) => [x + (i ? 1 : -1) * 8, y + 55]) };
+  return { cabeza: enCab([0, 0]), boca: enCab(pc.boca), nariz: enCab(pc.nariz), ojos: pc.ojos.map(enCab), frente: enCab(pc.frente), cuello: P2(0, -480), pecho: P2(0, -375), panza: P2(0, -170), cadera: d, caderas: H, hombro: Sh, codo: E, muneca: W, mano: M, rodilla: K, tobillo: T, pie: T.map(([x, y], i) => [x + (i ? 1 : -1) * 8, y + 55]), muslo: H.map((h, i) => musculo(h, K[i], 0.5, 130)), pantorrilla: K.map((q, i) => musculo(q, T[i], 0.32, 100)) };
+}
+
+// ---------------------------------------------------------------- el personaje de lado (mira a la derecha)
+// El tronco se inclina (tr) y se curva (cu), en grados, como una vara: T(x, y) lleva un punto del tronco recto a su sitio.
+const vara = (tr, cu, d) => { const L = 450, a0 = tr * RAD, c = (Math.abs(cu) < 0.3 ? 0.3 : cu) * RAD, q = L / c; return (x, y, r) => { const h = -y, hh = Math.max(0, Math.min(L, h)), a = a0 + (c * hh) / L; return [d[0] + q * (Math.cos(a0) - Math.cos(a)) + Math.sin(a) * (h - hh) + Math.cos(a) * x, d[1] - q * (Math.sin(a) - Math.sin(a0)) - Math.cos(a) * (h - hh) + Math.sin(a) * x, r || 0]; }; };
+function piernaLado(g, H, K, T, look) {
+  const piel = look.piel, [L, , Sm] = piel, forma = miembro(H, K, T, [[0.4, 66, 64], [0.6, 60, 56], [0.78, 51, 47], [0.92, 47, 42], [1, 46, 41]], [[0, 46, 41], [0.08, 42, 42], [0.19, 37, 50], [0.32, 35, 56], [0.47, 32, 50], [0.63, 27.5, 37], [0.79, 24.5, 27.5], [0.94, 24, 25], [1.03, 25, 26]], 1, 1.05), { M, N, th } = forma; if (SIL) { g.fill(forma); return forma; }
+  pinta(g, forma, piel, { plano: true, luz: 0.24, hondo: 32, sombra: 0.68, claro: 0.28, filo: 1.9, contra: 0.65 });
+  g.save(); g.clip(forma); const an = Math.atan2(T[1] - K[1], T[0] - K[0]), am = Math.atan2(K[1] - H[1], K[0] - H[0]), [lx, ly] = haciaAqui(g)(-10, -11), en = (F, x, y) => F(x, y).slice(0, 2), to = (F, x, y, rx, ry, c, al, a) => toque(g, ...suma(en(F, x, y), c === L ? [lx * 0.6, ly * 0.6] : [0, 0]), rx, ry, c, al, a);
+  to(M, 4, M.l * 0.72, 86, 30, L, 0.5, am); to(N, -20, N.l * 0.31, 66, 24, L, 0.5, an); to(N, 8, N.l * 0.5, 120, 9, L, 0.4, an); to(M, 20, M.l + 2, 24, 26, L, 0.5, an);
+  const ple = k.tramo(th, 0.3, 1.3); for (const [w, al] of [[12, 0.15], [6, 0.24]]) {
+    pincelada(g, [en(M, 33, M.l - 27), en(M, 15, M.l - 8), en(N, 15, 20), en(N, 33, 34)], w, A(Sm, al)); pincelada(g, [en(N, -34, N.l * 0.14), en(N, -10, N.l * 0.3), en(N, -14, N.l * 0.56)], w, A(Sm, al * 0.9)); pincelada(g, [en(M, -40, M.l * 0.6), en(M, -24, M.l * 0.8), en(M, -26, M.l * 0.98)], w, A(Sm, al * 0.7));
+    pincelada(g, [en(M, -44, M.l * 0.96), en(M, -14, M.l), en(N, 4, 10)], w * ple, A(Sm, al * 1.5));
+  }
+  to(M, 0, 250, 84, 20, Sm, 0.55, am + Math.PI / 2); g.restore(); return forma;
+}
+// Media y tenis de lado. Origen, el tobillo; ang: punta hacia abajo (+) o hacia arriba (−); dobla: los dedos se doblan al empujar.
+function pieLado(g, T, K, look, { ang = 0, dobla = 0 } = {}) {
+  const B = look.blanco ?? PAL.blanco, F = look.franja, n = look.detalle ?? look.camiseta, Q = marco(T, K, -1), gris = tono(B[1], "#8FA0A2", 0.55);
+  const media = camino([Q(-25, 53, 0.5), Q(0, 50), Q(27, 53, 0.5), Q(28, 26), Q(30, 0), Q(20, -20), Q(-20, -20), Q(-29, 0), Q(-27, 26)]); pinta(g, media, B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
+  if (!SIL) { g.save(); g.clip(media); g.fillStyle = F[1]; g.fill(camino([Q(-34, 43), Q(0, 38), Q(34, 43), Q(34, 35), Q(0, 30), Q(-34, 35)])); g.strokeStyle = A(B[2], 0.5); g.lineWidth = 1; for (let i = -5; i <= 5; i++) { g.beginPath(); g.moveTo(...Q(i * 5.2, 51).slice(0, 2)); g.lineTo(...Q(i * 5.4, -4).slice(0, 2)); g.stroke(); } toque(g, ...Q(0, 0).slice(0, 2), 34, 14, B[2], 0.7); g.restore(); }
+  g.save(); g.translate(...T); g.rotate(ang * RAD); const c0 = Math.cos(dobla * RAD), s0 = Math.sin(dobla * RAD), Z = ([x, y, r]) => { const u = k.suave(k.tramo(x, 52, 92)); if (!dobla || !u) return [x, y, r]; const dx = x - 70, dy = y - 50, a = dobla * RAD * u, c = Math.cos(a), s = Math.sin(a); return [70 + dx * c + dy * s, 50 - dx * s + dy * c, r]; }, ca = (p, q) => camino(p.map(Z), q);
+  const suela = ca([[-53, 32, 0.3], [-20, 36], [20, 39], [60, 37], [100, 31], [121, 24, 0.3], [128, 34], [121, 46], [100, 52], [60, 55], [10, 55], [-42, 55], [-55, 49]]), pala = ca([[-30, -24, 0.4], [-42, -6], [-46, 14], [-50, 32], [-46, 43], [20, 46], [70, 44], [108, 38], [118, 27], [110, 13], [90, 4], [66, -4], [46, -15], [31, -31, 0.4], [17, -22], [-4, -13], [-19, -16]]);
+  pinta(g, suela, [B[0], tono(B[1], B[2], 0.12), tono(B[2], "#5E7073", 0.4)], { hondo: 9, contra: 0.6, filo: 1.3 });
+  if (!SIL) { g.save(); g.clip(suela); g.strokeStyle = n[1]; g.lineWidth = 5; g.stroke(ca([[-60, 54], [10, 54], [60, 54], [100, 51], [124, 43], [134, 30]], false)); g.restore(); }
+  pinta(g, pala, B, { hondo: 17, sombra: 0.7, luz: 0.5, contra: 0.65, filo: 1.5 });
+  if (!SIL) {
+    g.save(); g.clip(pala); pincelada(g, [[98, 46], [88, 28], [92, 8], [100, 0]].map(Z), 3, A(gris, 0.8)); pincelada(g, [[-52, 20], [-30, 24], [-14, 40], [-10, 50]].map(Z), 3, A(gris, 0.8)); toque(g, 104, 26, 16, 12, B[0], 0.9); toque(g, -34, 2, 9, 20, B[2], 0.35);
+    g.strokeStyle = n[1]; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); for (const [i, p] of [[16, -4], [36, 16], [14, 37]].map(Z).entries()) i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); g.stroke();   // el «>» de la marca
+    g.fillStyle = tono(B[1], gris, 0.5); g.fill(ca([[24, -34], [34, -32], [50, -15], [70, -4], [78, 2], [64, 4], [44, -6], [30, -20]])); g.restore();
+    for (let i = 0; i < 4; i++) { const x = 37 + i * 10, y = -16 + i * 5; pincelada(g, [[x - 9, y + 8], [x, y + 1], [x + 8, y - 5]].map(Z), (u) => 5 * lomo(0.15, 0.85)(u), A("#6E8083", 0.5)); pincelada(g, [[x - 9, y + 6.6], [x, y - 0.4], [x + 8, y - 6.4]].map(Z), (u) => 4.2 * lomo(0.15, 0.85)(u), B[0]); }
+    g.fillStyle = "#2A3A35"; g.fill(camino([[-29, -22], [-16, -13], [-2, -10], [18, -19], [31, -30], [17, -25], [-3, -16], [-16, -19]]));
+    pincelada(g, [[-31, -21], [-43, -4], [-46, 8]], 6, n[1]);
+  }
+  g.restore();
+}
+function pantalonetaLado(g, H, K, d, tp, look, cerca) {
+  const T = TINTA(look), [L, , S] = T, q = marco(H, K, 1), pv = (x, y, r) => [...suma(rota([x, y], tp), d), r || 0];
+  const pierna = camino([q(40, -44), q(62, 0), q(72, 50), q(77, 120), q(80, 226, 0.7), q(44, 239), q(0, 243), q(-42, 240), q(-79, 229, 0.7), q(-80, 150), q(-79, 70), q(-66, 0), q(-40, -44)]), pelvis = camino([[-58, -70], [56, -70], [66, -20], [66, 30], [36, 76], [-30, 82], [-76, 44], [-83, 4], [-74, -36]].map(([x, y]) => pv(x, y))), p = une(pelvis, pierna); if (SIL) { g.fill(p); return; }
+  pinta(g, p, T, { hondo: 34, sombra: 0.6, claro: 0.35, luz: 0.42, oscuro: 0.35, filo: 2.2, contra: cerca ? 0.75 : 0.4 });
+  g.save(); g.clip(p); const an = Math.atan2(K[1] - H[1], K[0] - H[0]), th = (an * 180) / Math.PI - 90, pl = (w, al, ...pts) => pliegue(g, pts, w, T, al), e2 = (x, y) => q(x, y).slice(0, 2);
+  toque(g, ...e2(-22, 120), 120, 30, L, 0.3, an); toque(g, ...pv(-44, 2).slice(0, 2), 30, 40, L, 0.3); toque(g, ...e2(62, 150), 110, 22, S, 0.6, an); toque(g, ...e2(0, 244), 84, 16, S, 0.4, an + Math.PI / 2);
+  if (cerca) { const fr = look.franja; g.fillStyle = tono(fr[1], fr[2], 0.1); g.fill(camino([pv(-11, -74, 1), pv(-10, -20), q(-10, 40), q(-9, 262, 1), q(12, 262, 1), q(11, 40), pv(11, -20), pv(10, -74, 1)])); for (const x of [-10, 11]) pincelada(g, [pv(x, -60).slice(0, 2), e2(x, 30), e2(x, 240)], 2.4, A(S, 0.5)); }
+  pl(13, 0.55, e2(-82, 84), e2(-46, 104), e2(-14, 96)); pl(11, 0.45, e2(-80, 124), e2(-44, 148), e2(-16, 146)); pl(13, 0.5, e2(70, 48), e2(40, 70), e2(14, 62)); pl(11, 0.42, e2(76, 92), e2(44, 110), e2(16, 104)); pl(9, 0.36, e2(-44, 240), e2(-36, 196), e2(-42, 160)); pl(9, 0.36, e2(46, 238), e2(38, 196), e2(44, 156));
+  if (th < -24) for (const i of [0, 1, 2]) pl(12, 0.5, pv(62 - i * 6, 6 - i * 20).slice(0, 2), suma(pv(30, 14 - i * 16).slice(0, 2), [0, 6]), pv(0 - i * 4, 8 - i * 10).slice(0, 2)); // el muslo arriba arruga la ingle
+  g.strokeStyle = A(L, 0.35); g.lineWidth = 1.4; g.stroke(camino([q(82, 216), q(44, 229), q(0, 233), q(-42, 230), q(-81, 219)], false)); g.restore(); contraluz(g, p, cerca ? 0.6 : 0.3, 2);
+}
+const mangaLado = (S, E) => { const M = marco(S, E, 1), q = (x, y, r) => M(x, y, r); return Object.assign(camino([q(-45, 10), q(-40, -16), q(-20, -35), q(4, -39), q(27, -31), q(43, -8), q(49, 30), q(54, 70), q(56, 106, 0.6), q(22, 117), q(-22, 117), q(-54, 106, 0.6), q(-51, 66), q(-47, 36)]), { q, fy: 1, S, E, v: 1 }); };
+function torsoLado(g, look, aire, T, m, vuelo = 0) {
+  const C = look.camiseta, [L, , S] = C, i = 6 * aire, p = camino([[28, -470, 0.5], [50, -454], [67, -422], [76 + i, -376], [75 + i, -334], [66 + i * 0.5, -286], [59, -230], [58, -160], [63, -80], [72, -12], [77 + vuelo * 0.4, 12, 0.6], [40, 23], [-20, 27], [-73 + vuelo, 20, 0.6], [-79 + vuelo * 0.5, -14], [-75, -60], [-64, -118], [-57, -180], [-59, -245], [-65, -315], [-71, -372], [-66, -424], [-50, -466], [-33, -496, 0.5], [-8, -482], [14, -471]].map(([x, y, r]) => T(x, y, r))), todo = une(p, m); if (SIL) { g.fill(p); return todo; }
+  const to = (x, y, rx, ry, c, al, a) => toque(g, ...T(x, y).slice(0, 2), rx, ry, c, al, a), pl = (w, al, ...pts) => pliegue(g, pts.map(([x, y]) => T(x, y)), w, C, al);
+  g.fillStyle = telaBase(g, T, C); g.fill(p); g.save(); g.clip(p);
+  to(46 + i, -392, 34, 46, L, 0.45); to(54, -312, 40, 22, S, 0.34); to(20, -170, 36, 120, L, 0.28); to(-52, -380, 26, 66, L, 0.35); to(-60, -190, 30, 90, S, 0.3); to(66, -200, 20, 150, S, 0.3); to(-60, 0, 34, 34, L, 0.3); to(0, 30, 100, 16, S, 0.35);
+  pl(14, 0.46, [-38, -338], [-10, -312], [34, -306]); pl(13, 0.42, [-42, -318], [-22, -282], [14, -262]); pl(12, 0.36, [-30, -306], [-26, -262], [-4, -226]);
+  pl(15, 0.5, [60, -208], [26, -190], [-14, -200]); pl(14, 0.46, [60, -164], [22, -142], [-18, -152]); pl(15, 0.52, [-54, -214], [-22, -190], [18, -200]); pl(15, 0.5, [-58, -168], [-24, -142], [14, -150]); pl(12, 0.4, [-62, -124], [-32, -102], [2, -108]); pl(11, 0.34, [62, -112], [34, -94], [8, -100]);
+  pl(12, 0.32, [-40, 24], [-30, -20], [-40, -64]); pl(11, 0.28, [26, 22], [34, -18], [26, -58]);
+  const an = Math.atan2(m.E[1] - m.S[1], m.E[0] - m.S[0]); toque(g, ...suma(m.q(6, 46).slice(0, 2), [14, 16]), 96, 54, S, 0.5, an);   // la sombra del brazo
+  g.strokeStyle = A(S, 0.4); g.lineWidth = 1.5; g.stroke(camino([[86, 0], [40, 11], [-20, 15], [-88, 8]].map(([x, y]) => T(x, y)), false)); g.restore(); bordeTela(g, p, todo, C);
+  const c = camino([[-38, -499, 0.6], [-10, -481], [14, -470], [33, -471, 0.6], [36, -461, 0.6], [12, -459], [-14, -470], [-42, -489, 0.6]].map(([x, y, r]) => T(x, y, r))); pinta(g, c, [L, tono(C[1], S, 0.12), S], { hondo: 6, contra: 0, claro: 0.5 });
+  return todo;
+}
+function cuelloLado(g, look, T, cab) {
+  const [L, , S] = look.piel, cu = camino([cab(-66, 24, 1), cab(44, 60, 1), cab(38, 104), T(33, -498), T(42, -452, 1), T(-56, -452, 1), T(-48, -490), cab(-60, 88)]); pinta(g, cu, look.piel, { hondo: 20, contra: 0.7, claro: 0.25 }); if (SIL) return;
+  g.save(); g.clip(cu); toque(g, ...cab(26, 104).slice(0, 2), 74, 46, S, 0.95); toque(g, ...cab(30, 96).slice(0, 2), 60, 28, tono(S, "#2A0E08", 0.5), 0.75); for (const [w, al] of [[12, 0.16], [5, 0.26]]) pincelada(g, [cab(-30, 86).slice(0, 2), T(-4, -512).slice(0, 2), T(20, -474).slice(0, 2)], w, A(S, al)); toque(g, ...T(-26, -496).slice(0, 2), 12, 26, L, 0.3, 0.2); g.restore();
+}
+function deLado(g, po, f, look, o) {
+  const d = [po.x ?? 0, po.y ?? 0], tr = po.torso ?? 0, cu = po.curva ?? 0, tp = po.cadera ?? 0, T = vara(tr, cu, d), P2 = (x, y) => T(x, y).slice(0, 2), lk = [look, lejos(look)], br = po.brazos, pi = po.piernas, M = [];
+  const H = [suma(rota([-3, 0], tp), d), suma(rota([9, -3], tp), d)], Sh = [P2(-4, -425 - (po.hombros?.[0] ?? 0) - 2 * o.aire), P2(14, -428 - (po.hombros?.[1] ?? 0) - 2 * o.aire)];
+  const E = br.map((b, i) => pol(Sh[i], b.h, BRAZO.humero * (b.lh ?? 1))), W = br.map((b, i) => pol(E[i], b.c, BRAZO.antebrazo * (b.lc ?? 1))), K = pi.map((b, i) => pol(H[i], b.h, PIERNA.femur * (b.lh ?? 1))), Tb = pi.map((b, i) => pol(K[i], b.r, PIERNA.tibia * (b.lc ?? 1)));
+  const Mg = br.map((_, i) => mangaLado(Sh[i], E[i])); let todo;
+  const pon = (i) => { const b = br[i], lo = lk[i]; M[i] = brazo(g, Sh[i], E[i], W[i], 1, lo, { biceps: b.biceps, mano: { tipo: b.mano ?? (i ? "puno" : "dorso"), pulgar: b.pulgar ?? 1, giro: b.m ?? 0, tam: b.tam, dentro: o.agarra(i) }, manga: () => manga(g, Mg[i], lo, T, i ? Mg[i] : todo, !i) }); };
+  if (!br[1].delante) pon(1);
+  for (const i of [1, 0]) { piernaLado(g, H[i], K[i], Tb[i], lk[i]); pieLado(g, Tb[i], K[i], lk[i], { ang: pi[i].pie ?? 0, dobla: pi[i].dobla ?? 0 }); pantalonetaLado(g, H[i], K[i], d, tp, lk[i], !i); }
+  const an = tr + cu + (po.cabeza ?? 0), cuelloP = P2(4, -505), cab = (x, y, r) => [...suma(rota([x + 18, y + CABEZA.centro + 519], an), cuelloP), r || 0];
+  { const p = camino([[-36, -497], [-14, -506], [14, -494], [32, -472], [8, -462]].map(([x, y]) => T(x, y))); if (!SIL) g.fillStyle = tono(look.camiseta[2], "#101A08", 0.45); g.fill(p); }
+  ilumina(g, H, K, Tb, o.luces); cuelloLado(g, look, T, cab); todo = torsoLado(g, look, o.aire, T, Mg[0], po.vuelo ?? 0); if (br[1].delante) pon(1);
+  const C0 = cab(0, 0); g.save(); g.translate(C0[0], C0[1]); g.rotate(an * RAD); const pc = testa(g, f, look); g.restore(); pon(0);
+  const eC = ([x, y]) => cab(x, y).slice(0, 2);
+  return { cabeza: eC([0, 0]), boca: eC(pc.boca), nariz: eC(pc.nariz), ojos: pc.ojos.map(eC), frente: eC(pc.frente), cuello: P2(0, -490), pecho: P2(20, -375), panza: P2(10, -170), trasero: suma(rota([-74, 14], tp), d), cadera: d, caderas: H, hombro: Sh, codo: E, muneca: W, mano: M, rodilla: K, tobillo: Tb, pie: Tb.map((t, i) => suma(t, rota([40, 52], pi[i].pie ?? 0))), muslo: H.map((h, i) => musculo(h, K[i], 0.5, 126)), pantorrilla: K.map((q, i) => musculo(q, Tb[i], 0.32, 92)) };
 }
 
 // ---------------------------------------------------------------- poses
 // De frente, los ángulos se miden desde «colgando», hacia fuera del cuerpo: h hombro o cadera, c antebrazo, r pantorrilla.
-// lh, lc: cuánto se ve del hueso cuando apunta hacia ti (1 entero, 0 de punta).
-const brazoF = (h, c, o) => ({ h, c, ...o }), piernaF = (h, r, o) => ({ h, r, ...o });
+// De lado, igual pero hacia delante (+) o hacia atrás (−). lh, lc: cuánto se ve del hueso cuando apunta hacia ti (1 entero, 0 de punta).
+const br = (h, c, o) => ({ h, c, ...o }), pi = (h, r, o) => ({ h, r, ...o }), vuelta = (u) => ((u % 1) + 1) % 1, LARGO = PIERNA.femur + PIERNA.tibia, SUELO = 745;
+// Una curva cerrada que pasa por unas claves [u, a, b, …], con u de 0 a 1 en orden: para los ciclos.
+function ciclo(C, u) { const n = C.length, v = vuelta(u); let i = C.findIndex((q) => q[0] > v); if (i < 0) i = n; const en = (j) => { const q = C[((j % n) + n) % n]; return [q[0] + Math.floor(j / n), ...q.slice(1)]; }, [a, b, c, d] = [i - 2, i - 1, i, i + 1].map(en), h = c[0] - b[0], s = (v - b[0]) / h, s2 = s * s, s3 = s2 * s; return b.slice(1).map((_, j) => { const q = j + 1, m0 = ((c[q] - a[q]) / (c[0] - a[0])) * h, m1 = ((d[q] - b[q]) / (d[0] - b[0])) * h; return (2 * s3 - 3 * s2 + 1) * b[q] + (s3 - 2 * s2 + s) * m0 + (3 * s2 - 2 * s3) * c[q] + (s3 - s2) * m1; }); }
+// Lleva la muñeca del brazo i (0 el de cerca, 1 el de lejos) a un punto de la figura de lado (desde la cadera); el codo queda detrás.
+const alcanza = (p, i, [x, y], o) => { const S = vara(p.torso ?? 0, p.curva ?? 0, [p.x ?? 0, p.y ?? 0])(i ? 14 : -4, (i ? -428 : -425) - (p.hombros?.[i] ?? 0)); return { ...ik(S, [x, y], BRAZO.humero, BRAZO.antebrazo, -1), ...o }; };
+// Pone el tobillo de la pierna i en (x, alto sobre el suelo), con la rodilla hacia delante.
+const pisa = (p, i, x, alto, o) => { const H = suma(rota([i ? 9 : -3, i ? -3 : 0], p.cadera ?? 0), [p.x ?? 0, p.y ?? 0]), q = ik(H, [x, SUELO - alto], PIERNA.femur, PIERNA.tibia, 1); return { h: q.h, r: q.c, ...o }; };
+// Una zancada de un pie, u de 0 (pisa) a 1: [x del tobillo, alto, giro del pie, doblez de los dedos]. Mientras pisa, el pie va quieto en el suelo.
+export const ZANCADA = 1500; // lo que avanza el suelo en una vuelta de «corre», en píxeles a e = 1 (multiplícalo por tu e)
+const APOYO = 0.32;
+function pisada(u) {
+  const planta = (v) => { const X = 250 - ZANCADA * v, a = v < 0.06 ? -9 * (1 - v / 0.06) : 52 * Math.pow(k.tramo(v, 0.16, APOYO), 1.5), c = Math.cos(a * RAD), s = Math.sin(a * RAD); return a < 0 ? [X - 125 + 45 * c + 55 * s, 55 * c - 45 * s, a] : [X - 80 * c + 55 * s, 80 * s + 55 * c, a]; }, v = vuelta(u);
+  if (v <= APOYO) return [...planta(v), 0.55 * Math.max(0, planta(v)[2])];
+  return [...ciclo([[0, ...planta(0)], [0.24, ...planta(0.24)], [APOYO, ...planta(APOYO)], [0.42, -300, 215, 80], [0.54, -225, 330, 92], [0.66, -40, 330, 72], [0.78, 150, 250, 28], [0.9, 215, 130, -8]], v), 28 * (1 - k.tramo(v, APOYO, 0.4))];
+}
 export const POSES = {
   frente: {
-    dePie: () => ({ cabeza: -1.5, gira: [0.12, 0], brazos: [brazoF(9, -1), brazoF(11, 2)], piernas: [piernaF(1, -1.5, { pie: 3 }), piernaF(4.5, -1, { pie: -8 })] }),
+    dePie: () => ({ cabeza: -1.5, gira: [0.12, 0], brazos: [br(9, -1), br(11, 2)], piernas: [pi(1, -1.5, { pie: 3 }), pi(4.5, -1, { pie: -8 })] }),
+    // trota en el sitio: u de 0 a 1 son dos pasos. alto: cuánto sube las rodillas (1 normal)
+    trota: (u, { alto = 1 } = {}) => {
+      const s = Math.sin(vuelta(u) * 6.2832), y = 15 * Math.cos((vuelta(u) - 0.25) * 12.5664), sube = [Math.pow(Math.max(0, s), 0.85), Math.pow(Math.max(0, -s), 0.85)];
+      return { y, torso: 1.6 * s, cadera: -3 * s, hombros: [5 * s, -5 * s], cabeza: -2.2 * s, gira: [0.16 * s, 0.05], vuelo: s,
+        piernas: sube.map((L, i) => { const a = 64 * alto * L, V = Math.min(1, (LARGO - y) / LARGO); return pi(2.5 + 8 * L, mez(-1, 3, L), { lh: Math.cos(a * RAD) * mez(V, 1, L), lc: mez(V, 0.86, L), pie: (i ? -1 : 1) * mez(5, 10, L), cae: k.tramo(L, 0.05, 0.6), tam: 1 + 0.06 * L }); }),
+        brazos: [-s, s].map((q) => { const v = 0.5 + 0.5 * q; return br(mez(20, 15, v), mez(188, 200, v), { lh: mez(0.97, 0.86, v), lc: mez(0.5, 0.86, v), mano: "dorso", pulgar: 1, tam: mez(1.1, 1.03, v) }); }) };
+    },
+  },
+  lado: {
+    dePie: () => ({ gira: [1.2, 0], curva: 2, brazos: [br(-5, 8, { mano: "relajada" }), br(8, 20, { mano: "relajada" })], piernas: [pi(-3, -6), pi(8, -2)] }),
+    // corre: u de 0 a 1 son dos zancadas. plato: el brazo de lejos lleva un plato. come: la mano de cerca va del plato (0) a la boca (1)
+    corre: (u, { plato = 0, come } = {}) => {
+      const s = Math.cos(vuelta(u) * 6.2832), bote = Math.cos((vuelta(u) - 0.13) * 12.5664), p = { y: 22 + 24 * bote, torso: 7, curva: 5 + 1.5 * bote, cadera: 4, cabeza: -8 - 1.5 * bote, gira: [1.2, 0.05], vuelo: -7 + 7 * bote };
+      p.piernas = [u, u + 0.5].map((v, i) => { const [x, alto, pie, dobla] = pisada(v); return pisa(p, i, x + (i ? 6 : 0), alto, { pie, dobla }); });
+      const codo = (q) => br(-16 - 40 * q, -16 - 40 * q + 92 - 14 * q); p.brazos = [codo(s), codo(-s)];
+      if (plato) p.brazos[1] = alcanza(p, 1, [236, -246 + 0.72 * p.y - 5 * bote], { mano: "bandeja", m: 0 });
+      if (plato) p.brazos[1].m = 88 - p.brazos[1].c;
+      if (come != null) { const q = k.suave(come), B = vara(p.torso, p.curva, [0, p.y])(0, -520), W = [mez(262, B[0] + 150, q), mez(-330 + 0.72 * p.y, B[1] + 62, q) - 30 * Math.sin(Math.PI * q)]; p.brazos[0] = alcanza(p, 0, W, { mano: "dorso" }); p.brazos[0].m = mez(10, -14, q); }
+      return p;
+    },
+    // se tapa el trasero con las dos manos, encogido. tiembla: −1…1, para que vibre
+    tapaAtras: (tiembla = 0) => {
+      const p = { torso: -3, curva: 17, cadera: -11, cabeza: -6 + tiembla, gira: [1.15, -0.05], hombros: [12, 12], x: -6 + 2 * tiembla }, hd = [24, 31];
+      p.y = LARGO - (PIERNA.femur * Math.cos(24 * RAD) + PIERNA.tibia * Math.cos(22 * RAD)); p.piernas = [pisa(p, 0, -14, 55), pisa(p, 1, 34, 55)];
+      p.brazos = [alcanza(p, 0, [-93 + 2 * tiembla, p.y - 34], { mano: "apoyada", m: 16 }), alcanza(p, 1, [-124 - 2 * tiembla, p.y - 4], { mano: "apoyada", m: 22 })]; return p;
+    },
+    // de pie, sopla: u de 0 a 1 es una bocanada (coge aire hasta 0.4, sopla hasta 1)
+    sopla: (u) => { const v = vuelta(u), a = v < 0.4 ? k.suave(v / 0.4) : 1 - k.suave((v - 0.4) / 0.6), e = Math.sin(Math.PI * k.tramo(v, 0.42, 1)); return { gira: [1.2, 0], torso: -5 * a + 7 * e, curva: -6 * a + 14 * e, cabeza: -5 * a + 2 * e, hombros: [14 * a, 14 * a], aire: 1.6 * a, brazos: [br(-5 - 9 * a, 10 + 14 * e, { mano: "relajada" }), br(8 - 6 * a, 22 + 10 * e, { mano: "relajada" })], piernas: [pi(-3, -6), pi(8, -2)] }; },
   },
 };
 export const mezPose = (a, b, u) => mezTodo(a, b, u);
 
 // ---------------------------------------------------------------- lo que se usa
 const parpadea = (t) => { const n = Math.floor(t / 3.1), t0 = n * 3.1 + 1.1 + 1.3 * k.azar(n * 7 + 5)(), u = Math.abs(t - t0) / 0.09; return u > 1 ? 0 : 1 - u * u; };
-export function persona(g, { x = 540, y = 1000, e = 1, mira = 1, vista = "frente", pose, cara: f = CARAS.neutral, look = LOOKS.codigo, t = 0, vida = 1, aire, agarra = {}, detras, delante } = {}) {
-  const E = e * (look.talla ?? 1), T0 = g.getTransform(), b = vida && !SIL ? 1 - parpadea(t) : 1, resp = aire ?? vida * (0.5 - 0.5 * Math.cos((t * 6.2832) / 3.4)), po = pose ?? POSES[vista].dePie(t);
-  const fc = { ...f, t, ojos: f.ojos.map((v) => v * b), gira: [(f.gira[0] + (po.gira?.[0] ?? 0)) * 1, f.gira[1] + (po.gira?.[1] ?? 0)] };
-  const en = ([px, py]) => ({ x: x + mira * E * px, y: y + E * py });
-  const o = { aire: resp, agarra: (i) => { const fn = agarra[i ? "der" : "izq"]; return fn && !SIL ? (gg) => { const q = gg.getTransform(), m = { x: q.a * 0 + q.c * 54 + q.e, y: q.b * 0 + q.d * 54 + q.f, ang: Math.atan2(q.b, q.a), e: E }; gg.save(); gg.setTransform(T0); const d = T0.a * T0.d - T0.b * T0.c || 1, dx = m.x - T0.e, dy = m.y - T0.f; fn(gg, { ...m, x: (T0.d * dx - T0.c * dy) / d, y: (T0.a * dy - T0.b * dx) / d }); gg.restore(); } : undefined; } };
-  detras?.(g);
-  g.save(); g.translate(x, y); g.scale(mira * E, E); const r = deFrente(g, po, fc, look, o); g.restore();
-  const p = Object.fromEntries(Object.entries(r).map(([q, v]) => [q, Array.isArray(v[0]) ? v.map(en) : Array.isArray(v) ? en(v) : v]));
-  p.mano = r.mano.map((m) => ({ ...en([m.x, m.y]), ang: mira * m.ang })); p.e = E;
-  delante?.(g, p); return p;
+export function persona(g, { x = 540, y = 1000, e = 1, mira = 1, vista = "frente", pose, cara: f = CARAS.neutral, look = LOOKS.codigo, t = 0, vida = 1, aire, gira, gota: gt, envuelto = 0, luces, agarra = {}, detras, delante } = {}) {
+  const po = pose ?? POSES[vista].dePie(t), E = e * (look.talla ?? 1), yc = y - SUELO * (E - e), T0 = g.getTransform(), b = vida && !SIL ? 1 - parpadea(t) : 1, resp = aire ?? po.aire ?? vida * (0.5 - 0.5 * Math.cos((t * 6.2832) / 3.4)), gg = gira ?? [f.gira[0] + (po.gira?.[0] ?? 0), f.gira[1] + (po.gira?.[1] ?? 0)];
+  const fc = { ...f, t, gota: SIL ? undefined : gt, ojos: f.ojos.map((v) => v * b), gira: [Math.max(-1.35, Math.min(1.35, gg[0])), gg[1]] }, en = ([px, py]) => ({ x: x + mira * E * px, y: yc + E * py }), D0 = T0.a * T0.d - T0.b * T0.c || 1;
+  const o = { aire: resp, envuelto, luces, agarra: (i) => { const fn = i ? agarra.der ?? agarra.lejos : agarra.izq ?? agarra.cerca; if (!fn || SIL) return; return (h) => { const q = h.getTransform(), [ax, ay] = laMano(po.brazos[i].mano ?? "puno").agarre ?? [0, 50], X = q.a * ax + q.c * ay + q.e - T0.e, Y = q.b * ax + q.d * ay + q.f - T0.f, m = { x: (T0.d * X - T0.c * Y) / D0, y: (T0.a * Y - T0.b * X) / D0, ang: Math.atan2(q.b, q.a) - Math.atan2(T0.b, T0.a), e: E }; h.save(); h.setTransform(T0); fn(h, m); h.restore(); }; } };
+  if (!SIL) detras?.(g, { x, y: yc, e: E });
+  g.save(); g.translate(x, yc); g.scale(mira * E, E); const r = (vista === "lado" ? deLado : deFrente)(g, po, fc, look, o); g.restore();
+  const p = Object.fromEntries(Object.entries(r).map(([q, v]) => [q, !Array.isArray(v) ? v : Array.isArray(v[0]) ? v.map(en) : typeof v[0] === "number" ? en(v) : v.map((m) => ({ ...en([m.x, m.y]), ang: mira * m.ang, ...(m.largo ? { largo: m.largo * E, ancho: m.ancho * E } : {}) }))]));
+  Object.assign(p, { e: E, mira }); if (!SIL) delante?.(g, p); return p;
 }
-
-export function cabezaFrente(g, { cara: f = CARAS.neutral, look = LOOKS.codigo } = {}) { cuello(g, look, f.gira[0] * 20, f.abre * 8); return testa(g, f, look); }
+// La misma figura, entera y de un solo color: el fillStyle que haya puesto. Para máscaras (vidrio, sombras, recortes).
+export function silueta(g, opciones = {}) { const antes = SIL; SIL = true; try { return persona(g, opciones); } finally { SIL = antes; } }
+// Un primer plano: x, y es el centro de la cabeza (a e = 1 mide 240 de alto); debajo van el cuello y los hombros.
+export function cabeza(g, { x = 540, y = 800, e = 2.6, look = LOOKS.codigo, ...o } = {}) { const E = e * (look.talla ?? 1); return persona(g, { ...o, look, e, x, y: y - CABEZA.centro * E + SUELO * (E - e), pose: o.pose ?? { ...POSES.frente.dePie(), gira: [0, 0], cabeza: o.ladea ?? 0 } }); }

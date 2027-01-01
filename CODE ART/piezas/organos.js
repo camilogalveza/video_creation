@@ -1,4 +1,34 @@
-// (en obras) El cuerpo de vidrio y lo que lleva dentro.
+// El cuerpo de vidrio y lo que lleva dentro (rayos X): la firma de Código Fit. Todo se esculpe al usarlo por primera vez (1 s, más o
+// menos) y queda guardado. Todo es función de sus parámetros y de t (en segundos).
+//   import { cuerpoVidrio, vidrio, organos, pulmones, corazon, esofago, costillas, respira, RUTAS, enRuta, CAJAS, encuadra } from "#piezas/organos.js";
+//
+// COORDENADAS DEL CUERPO: las de cuerpo-medidas.js. Origen, el centro de la cadera; y hacia abajo; 1500 de alto (coronilla −755, boca −560,
+// hombros ±190,−425, suelo 745). Los órganos, las rutas y las cajas están en ellas: ya caen en su sitio dentro del cuerpo.
+//
+// EL CUERPO, DE FRENTE Y DE PIE
+//   const p = cuerpoVidrio(g, { x: 540, y: 1290, e: 1.5, t, dentro: (g) => organos(g, { t }) });
+//     x, y: dónde va la cadera · e: escala (1 = 1500 px de alto) · al: 0 a 1 · dentro(g): lo de dentro, en coordenadas del cuerpo; se recorta
+//     solo y queda bajo los reflejos · borde: un color de PAL o "#rrggbb", o [izquierda, derecha] (sin él, celeste y lima)
+//     brazo: { lado: −1 (izquierda de la pantalla) o 1, flex: 0 a 1 (sube y saca bíceps), infla: 0 a 1 (el bíceps se hincha de oro; hasta 1,15
+//     en un rebote) } · cara: 0 (lisa) a 1, o { al, mira: [x, y] de −1 a 1, animo: 1 sonríe, −1 se apena, abre: 0 a 1 }: ojos y boca de luz
+//     Devuelve en pantalla { boca, frente, garganta, pecho, panza, muslo, biceps, codo, mano }, cada uno { x, y } (el brazo, en su pose).
+//
+// CUALQUIER SILUETA, DE VIDRIO (el personaje en cualquier pose, de lado, un brazo, una taza)
+//   vidrio(g, (g) => silueta(g, op), { dentro: (g) => organos(g, { t, vista: "lado" }), cuerpo: { x, y, e, mira: 1 } });
+//     mascara(g): rellena la silueta; la pinta donde esté g · dentro(g): va donde esté g o, con cuerpo, en coordenadas del cuerpo (mira: −1,
+//     mirando a la izquierda) · partes: [(g) => …], lo que va por delante (un brazo sobre el pecho), para que se le vea el borde · al, borde
+//     velo: 0 a 1, cuánto apaga el fondo (0,5) · leche: cuánto cuerpo tiene el vidrio (1)
+//
+// LO DE DENTRO (en coordenadas del cuerpo; vista: "frente", o "lado" mirando a la derecha)
+//   organos(g, { t, aire, vista, pulmones: {…}, corazon: {…}, esofago: {…}, costillas: {…} })   todo en su sitio; false quita uno
+//   pulmones(g, { aire: respira(t), luz: 0.7, sale: 0, color: "#FFB81F", t, vista, al })   aire: 0 vacíos, 1 llenos · luz: 0 a 1, los bronquios se
+//     encienden del centro a las puntas, como dos árboles · sale: 0 a 1, la luz sube por la tráquea y llega a la boca · color: fijo, no animado
+//   corazon(g, { late: 1, ppm: 72, t, vista, al })   late: con cuánta fuerza · esofago(g, { vista, al }) · costillas(g, { aire, al }), con la columna
+//
+// LOS CAMINOS Y LA CÁMARA
+//   const q = enRuta(RUTAS.frente.pancaABoca, u);   u: 0 a 1, a paso parejo; { x, y, ang } en coordenadas del cuerpo, para usar en dentro(g)
+//     RUTAS.frente: pancaABrazo (sigue la pose: enRuta(ruta, u, brazo)), pancaAFrente, pancaABoca, pancaAPierna · RUTAS.lado: pancaABoca, pancaAtras
+//   g.save(); encuadra(g, CAJAS.pulmones, [90, 520, 900, 800]); pulmones(g, { t }); g.restore();   la cámara en una caja [x, y, ancho, alto]
 import { Path2D, PathOp } from "@napi-rs/canvas";
 import * as k from "#kit";
 import { BRAZO } from "#piezas/cuerpo-medidas.js";
@@ -40,6 +70,8 @@ function infla(D, w, h, plano = 0, finas = 16, medias = 30) {
 const raiz = (U, f = 1) => { const r = F32(U.length); for (let i = 0; i < r.length; i++) r[i] = f * Math.sqrt(Math.max(0, U[i])); return r; };
 // la pendiente de un campo de alturas, sumada a la que ya haya: P = { x, y }
 function pendiente(Z, w, h, f = 1, P = { x: F32(w * h), y: F32(w * h) }) { for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) { P.x[i] += f * 0.5 * (Z[i + 1] - Z[i - 1]); P.y[i] += f * 0.5 * (Z[i + w] - Z[i - w]); } return P; }
+// lija: quita los escalones de las uniones
+function lija(Z, w, h) { const q = Z.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) { const a = q[i - 1], b = q[i + 1], c = q[i - w], d = q[i + w]; if (q[i] > -900 && a > -900 && b > -900 && c > -900 && d > -900) Z[i] = 0.4 * q[i] + 0.15 * (a + b + c + d); } return Z; }
 // dos alturas que se funden con una curva de radio q
 const funde = (a, z, q) => { if (a < -900) return z; if (z < -900) return a; const d = Math.max(q - Math.abs(a - z), 0) / q; return Math.max(a, z) + d * d * q * 0.25; };
 
@@ -52,8 +84,8 @@ const une = (...ps) => ps.reduce((a, b) => (a ? a.op(b, PathOp.Union) : new Path
 // ================================================================ el cuerpo, de frente
 // Coordenadas: las de cuerpo-medidas.js (origen, el centro de la cadera; 1500 px de alto). Media figura, x > 0; la otra, en espejo.
 const CUERPO = {
-  tronco: cerrada(doble([[0, -500], [40, -506], [58, -496], [82, -483], [112, -474], [148, -468], [182, -462], [204, -446], [210, -412], [200, -375], [189, -345], [180, -312], [171, -280], [160, -247], [148, -214], [139, -184], [138, -152], [145, -114], [154, -72], [161, -30], [164, 10], [158, 50], [128, 78], [70, 72], [22, 60], [0, 52]])),
-  cuello: cerrada(doble([[0, -575], [44, -575], [48, -536], [50, -518], [56, -503], [68, -491], [88, -478], [66, -440], [0, -430]])),
+  tronco: cerrada(doble([[0, -532], [44, -532], [49, -518], [56, -505], [68, -494], [88, -484], [114, -476], [148, -469], [182, -462], [204, -446], [210, -412], [200, -375], [189, -345], [180, -312], [171, -280], [160, -247], [148, -214], [139, -184], [138, -152], [145, -114], [154, -72], [161, -30], [164, 10], [158, 50], [128, 78], [70, 72], [22, 60], [0, 52]])),
+  cuello: cerrada(doble([[0, -575], [44, -575], [47, -548], [46, -522], [38, -486], [0, -470]])),
   cabeza: cerrada(doble([[0, -757], [25, -754], [48, -745], [68, -729], [83, -706], [91, -678], [92, -650], [91, -622], [88, -597], [82, -573], [71, -550], [53, -530], [28, -517], [0, -513]])),
   oreja: cerrada([[86, -658], [95, -665], [103, -660], [105, -643], [99, -625], [92, -612], [85, -616]]),
   pierna: cerrada([[84, -60], [128, -58], [157, -28], [166, 12], [169, 60], [167, 118], [161, 180], [153, 238], [145, 292], [140, 326], [140, 352], [140, 378], [146, 412], [151, 452], [149, 496], [141, 548], [131, 602], [124, 650], [122, 676], [125, 692], [120, 714], [84, 714], [78, 690], [79, 668], [76, 640], [68, 592], [56, 542], [47, 496], [44, 454], [47, 414], [50, 386], [47, 360], [46, 334], [44, 304], [37, 264], [27, 212], [17, 152], [9, 98], [4, 54], [14, 6], [46, -40]]),
@@ -91,11 +123,12 @@ function alturaBrazo(B, x, y) {
     const suave = s0 < 50 ? acota((1 - rampa(s, 50, 120)) * rampa(-t, 0, 16) + rampa(-p, -14, 22)) : 0, a = 0.5 * (o + i) * enPerfil(2, s) * (suave * (1 - v) + (1 - suave) * raizCon(1 - v)) + N[n + 7] + (N[n + 8] - N[n + 7]) * f; z = funde(z, a, B.K);
   }
   const b = B.bi, dx = x - HOM[0], dy = y - HOM[1], p = (dx * B.d1[0] + dy * B.d1[1] - b.s) / b.a, q = (dx * B.l1[0] + dy * B.l1[1] - b.t) / b.b, r = p * p + q * q; if (r < 3) { const m = rampa(q, -0.1, 0.5); z = funde(z, (b.z + b.c * (1 - r)) * (1 - m) + (b.z + b.c) * raizCon(1 - r) * m, 16); }
-  if ((x - N[18] - 60 * N[20]) ** 2 + (y - N[19] - 60 * N[21]) ** 2 < 7000) for (let n = 0; n < 30; n += 6) { const X = x - D[n], Y = y - D[n + 1], ux = D[n + 2], uy = D[n + 3], R = D[n + 4], f = acota((X * ux + Y * uy) / (ux * ux + uy * uy)), d = ((X - f * ux) ** 2 + (Y - f * uy) ** 2) / (R * R); if (d < 2) z = funde(z, D[n + 5] + R * raizCon(1 - d), 3.5); }
+  if ((x - N[18] - 60 * N[20]) ** 2 + (y - N[19] - 60 * N[21]) ** 2 < 7000) for (let n = 0; n < 30; n += 6) { const X = x - D[n], Y = y - D[n + 1], ux = D[n + 2], uy = D[n + 3], R = D[n + 4], f = acota((X * ux + Y * uy) / (ux * ux + uy * uy)), d = ((X - f * ux) ** 2 + (Y - f * uy) ** 2) / (R * R); if (d < 2) z = funde(z, D[n + 5] + R * raizCon(1 - d), 5); }
   return z;
 }
 // su contorno, para recortar
-function contornoBrazo(B) {
+function contornoBrazo(B) { return (B.contorno ??= trazaBrazo(B)); }
+function trazaBrazo(B) {
   const ps = []; for (const [A, C, s0, s1] of B.tramos) { const l = Math.hypot(C[0] - A[0], C[1] - A[1]), d = [(C[0] - A[0]) / l, (C[1] - A[1]) / l], P = []; for (let i = 0; i <= 16; i++) { const s = s0 + ((s1 - s0) * i) / 16, m = s > LB + LA ? 1 + (B.mano - 1) * rampa(s, LB + LA, LB + LA + 30) : 1; P.push({ x: A[0] + ((C[0] - A[0]) * i) / 16, y: A[1] + ((C[1] - A[1]) * i) / 16, nx: d[1], ny: -d[0], R: [enPerfil(0, s) * m, enPerfil(1, s) * m] }); } const q = new Path2D(), a = Math.atan2(P[0].ny, P[0].nx), n = P.length - 1; P.forEach((c, i) => q[i ? "lineTo" : "moveTo"](c.x + c.nx * c.R[0], c.y + c.ny * c.R[0])); q.arc(P[n].x, P[n].y, (P[n].R[0] + P[n].R[1]) / 2, a, a + Math.PI); for (let i = n; i >= 0; i--) q.lineTo(P[i].x - P[i].nx * P[i].R[1], P[i].y - P[i].ny * P[i].R[1]); q.arc(P[0].x, P[0].y, (P[0].R[0] + P[0].R[1]) / 2, a + Math.PI, a + 2 * Math.PI); q.closePath(); ps.push(q); }
   const e = new Path2D(); e.ellipse(B.B[0], B.B[1], B.bi.a, B.bi.b, B.ang, 0, 6.283); e.closePath();
   return une(...ps, e, ...B.dedos.map(([A, C, R]) => contornoTubo(suaviza([A, C], 4), [R, R, R, R, R])));
@@ -111,12 +144,12 @@ function silueta(B, L = 1) { const q = B ? null : "reposo"; if (q && siluetas.ha
 function relieve() {
   return (TRONCO ??= (() => {
     const R = RES, w = CW, h = CH, Z = F32(w * h).fill(-1e3), enCuerpo = (g, f) => { g.scale(R, R); g.translate(-CB[0], -CB[1]); for (const m of [1, -1]) { g.save(); g.scale(m, 1); f(g); g.restore(); } }, pinta = (f) => campo(w, h, (g) => enCuerpo(g, f));
-    const A = pinta((g) => { for (const n of ["tronco", "cuello", "pierna", "pie"]) g.fill(CUERPO[n]); g.beginPath(); g.arc(193, -413, 40, 0, 6.28); g.fill(); }), U = infla(A, w, h, 0.00042 / (R * R)); for (let i = 0; i < Z.length; i++) if (A[i] > 0.02) Z[i] = 0.95 * Math.sqrt(Math.max(0, U[i]));
+    const A = pinta((g) => { for (const n of ["tronco", "cuello", "pierna", "pie"]) g.fill(CUERPO[n]); }), U = infla(A, w, h, 0.00042 / (R * R)); for (let i = 0; i < Z.length; i++) if (A[i] > 0.02) Z[i] = 0.95 * Math.sqrt(Math.max(0, U[i]));
     const alto = { pecho: 0.13, abdomen: 0.045, cuadriceps: 0.08, pantorrilla: 0.14 }, tz = Object.entries(MUSCULOS).map(([n, l]) => [alto[n], l.map(cerrada)]);
     const M = raiz(infla(pinta((g) => { for (const [, l] of tz) for (const p of l) { g.globalCompositeOperation = "destination-out"; g.lineWidth = 2.4; g.stroke(p); g.globalCompositeOperation = "source-over"; g.fill(p); } }), w, h, 0.0012 / (R * R), 8)), F = pinta((g) => { for (const [a, l] of tz) { g.globalAlpha = a; for (const p of l) g.fill(p); } });
     for (let i = 0; i < M.length; i++) M[i] *= F[i];
     const rel = borroso(M, w, h, 8 * R, 3), hue = borroso(pinta((g) => { g.lineWidth = 7; g.stroke(new Path2D("M16 -464C40 -471 70 -468 104 -464S150 -462 170 -460")); g.globalAlpha = 0.5; g.beginPath(); g.ellipse(94, 350, 20, 25, 0, 0, 6.28); g.fill(); g.globalAlpha = 0.4; g.lineWidth = 7; g.stroke(new Path2D("M66 -512C54 -494 32 -474 13 -464")); g.globalAlpha = 0.7; g.beginPath(); g.arc(83, 682, 7, 0, 6.28); g.arc(120, 690, 7, 0, 6.28); g.fill(); }), w, h, 7 * R);
-    for (let i = 0; i < Z.length; i++) if (Z[i] > -900) Z[i] += rel[i] * 1.2 + hue[i] * 6 * R;
+    for (let i = 0; i < Z.length; i++) if (Z[i] > -900) Z[i] += rel[i] * 1.2 * (((i / w) | 0) / R + CB[1] < 0 ? mez(0.3, 1, rampa(Math.abs((i % w) / R + CB[0]), 14, 100)) : 1) + hue[i] * 6 * R;
     for (const [n, f, base, K] of [["oreja", 0.7, 0, 4], ["cabeza", 1.02, 16, 5], ["dedo5", 1, 26, 4], ["dedo4", 1, 28, 4], ["dedo3", 1, 30, 4], ["dedo2", 1, 32, 4], ["dedo1", 1, 34, 4]]) {
       const b = CUERPO[n].computeTightBounds(), x0 = Math.floor((b[0] - CB[0]) * R) - 3, y0 = Math.floor((b[1] - CB[1]) * R) - 3, W = Math.ceil((b[2] - b[0]) * R) + 6, H = Math.ceil((b[3] - b[1]) * R) + 6, a = campo(W, H, (g) => { g.translate(-x0, -y0); g.scale(R, R); g.translate(-CB[0], -CB[1]); g.fill(CUERPO[n]); }), u = infla(a, W, H);
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (a[i] < 0.02) continue; const X = x0 + x, o = (y0 + y) * w, z = f * Math.sqrt(Math.max(0, u[i])) + base * R; if (X < 0 || X >= w || y0 + y >= h) continue; Z[o + X] = funde(Z[o + X], z, K * R); if (n !== "cabeza") Z[o + w - 1 - X] = funde(Z[o + w - 1 - X], z, K * R); }
@@ -124,15 +157,20 @@ function relieve() {
     return Z;
   })());
 }
+// El hombro: el pecho y el brazo inflados juntos, en pequeño, para que pasen de uno a otro sin escalón. Da la altura en un punto.
+function hombro(B) {
+  const s = 1 / 3, x0 = -232, y0 = -530, w = 196, h = 158, U = infla(campo(w, h, (g) => { g.scale(s, s); g.translate(-x0, -y0); g.fill(CUERPO.tronco); g.fill(CUERPO.cuello); g.fill(contornoBrazo(B)); }), w, h, 0.00042 / (s * s), 14, 20);
+  return (X, Y) => { const x = (X - x0) * s - 0.5, y = (Y - y0) * s - 0.5, a = x | 0, b = y | 0, u = x - a, v = y - b, i = b * w + a; return (0.95 / s) * Math.sqrt(Math.max(0, (U[i] * (1 - u) + U[i + 1] * u) * (1 - v) + (U[i + w] * (1 - u) + U[i + w + 1] * u) * v)); };
+}
 // una ventana del cuerpo (x0, y0: su esquina; w × h píxeles, R por unidad) con sus brazos puestos: brazos = [[pose, lado], …]
 function ventana(x0, y0, w, h, brazos, sil, R = RES) {
-  const Z0 = relieve(), Z = F32(w * h).fill(-1e3), A = campo(w, h, (g) => { g.scale(R, R); g.translate(-x0, -y0); g.fill(sil); }), q = RES / R, K = 30 * R, al = R / RES;
+  for (const [B] of brazos) B.hombro ??= hombro(B); const Z0 = relieve(), Z = F32(w * h).fill(-1e3), A = campo(w, h, (g) => { g.scale(R, R); g.translate(-x0, -y0); g.fill(sil); }), q = RES / R, K = 32 * R, al = R / RES;
   for (let y = 0; y < h; y++) {
     const Y = (y + 0.5) / R + y0, sy = (Y - CB[1]) * RES - 0.5, b = sy | 0, v = sy - b;
     for (let x = 0, i = y * w; x < w; x++, i++) {
       if (A[i] <= 0) continue; const X = (x + 0.5) / R + x0, sx = (X - CB[0]) * RES - 0.5, a = sx | 0, u = sx - a; let z = -1e3;
       if (sx >= 0 && sy >= 0 && a < CW - 1 && b < CH - 1) { const j = b * CW + a; if (q === 1) z = Z0[j + (u > 0.5 ? 1 : 0) + (v > 0.5 ? CW : 0)]; else { const p = Z0[j], r = Z0[j + 1], s = Z0[j + CW], t = Z0[j + CW + 1]; z = p > -900 && r > -900 && s > -900 && t > -900 ? (p * (1 - u) + r * u) * (1 - v) + (s * (1 - u) + t * u) * v : Math.max(p, r, s, t); if (z > -900) z *= al; } }
-      for (const [B, L] of brazos) if (X * L > 110 && Y < 150) { const c = alturaBrazo(B, X * L, Y); if (c > -900) z = funde(z, c * R, K); }
+      for (const [B, L] of brazos) if (X * L > 110 && Y < 150) { const c = alturaBrazo(B, X * L, Y); if (c > -900) z = funde(z, c * R, K); const d = Math.hypot(X * L - 192, Y + 412); if (z > -900 && (d < 80 || (d < 190 && z < 26 * R))) { const H = B.hombro(X * L, Y), q = 1 - rampa(d, 110, 190); z = funde(z, H * R * 0.9 - (1 - q) * 40 * R, 12 * R); z = mez(z, H * R, (1 - rampa(d, 36, 80)) * rampa(H, 12, 27)); } }
       Z[i] = z;
     }
   }
@@ -144,38 +182,42 @@ const tres = (v) => v * Math.sqrt(v), banda = (v, a, b, c, d) => rampa(v, a, b) 
 // De las alturas, dos capas: el fondo del vidrio (tinta que apaga lo de detrás y su cuerpo lechoso), que va debajo de lo de dentro; y la
 // luz (reflejos largos y borde encendido), que va encima. izq, der: el color del borde por cada lado. mate: [y0, y1, v], de y0 hacia
 // arriba los reflejos bajan a v. Devuelve { velo, luz }, dos tiras de píxeles; la luz lleva su fuerza en la transparencia.
-function cristal(Z, A, w, h, { izq = IZQ, der = DER, velo = 0.5, leche = 1, mate } = {}) {
-  const V = new Uint8ClampedArray(w * h * 4), L = new Uint8ClampedArray(w * h * 4), ci = izq.map((v, c) => v * 0.45 + [20, 84, 86][c]), cd = der.map((v, c) => v * 0.28 + [22, 104, 92][c]), tinta = [4, 13, 15];
+function cristal(Z, A, w, h, { izq = IZQ, der = DER, velo = 0.5, leche = 1, mate, orilla = true, agua = true } = {}) {
+  const V = new Uint8ClampedArray(w * h * 4), L = new Uint8ClampedArray(w * h * 4), ci = izq.map((v, c) => (agua ? v * 0.45 + [20, 84, 86][c] : v * 0.55 + 30)), cd = der.map((v, c) => (agua ? v * 0.28 + [22, 104, 92][c] : v * 0.5 + 30)), tinta = [4, 13, 15], bajo = [ci, cd].map((p, i) => p.map((v, c) => mez((v * 235) / Math.max(...p), [izq, der][i][c], 0.25)));
   for (let Y = 0; Y < h; Y++) {
     const mt = mate ? mez(mate[2], 1, rampa(Y, mate[0], mate[1])) : 1;
     for (let X = 0, i = Y * w; X < w; X++, i++) {
-      const a = A[i]; if (a <= 0.004) continue;
+      const a = A[i]; if (a <= 0.004 || (!orilla && (X < 2 || Y < 2 || X > w - 3 || Y > h - 3 || Z[i + 2] < -900 || Z[i - 2] < -900 || Z[i + 2 * w] < -900 || Z[i - 2 * w] < -900))) continue;
       const e = X < w - 1 && Z[i + 1] > -900 ? Z[i + 1] : Z[i], o = X > 0 && Z[i - 1] > -900 ? Z[i - 1] : Z[i], s = Y < h - 1 && Z[i + w] > -900 ? Z[i + w] : Z[i], n = Y > 0 && Z[i - w] > -900 ? Z[i - w] : Z[i];
       const px = 0.5 * (e - o), py = 0.5 * (s - n), z = 1 / Math.sqrt(1 + px * px + py * py), x = -px * z, y = -py * z, f = 1 - z, j = i * 4, u = rampa(x, -0.5, 0.5);
       const d = leche * (0.19 + 0.44 * tres(Math.max(0, -0.5 * x - 0.62 * y + 0.6 * z))), av = acota(velo + 0.3 * rampa(f, 0.1, 0.75)), C = (c) => ci[c] + (cd[c] - ci[c]) * u, am = (Math.max(C(0), C(1), C(2)) * d) / 255, at = av + am - av * am;
       V[j] = (tinta[0] * av * (1 - am) + C(0) * d) / at; V[j + 1] = (tinta[1] * av * (1 - am) + C(1) * d) / at; V[j + 2] = (tinta[2] * av * (1 - am) + C(2) * d) / at; V[j + 3] = 255 * a * at;
       const b = (0.9 * tres(rampa(f, 0.42, 0.95)) + 0.2 * mt * banda(f, 0.2, 0.3, 0.33, 0.45) + 0.16 * f) * acota(0.8 + 0.36 * x - 0.22 * y, 0.4, 1.12);   // el borde: la orilla, el espesor y una segunda línea por dentro
       const rx = 2 * z * x, ry = 2 * z * y, cae = banda(ry, -0.95, -0.45, 0.25, 0.85);                                                                                     // hacia dónde rebota la mirada
-      const r = 0.05 * leche + mt * (0.3 * banda(rx, -1, -0.84, -0.76, -0.54) * cae + 0.18 * banda(rx, -0.6, -0.34, -0.34, -0.08) * cae + 0.15 * banda(rx, 0.7, 0.83, 0.87, 0.98) * cae + 0.24 * banda(ry, -1, -0.82, -0.74, -0.35) * banda(rx, -0.75, -0.25, 0.2, 0.65)), nuc = Math.max(0, b - 0.62) * 150; let M = 0;
-      for (let c = 0; c < 3; c++) { const q = izq[c] + (der[c] - izq[c]) * u, v = Math.min(255, 255 - 255 * (1 - Math.min(1, b) * q / 255) * (1 - r * (c ? 1 : 0.8)) + nuc); L[j + c] = v; if (v > M) M = v; }
+      const r = 0.05 * leche + mt * (0.3 * banda(rx, -1, -0.84, -0.76, -0.54) * cae + 0.18 * banda(rx, -0.6, -0.34, -0.34, -0.08) * cae + 0.15 * banda(rx, 0.7, 0.83, 0.87, 0.98) * cae + 0.24 * banda(ry, -1, -0.82, -0.74, -0.35) * banda(rx, -0.75, -0.25, 0.2, 0.65)), nuc = Math.max(0, b - 0.62) * 150, vivo = rampa(b, 0.18, 0.75); let M = 0;
+      for (let c = 0; c < 3; c++) { const q0 = bajo[0][c] + (bajo[1][c] - bajo[0][c]) * u, q = q0 + (izq[c] + (der[c] - izq[c]) * u - q0) * vivo, v = Math.min(255, 255 - 255 * (1 - Math.min(1, b) * q / 255) * (1 - r * (c ? 1 : 0.8)) + nuc); L[j + c] = v; if (v > M) M = v; }
       if (M > 0) { const q = 255 / M; L[j] *= q; L[j + 1] *= q; L[j + 2] *= q; L[j + 3] = M * a; }
     }
   }
   return { velo: V, luz: L };
 }
+// el color se derrama unos píxeles fuera de la silueta, para que al ampliarlo el borde no quede mordido (quien recorta es la silueta)
+function derrama(d, w, h) {
+  const p = new Uint32Array(d.buffer); for (let v = 0; v < 4; v++) { const q = p.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) if (!q[i]) p[i] = q[i - 1] || q[i + 1] || q[i - w] || q[i + w] || q[i - w - 1] || q[i - w + 1] || q[i + w - 1] || q[i + w + 1]; } return d;
+}
 const aLienzo = (d, w, h, c = k.lienzo(w, h)) => { const g = c.getContext("2d"), i = g.createImageData(w, h); i.data.set(d); g.putImageData(i, 0, 0); return c; };
-// lienzos de trabajo, uno por uso: se reutilizan en cada fotograma
-const pizarras = new Map();
-function pizarra(n, w, h) { let c = pizarras.get(n); if (!c || c.width !== w || c.height !== h) pizarras.set(n, (c = k.lienzo(w, h))); const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.clearRect(0, 0, w, h); return g; }
+// lienzos de trabajo, uno por uso: se reutilizan en cada fotograma. nivel: por si hay vidrio dentro del vidrio
+const pizarras = new Map(); let nivel = 0;
+function pizarra(n, w, h) { n = nivel + n; let c = pizarras.get(n); if (!c || c.width !== w || c.height !== h) pizarras.set(n, (c = k.lienzo(w, h))); const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.clearRect(0, 0, w, h); return g; }
 // los colores del borde: por defecto, celeste por la izquierda y lima por la derecha; borde: un color de PAL, o [izquierda, derecha]
 const aLista = (c) => (c in PAL ? rgb(c, 1) : c.startsWith("#") ? rgb([c, c, c]) : c).split(",").map(Number);
-const bordes = (b) => (b ? { izq: aLista(Array.isArray(b) ? b[0] : b), der: aLista(Array.isArray(b) ? b[1] : b) } : { izq: IZQ, der: DER });
+const bordes = (b) => (b ? { izq: aLista(Array.isArray(b) ? b[0] : b), der: aLista(Array.isArray(b) ? b[1] : b), agua: false } : { izq: IZQ, der: DER });
 // el color del halo: más hondo que el del borde, para que a poca luz no se ensucie
-const halo = (c) => c.map((v, i) => Math.round(v * (v === Math.max(...c) ? 1 : 0.72)));
+const halo = (c) => c.map((v) => Math.round(v * (v === Math.max(...c) ? 0.95 : 0.8)));
 // el resplandor por fuera del borde: la silueta, pequeña y difuminada (x0, y0, w, h: la ventana)
 function resplandor(g, sil, [x0, y0, w, h], { izq, der }, al) {
-  const q = 0.2, p = pizarra("resplandor", Math.ceil(w * q), Math.ceil(h * q)); p.filter = "blur(2.6px)"; p.scale(q, q); p.translate(-x0, -y0);
-  const d = p.createLinearGradient(CB[0], 0, CB[2], 0); d.addColorStop(0.15, `rgb(${halo(izq)})`); d.addColorStop(0.62, `rgb(${halo(der)})`); p.strokeStyle = d; p.lineWidth = 13; p.lineJoin = "round"; p.stroke(sil);
+  const q = 0.2, p = pizarra("resplandor", Math.ceil(w * q), Math.ceil(h * q)); p.filter = "blur(3.8px)"; p.scale(q, q); p.translate(-x0, -y0);
+  const d = p.createLinearGradient(CB[0], 0, CB[2], 0); d.addColorStop(0.15, `rgb(${halo(izq)})`); d.addColorStop(0.62, `rgb(${halo(der)})`); p.strokeStyle = d; p.lineWidth = 17; p.lineJoin = "round"; p.stroke(sil);
   g.save(); g.globalAlpha *= al; g.drawImage(p.canvas, 0, 0, w * q, h * q, x0, y0, w, h); g.restore();
 }
 // el filo: una línea nítida por dentro de la silueta, lima por la derecha y celeste por la izquierda. d: su grueso
@@ -189,7 +231,7 @@ function capasFijas(L, borde) {
   const sil = L ? une(sinBrazos(), L > 0 ? girada(contornoBrazo(REPOSO), ESPEJO) : contornoBrazo(REPOSO)) : silueta(), { Z, A } = ventana(CB[0], CB[1], CW, CH, L ? [[REPOSO, -L]] : [[REPOSO, 1], [REPOSO, -1]], sil), c = cristal(Z, A, CW, CH, { ...bordes(borde), mate: MATE }), luz = aLienzo(c.luz, CW, CH), g = luz.getContext("2d");
   // la cabeza, lisa: un solo brillo blando, arriba a la izquierda, y su rebote
   g.scale(RES, RES); g.translate(-CB[0], -CB[1]); for (const [x, y, a, b, gi, v] of [[-44, -700, 42, 21, -0.72, 0.5], [-58, -642, 9, 34, 0.1, 0.16], [50, -578, 30, 9, -0.75, 0.16]]) { g.save(); g.translate(x, y); g.rotate(gi); g.scale(a, b); const d = g.createRadialGradient(0, 0, 0, 0, 0, 1); d.addColorStop(0, `rgba(235,255,252,${v})`); d.addColorStop(0.45, `rgba(225,255,250,${v * 0.72})`); d.addColorStop(1, "rgba(215,255,250,0)"); g.fillStyle = d; g.fillRect(-1, -1, 2, 2); g.restore(); }
-  const velo = k.lienzo(CW, CH), v = velo.getContext("2d"); v.scale(RES, RES); v.translate(-CB[0], -CB[1]); resplandor(v, sil, [CB[0], CB[1], CB[2] - CB[0], CB[3] - CB[1]], bordes(borde), 0.42); v.setTransform(1, 0, 0, 1, 0, 0); v.drawImage(aLienzo(c.velo, CW, CH), 0, 0); const r = { velo: k.fijar(velo), luz: k.fijar(luz) }; fijas.set(n, r); return r;
+  const velo = k.lienzo(CW, CH), v = velo.getContext("2d"); v.scale(RES, RES); v.translate(-CB[0], -CB[1]); resplandor(v, sil, [CB[0], CB[1], CB[2] - CB[0], CB[3] - CB[1]], bordes(borde), 0.34); v.setTransform(1, 0, 0, 1, 0, 0); v.drawImage(aLienzo(c.velo, CW, CH), 0, 0); const r = { velo: k.fijar(velo), luz: k.fijar(luz) }; fijas.set(n, r); return r;
 }
 // Una cara apenas insinuada, de luz: dos ojos y la boca. Un número (cuánto se ve) o { al, mira: [x, y] de −1 a 1, animo: 1 sonríe, −1
 // se apena, abre: 0 a 1 la boca }. Parpadea sola.
@@ -204,7 +246,7 @@ function oroBiceps(g, B, L, u, t) {
   g.save(); g.globalAlpha *= v; g.translate(L * B.B[0], B.B[1]); g.save(); g.globalCompositeOperation = "lighter"; k.brillo(g, 0, 0, 5.2 * A, "255,170,30", 0.5); g.restore(); g.scale(L, 1); g.rotate(B.ang);
   const el = (x, y, p, q) => { g.beginPath(); g.ellipse(x, y, p, q, 0, 0, 6.28); }, c = Math.cos(-B.ang), s = Math.sin(-B.ang), lz = [(-0.5 * c * L - 0.62 * s) * A, (-0.5 * s * L * -1 - 0.62 * c) * H];
   let d = g.createRadialGradient(lz[0] * 0.5, lz[1] * 0.5, 0, 0, 0, A * 1.02); d.addColorStop(0, "rgba(255,240,170,0.96)"); d.addColorStop(0.35, "rgba(255,200,52,0.94)"); d.addColorStop(0.75, "rgba(244,150,18,0.92)"); d.addColorStop(1, "rgba(150,74,6,0.9)"); g.fillStyle = d; el(0, 0, A, H); g.fill(); g.save(); g.clip();
-  for (let i = 0; i < 16; i++) { const f = r() * 6.28 + t * (0.25 + 0.3 * r()), q = 0.15 + 0.75 * r(), x = A * q * Math.cos(f), y = H * q * Math.sin(f * 1.3), z = H * (0.07 + 0.17 * r() * r()); d = g.createRadialGradient(x + lz[0] * 0.012 * z, y + lz[1] * 0.012 * z, 0, x, y, z); d.addColorStop(0, "rgba(255,252,220,0.85)"); d.addColorStop(0.5, "rgba(255,222,110,0.5)"); d.addColorStop(0.86, "rgba(255,190,50,0.25)"); d.addColorStop(1, "rgba(170,86,6,0.5)"); g.fillStyle = d; el(x, y, z, z); g.fill(); }
+  for (let i = 0; i < 20; i++) { const f = r() * 6.28 + 0.35 * Math.sin(t * (0.5 + 0.6 * r()) + i), q = 0.9 * Math.sqrt(r()), z = H * (i < 4 ? 0.15 + 0.1 * r() : 0.03 + 0.055 * r()), x = (A - z) * q * Math.cos(f), y = (H - z) * q * Math.sin(f); d = g.createRadialGradient(x + lz[0] * 0.012 * z, y + lz[1] * 0.012 * z, 0, x, y, z); d.addColorStop(0, "rgba(255,252,220,0.85)"); d.addColorStop(0.5, "rgba(255,222,110,0.5)"); d.addColorStop(0.86, "rgba(255,196,60,0.2)"); d.addColorStop(0.95, "rgba(190,100,10,0.34)"); d.addColorStop(1, "rgba(190,100,10,0)"); g.fillStyle = d; el(x, y, z, z); g.fill(); }
   d = g.createRadialGradient(-lz[0] * 0.75, -lz[1] * 0.75, 0, -lz[0] * 0.6, -lz[1] * 0.6, H * 1.1); d.addColorStop(0, "rgba(255,226,120,0.55)"); d.addColorStop(1, "rgba(255,200,60,0)"); g.fillStyle = d; g.fillRect(-A, -H, 2 * A, 2 * H); g.restore();
   g.translate(lz[0] * 0.66, lz[1] * 0.66); g.rotate(Math.atan2(lz[1], lz[0]) + 1.571); d = g.createRadialGradient(0, 0, 0, 0, 0, 1); d.addColorStop(0, "rgba(255,255,255,0.9)"); d.addColorStop(0.5, "rgba(255,255,255,0.5)"); d.addColorStop(1, "rgba(255,255,255,0)"); g.scale(H * 0.5, H * 0.2); g.fillStyle = d; g.fillRect(-1, -1, 2, 2); g.restore();
 }
@@ -218,14 +260,18 @@ export function cuerpoVidrio(g, { x = 540, y = 1100, e = 1, al = 1, t = 0, borde
   const P = (a, b) => ({ x: x + a * e, y: y + b * e }), puntos = { boca: P(0, -560), frente: P(0, -700), garganta: P(0, -490), pecho: P(0, -370), panza: P(0, -150), muslo: P(95, 170), biceps: P(L * B.B[0], B.B[1]), codo: P(L * B.E[0], B.E[1]), mano: P(L * B.tramos[2][1][0], B.tramos[2][1][1]) }; if (al <= 0.003) return puntos;
   let sil = mueve ? null : silueta(), v = null; const f = capasFijas(mueve ? L : 0, borde);
   if (mueve) {   // el brazo se esculpe en cada pose, en una ventana; la última queda guardada
-    const n = JSON.stringify([brazo, borde]); if (ULT?.n !== n) { const R = 0.95, s = silueta(B, L), b = contornoBrazo(B).computeTightBounds(), x0 = Math.floor((L > 0 ? b[0] : -b[2]) - 42), y0 = Math.floor(b[1] - 42), w = Math.ceil((b[2] - b[0] + 84) * R), h = Math.ceil((b[3] - b[1] + 84) * R), z = ventana(x0, y0, w, h, [[B, L]], s, R), c = cristal(z.Z, z.A.map((a) => (a > 0 ? 1 : 0)), w, h, bo); ULT = { n, s, x0, y0, w: w / R, h: h / R, velo: aLienzo(c.velo, w, h), luz: aLienzo(c.luz, w, h) }; }
+    const n = JSON.stringify([brazo, borde]); if (ULT?.n !== n) { const R = 0.9, s = silueta(B, L), b = contornoBrazo(B).computeTightBounds(), x0 = Math.floor((L > 0 ? b[0] : -b[2]) - 42), y0 = Math.floor(b[1] - 42), w = Math.ceil((b[2] - b[0] + 84) * R), h = Math.ceil((b[3] - b[1] + 84) * R), z = ventana(x0, y0, w, h, [[B, L]], s, R), c = cristal(lija(lija(z.Z, w, h), w, h), z.A.map((a) => (a > 0 ? 1 : 0)), w, h, { ...bo, orilla: false }); ULT = { n, s, x0, y0, w: w / R, h: h / R, velo: aLienzo(derrama(c.velo, w, h), w, h), luz: aLienzo(derrama(c.luz, w, h), w, h) }; }
     v = ULT; sil = v.s;
   }
   g.save(); g.translate(x, y); g.scale(e, e); g.globalAlpha *= al;
   // la ventana y lo demás se reparten la pantalla por un corte en píxeles enteros: sin costura
-  const capa = (n) => { if (!v) return g.drawImage(f[n], CB[0], CB[1], W, H); const T = g.getTransform(), c = [v.x0 + 3, v.y0 + 3, v.x0 + v.w - 3, v.y0 + v.h - 3], a = T.b || T.c ? c : [(Math.round(c[0] * T.a + T.e) - T.e) / T.a, (Math.round(c[1] * T.d + T.f) - T.f) / T.d, (Math.round(c[2] * T.a + T.e) - T.e) / T.a, (Math.round(c[3] * T.d + T.f) - T.f) / T.d]; g.save(); g.beginPath(); g.rect(-3000, -3000, 6000, 6000); g.rect(a[0], a[1], a[2] - a[0], a[3] - a[1]); g.clip("evenodd"); g.drawImage(f[n], CB[0], CB[1], W, H); g.restore(); g.save(); g.beginPath(); g.rect(a[0], a[1], a[2] - a[0], a[3] - a[1]); g.clip(); if (n === "velo") resplandor(g, sil, [v.x0, v.y0, v.w, v.h], bo, 0.42); g.clip(sil); g.drawImage(v[n], v.x0, v.y0, v.w, v.h); g.restore(); };
+  const capa = (n) => { if (!v) return g.drawImage(f[n], CB[0], CB[1], W, H); const T = g.getTransform(), c = [v.x0 + 3, v.y0 + 3, v.x0 + v.w - 3, v.y0 + v.h - 3], a = T.b || T.c ? c : [(Math.round(c[0] * T.a + T.e) - T.e) / T.a, (Math.round(c[1] * T.d + T.f) - T.f) / T.d, (Math.round(c[2] * T.a + T.e) - T.e) / T.a, (Math.round(c[3] * T.d + T.f) - T.f) / T.d]; g.save(); g.beginPath(); g.rect(-3000, -3000, 6000, 6000); g.rect(a[0], a[1], a[2] - a[0], a[3] - a[1]); g.clip("evenodd"); g.drawImage(f[n], CB[0], CB[1], W, H); g.restore(); g.save(); g.beginPath(); g.rect(a[0], a[1], a[2] - a[0], a[3] - a[1]); g.clip(); if (n === "velo") resplandor(g, sil, [v.x0, v.y0, v.w, v.h], bo, 0.34); g.clip(sil); g.drawImage(v[n], v.x0, v.y0, v.w, v.h); g.restore(); };
   capa("velo");
-  if (dentro || (brazo?.infla ?? 0) > 0) { g.save(); g.clip(sil); if (dentro) { g.save(); dentro(g); g.restore(); } oroBiceps(g, B, L, brazo?.infla ?? 0, t); g.restore(); }
+  if (dentro) {   // lo de dentro se pinta aparte, sobre una copia de lo que hay, y se recorta una sola vez
+    const p = pizarra("dentro", g.canvas.width, g.canvas.height); p.drawImage(g.canvas, 0, 0); p.setTransform(g.getTransform()); nivel++; dentro(p); nivel--;
+    g.save(); g.clip(sil); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(p.canvas, 0, 0); g.restore();
+  }
+  if (brazo?.infla > 0) { g.save(); g.clip(sil); oroBiceps(g, B, L, brazo.infla, t); g.restore(); }
   if (cara) carita(g, cara, t); capa("luz"); filo(g, sil, acota(2.6 / e, 0.8, 2.6), bo); g.restore(); return puntos;
 }
 
@@ -233,16 +279,16 @@ export function cuerpoVidrio(g, { x = 540, y = 1100, e = 1, al = 1, t = 0, borde
 // que van por delante (un brazo sobre el pecho), para que también se les vea el borde. dentro(g): lo que lleva dentro; con
 // cuerpo: { x, y, e, mira }, en coordenadas del cuerpo. al: 0 a 1; velo y leche: cuánto oscurece y cuánto cuerpo tiene.
 export function vidrio(g, mascara, { al = 1, borde, dentro, cuerpo, partes = [], velo = 0.5, leche = 1 } = {}) {
-  if (al <= 0.003) return; const GW = g.canvas.width, GH = g.canvas.height, T = g.getTransform(), { izq, der } = bordes(borde), mide = (p, f, q, x = 0, y = 0) => { p.setTransform(T.a / q, T.b / q, T.c / q, T.d / q, (T.e - x) / q, (T.f - y) / q); p.fillStyle = "#fff"; f(p); p.setTransform(1, 0, 0, 1, 0, 0); };
+  if (al <= 0.003) return; const GW = g.canvas.width, GH = g.canvas.height, T = g.getTransform(), bo = bordes(borde), { izq, der } = bo, mide = (p, f, q, x = 0, y = 0) => { p.setTransform(T.a / q, T.b / q, T.c / q, T.d / q, (T.e - x) / q, (T.f - y) / q); p.fillStyle = "#fff"; f(p); p.setTransform(1, 0, 0, 1, 0, 0); };
   // en pequeño, para saber dónde está y cuánto ocupa
   const w8 = Math.ceil(GW / 8), h8 = Math.ceil(GH / 8), p8 = pizarra("m8", w8, h8); mide(p8, mascara, 8); const a8 = alfas(p8, w8, h8); let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let i = 0; i < a8.length; i++) if (a8[i] > 0.01) { const x = i % w8, y = (i / w8) | 0; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (!n) return;
   x0 = Math.max(0, x0 * 8 - 16); y0 = Math.max(0, y0 * 8 - 16); const W = Math.ceil((Math.min(GW, x1 * 8 + 24) - x0) / 64) * 64, H = Math.ceil((Math.min(GH, y1 * 8 + 24) - y0) / 64) * 64, m = pizarra("mascara", W, H); mide(m, mascara, 1, x0, y0);
   // se infla y se ilumina a menos resolución, según lo que ocupe
-  const q = acota(Math.sqrt((n * 64) / 34000), 1.5, 5), w = Math.ceil(W / q), h = Math.ceil(H / q), saca = (c, no) => { const p = pizarra(no, w, h); p.imageSmoothingEnabled = true; p.imageSmoothingQuality = "medium"; p.drawImage(c, 0, 0, W, H, 0, 0, W / q, H / q); return alfas(p, w, h); };
-  const ancho = (n * 64) / (y1 * 8 + 24 - y0), plano = 1.6 / (ancho * 0.2 / q) ** 2, Z = F32(w * h).fill(-1e3), sube = (A, base, K) => { const U = infla(A, w, h, plano, 5, 14); for (let i = 0; i < Z.length; i++) if (A[i] >= 0.02) { const z = 0.95 * Math.sqrt(Math.max(0, U[i])) + base; Z[i] = K ? funde(Z[i], z, K) : z; } }, A = saca(m.canvas, "mc");
-  sube(A, 0, 0); for (const f of partes) { const p = pizarra("mc", w, h); mide(p, f, q, x0, y0); sube(alfas(p, w, h), 12 / q, 4 / q); }
-  const c = cristal(Z, A.map((a) => (a > 0.004 ? 1 : 0)), w, h, { izq, der, velo, leche }), p = pizarra("capa", W, H), pon = (d, no) => { const o = pizarra(no, w, h); aLienzo(d, w, h, o.canvas); p.imageSmoothingEnabled = true; p.imageSmoothingQuality = "low"; p.drawImage(o.canvas, 0, 0, w * q, h * q); };
-  pon(c.velo, "cv"); if (dentro) { p.save(); p.setTransform(T.a, T.b, T.c, T.d, T.e - x0, T.f - y0); if (cuerpo) { p.translate(cuerpo.x, cuerpo.y); p.scale((cuerpo.e ?? 1) * (cuerpo.mira ?? 1), cuerpo.e ?? 1); } dentro(p); p.restore(); } pon(c.luz, "cl");
+  const q = acota(Math.sqrt((n * 64) / 29000), 1.5, 5), w = Math.ceil(W / q), h = Math.ceil(H / q), saca = (c, no) => { const p = pizarra(no, w, h); p.imageSmoothingEnabled = true; p.imageSmoothingQuality = "medium"; p.drawImage(c, 0, 0, W, H, 0, 0, W / q, H / q); return alfas(p, w, h); };
+  const ancho = (n * 64) / (y1 * 8 + 24 - y0), plano = 1.6 / (ancho * 0.2 / q) ** 2, Z = F32(w * h).fill(-1e3), sube = (A, mas) => { const U = infla(A, w, h, plano, 5, 14); const H = F32(w * h); for (let i = 0; i < Z.length; i++) if (A[i] >= 0.02) H[i] = Math.sqrt(Math.max(0, U[i])) * (mas ? 0.8 * A[i] : 0.95); const S = mas ? borroso(H, w, h, 2, 2) : H; for (let i = 0; i < Z.length; i++) if (mas) { if (S[i] > 0 && Z[i] > -900) Z[i] += S[i]; } else if (A[i] >= 0.02) Z[i] = S[i]; if (!mas) lija(Z, w, h); }, A = saca(m.canvas, "mc");
+  sube(A, false); for (const f of partes) { const p = pizarra("mc", w, h); mide(p, f, q, x0, y0); sube(alfas(p, w, h), true); }
+  const c = cristal(Z, A.map((a) => (a > 0.004 ? 1 : 0)), w, h, { ...bo, velo, leche, orilla: false }), p = pizarra("capa", W, H), pon = (d, no) => { const o = pizarra(no, w, h); aLienzo(derrama(d, w, h), w, h, o.canvas); p.imageSmoothingEnabled = true; p.imageSmoothingQuality = "low"; p.drawImage(o.canvas, 0, 0, w * q, h * q); };
+  pon(c.velo, "cv"); if (dentro) { p.save(); p.setTransform(T.a, T.b, T.c, T.d, T.e - x0, T.f - y0); if (cuerpo) { p.translate(cuerpo.x, cuerpo.y); p.scale((cuerpo.e ?? 1) * (cuerpo.mira ?? 1), cuerpo.e ?? 1); } nivel++; dentro(p); nivel--; p.restore(); } pon(c.luz, "cl");
   // el filo, nítido: la silueta menos ella misma corrida hacia dentro, por cada lado; y se recorta todo
   const d = acota(ancho * 0.008, 1.4, 4); for (const [c, s, a] of [[izq, 1, 0.75], [der, -1, 1]]) { const o = pizarra("filo", W, H); o.fillStyle = claro(c, 0.42); o.fillRect(0, 0, W, H); o.globalCompositeOperation = "destination-out"; o.drawImage(m.canvas, s * d, 0.4 * d); p.globalAlpha = a; p.drawImage(o.canvas, 0, 0); } p.globalAlpha = 1; p.globalCompositeOperation = "destination-in"; p.drawImage(m.canvas, 0, 0);
   const au = pizarra("aura", w8, h8); au.filter = "blur(2.5px)"; au.drawImage(p8.canvas, 0, 0); au.filter = "none"; au.globalCompositeOperation = "source-in"; const gr = au.createLinearGradient(x0 / 8, 0, (x1 * 8 + 24) / 8, 0); gr.addColorStop(0.2, `rgb(${halo(izq)})`); gr.addColorStop(0.7, `rgb(${halo(der)})`); au.fillStyle = gr; au.fillRect(0, 0, w8, h8);
@@ -326,7 +372,7 @@ function ola(g, n, L, x, y, R, u) {
 
 // La tráquea con sus anillos, la laringe y el paso hasta la boca. De lado, el camino termina en los labios (boca).
 const VIA = { frente: [[0, -408], [0, -450], [0, -500], [0, -528], [0, -548], [0, -560]], lado: [[-8, -404], [-6, -440], [0, -490], [4, -520], [10, -542], [34, -556], [66, -560], [96, -560]] };
-const CAJAV = { frente: [-50, -590, 50, -376], lado: [-50, -590, 130, -376] }, ANILLO = ["#FFF9EC", "#F0DDBB", "#A98A5C"], TUBO = ["#FFCFC8", "#E98E92", "#7E3043"], ROSADO = { contraluz: "255,190,200", alContra: 0.5 };
+const CAJAV = { frente: [-76, -640, 76, -372], lado: [-76, -636, 172, -372] }, ANILLO = ["#FFF9EC", "#F0DDBB", "#A98A5C"], TUBO = ["#FFCFC8", "#E98E92", "#7E3043"], ROSADO = { contraluz: "255,190,200", alContra: 0.5 };
 const traquea = (v) => una("traquea " + v, () => lamina(CAJAV[v], 4, (g) => {
   const C = suaviza(VIA[v], 60), fr = v === "frente", corte = C.findIndex((c) => c.y < -506), n = corte; // de la laringe para arriba, solo un velo
   const alto = C.slice(n - 1), R = alto.map((c, i) => mez(8, fr ? 15 : 10, i / (alto.length - 1))); g.save(); const d = fr ? g.createLinearGradient(0, -505, 0, -575) : g.createLinearGradient(0, -505, 110, -560); d.addColorStop(0, "rgba(233,142,146,0.75)"); d.addColorStop(0.55, "rgba(233,142,146,0.28)"); d.addColorStop(1, "rgba(233,142,146,0)"); g.fillStyle = d; g.fill(contornoTubo(alto, R)); g.restore();
@@ -352,7 +398,7 @@ export function pulmones(g, { aire = 0.4, luz = 0, sale = 0, color = "#FFB81F", 
     if (L > 0.003) { const [x0, y0] = RAIZ[n][0], R = fr ? 215 : 150; ola(g, n, arbolLuz(n, color), x0, y0, R, L); const r = k.azar(n.length + n.charCodeAt(0)); g.globalCompositeOperation = "lighter"; for (const h of arbol(n).puntas) { const f = r() * 6.28, v = Math.max(0, Math.sin(t * (1.3 + 1.8 * r()) + f)) ** 5, d = mez(-30, R + 60, L) - Math.hypot(h.x - x0, h.y - y0) - 20; if (v > 0.08 && d > 0) k.brillo(g, h.x, h.y, 15, c.join(","), 0.85 * v * Math.min(1, d / 20)); } }
     g.restore();
   }
-  if (S > 0.003) { const V = fr ? "frente" : "lado", C = suaviza(VIA[V], 50), p = C[Math.min(C.length - 1, Math.round(S * (C.length - 1)))]; g.save(); if (S < 0.995) { g.beginPath(); if (fr) g.rect(-60, p.y, 120, 260); else { const i = Math.round(S * (C.length - 1)), q = C.slice(0, i + 1); const pa = contornoTubo(q.length > 1 ? q : C.slice(0, 2), q.length > 1 ? q.map(() => 22) : [22, 22]); g.clip(pa); } if (fr) g.clip(); } pon(g, viaLuz(V, color)); g.restore(); g.save(); g.globalCompositeOperation = "lighter"; k.brillo(g, p.x, p.y, 62, c.join(","), 0.9 * Math.min(1, S * 8)); g.restore(); }
+  if (S > 0.003) { const V = fr ? "frente" : "lado", C = suaviza(VIA[V], 50), R = fr ? 152 : 188, p = C[Math.min(50, Math.round(S * 50))]; ola(g, "via", viaLuz(V, color), ...VIA[V][0], R, S); g.globalCompositeOperation = "lighter"; k.brillo(g, p.x, p.y, 62, c.join(","), 0.9 * Math.min(1, S * 8)); }
   g.restore();
 }
 
@@ -387,7 +433,7 @@ export function corazon(g, { late = 1, t = 0, ppm = 72, vista = "frente", al = 1
 // ---------------------------------------------------------------- las costillas: huesos de fantasma, para que se lea la caja del pecho
 const hueso = () => una("hueso", () => lamina([-176, -492, 176, 30], 2.5, (g) => {
   const pinta = (p, a) => { g.save(); g.globalAlpha = a; g.fillStyle = "rgba(255,246,227,0.3)"; g.fill(p); g.clip(p); g.strokeStyle = "rgba(255,250,236,0.95)"; g.lineWidth = 1.7; g.stroke(p); g.restore(); }, arco = (P, r, a) => { for (const s of [-1, 1]) { const C = suaviza(P.map(([x, y]) => [s * x, y]), 30); pinta(contornoTubo(C, C.map((c) => r * (1 - 0.15 * c.u))), a); } };
-  for (let i = 0; i < 19; i++) { const y = -470 + i * 24.5, w = mez(10, 18, i / 18); pinta(new Path2D(`M${-w} ${y - 8}Q0 ${y - 5} ${w} ${y - 8}Q${w - 3.5} ${y} ${w} ${y + 8}Q0 ${y + 5} ${-w} ${y + 8}Q${-w + 3.5} ${y} ${-w} ${y - 8}Z`), 0.55); }
+  for (let i = 0; i < 20; i++) { const y = -474 + i * 23.5, w = mez(9, 16, i / 19), a = w * 0.62; pinta(new Path2D(`M${-w} ${y - 7.5}Q0 ${y - 6} ${w} ${y - 7.5}Q${w - 1.5} ${y - 4} ${w - 1} ${y - 2.5}L${w + a} ${y - 3.5}Q${w + a + 3} ${y} ${w + a} ${y + 2}L${w - 1} ${y + 2.5}Q${w - 1} ${y + 5} ${w} ${y + 7.5}Q0 ${y + 9} ${-w} ${y + 7.5}Q${-w + 1} ${y + 5} ${-w + 1} ${y + 2.5}L${-w - a} ${y + 2}Q${-w - a - 3} ${y} ${-w - a} ${y - 3.5}L${-w + 1} ${y - 2.5}Q${-w + 1.5} ${y - 4} ${-w} ${y - 7.5}Z`), 0.5); }
   for (let i = 0; i < 8; i++) { const y = -464 + i * 21.5, w = [74, 106, 126, 139, 147, 152, 154, 152, 147][i], x = [17, 16, 15, 15, 16, 20, 34, 54, 76][i], f = [-446, -424, -402, -379, -356, -336, -321, -307, -292][i] + (i > 6 ? 16 : 0); arco([[10, y], [w * 0.55, y - 6], [w * 0.93, y + 10], [w, y + 27]], 4, 0.42); arco([[w, y + 27], [w * 0.95, y + 45], [mez(w, x, 0.5), mez(y + 62, f + 14, 0.5)], [x, f]], 4.4, i > 6 ? 0.45 : 0.8); }
   arco([[12, -462], [62, -470], [120, -462], [172, -458]], 4.4, 0.8); pinta(new Path2D("M-13 -458Q0 -450 13 -458L11 -436L8 -428L10 -360L7 -326Q0 -306 -7 -326L-10 -360L-8 -428L-11 -436Z"), 0.8);
 }));
@@ -395,8 +441,9 @@ const hueso = () => una("hueso", () => lamina([-176, -492, 176, 30], 2.5, (g) =>
 export function costillas(g, { aire = 0.4, al = 0.5 } = {}) { if (al <= 0.003) return; g.save(); g.globalAlpha *= al; g.translate(0, -470 - 7 * aire); g.scale(1 + 0.045 * aire, 1 - 0.012 * aire); g.translate(0, 470); pon(g, hueso()); g.restore(); }
 
 // Todo lo que hay, en su sitio. Cada uno con sus opciones, o false para quitarlo: organos(g, { t, pulmones: { luz: 1 }, corazon: false })
-export function organos(g, { t = 0, aire = respira(t), al = 1, costillas: h = {}, esofago: e = {}, pulmones: p = {}, corazon: c = {} } = {}) {
-  g.save(); g.globalAlpha *= al; if (h) costillas(g, { aire, ...h }); if (e) esofago(g, e); if (p) pulmones(g, { aire, t, ...p }); if (c) corazon(g, { t, ...c }); g.restore();
+export function organos(g, { t = 0, aire = respira(t), vista = "frente", al = 1, costillas: h = {}, esofago: e = {}, pulmones: p_ = {}, corazon: c = {} } = {}) {
+  if (al <= 0.003) return; if (al < 0.995) { const W = g.canvas.width, H = g.canvas.height, p = pizarra("organos", W, H); p.setTransform(g.getTransform()); organos(p, { t, aire, vista, costillas: h, esofago: e, pulmones: p_, corazon: c }); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha *= al; g.drawImage(p.canvas, 0, 0); g.restore(); return; }
+  const lado = vista === "lado", late = () => c && corazon(g, { t, vista, ...c }); g.save(); if (h && !lado) costillas(g, { aire, ...h }); if (e) esofago(g, { vista, ...e }); if (lado) late(); if (p_) pulmones(g, { aire, t, vista, ...p_ }); if (!lado) late(); g.restore();
 }
 
 // ================================================================ los caminos y las cámaras
