@@ -596,12 +596,20 @@ function piernaFrente(g, H, K, T, s, look) {
   toque(g, ...suma(pol(K, 0, -90), [lx, ly]), 70, 26, L, 0.45, am); toque(g, K[0] + lx, K[1] + ly * 0.4, 27, 25, L, 0.55); toque(g, ...suma(N(5, N.l * 0.33), [lx, ly]), 88, 24, L, 0.5, an); toque(g, ...suma(N(2, N.l * 0.72), [lx * 0.6, 0]), 66, 9, L, 0.45, an);
   for (const [w, al] of [[13, 0.16], [6, 0.26]]) { pincelada(g, [suma(K, [-27, 14]), suma(K, [-15, 31]), suma(K, [3, 36]), suma(K, [21, 26])], w, A(Sm, al)); pincelada(g, [suma(K, [-31, -14]), suma(K, [-25, -32]), suma(K, [-8, -41])], w * 0.8, A(Sm, al * 0.6)); pincelada(g, [suma(K, [26, -28]), suma(K, [33, -6]), suma(K, [27, 18])], w, A(Sm, al * 0.8)); pincelada(g, [N(-40, N.l * 0.12), N(-25, N.l * 0.34), N(-24, N.l * 0.58)], w, A(Sm, al * 0.8)); pincelada(g, [N(33, N.l * 0.18), N(23, N.l * 0.4), N(13, N.l * 0.64)], w, A(Sm, al * 0.5)); }
   { const f = Math.min(1, forma.M.l / PIERNA.femur), ab = abertura(f); toque(g, ...forma.M(0, 258 * f - 54 * ab).slice(0, 2), 78, 22 + 12 * ab, Sm, 0.62); } if (cu > 0.3) toque(g, K[0] - 8, K[1] - 10, 34, 32, L, 0.6 * cu); g.restore();   // la sombra de la pantaloneta
+  mediaLarga(g, { forma, N }, look.medias?.[s > 0 ? 1 : 0], 0.16, 48, 46);
+}
+// Una media larga de color sobre la pantorrilla ya pintada (look.medias: [la de una pierna, la de la otra], cada una una paleta).
+function mediaLarga(g, { forma, N }, pal, u0, w1, w2) {
+  if (SIL || !pal) return; const y0 = N.l * u0; g.save(); g.clip(camino([N(-110, y0, 1), N(0, y0 + 6), N(110, y0, 1), N(110, N.l * 1.2, 1), N(-110, N.l * 1.2, 1)])); pinta(g, forma, pal, { plano: true, luz: 0.1, hondo: 30, sombra: 0.75, claro: 0.3, filo: 1.9, contra: 0.7 });
+  g.save(); g.clip(forma); g.lineCap = "round"; g.strokeStyle = A(pal[2], 0.2); g.lineWidth = 2; for (let i = -7; i <= 7; i++) { g.beginPath(); g.moveTo(...N(i * 7.4, y0).slice(0, 2)); g.quadraticCurveTo(...N(i * 7.8, N.l * 0.5).slice(0, 2), ...N(i * 4, N.l).slice(0, 2)); g.stroke(); }
+  for (const q of [0.34, 0.415]) { g.fillStyle = A(pal[0], 0.9); g.fill(camino([N(-90, N.l * q), N(0, N.l * q + 9), N(90, N.l * q), N(90, N.l * q + 13), N(0, N.l * q + 22), N(-90, N.l * q + 13)])); } g.restore(); g.restore();
+  const b = camino([N(-w2 - 3, y0 - 13, 0.4), N(0, y0 - 7), N(w1 + 3, y0 - 13, 0.4), N(w1 + 6, y0 + 4), N(w1 + 3, y0 + 20, 0.4), N(0, y0 + 27), N(-w2 - 3, y0 + 20, 0.4), N(-w2 - 6, y0 + 4)]); pinta(g, b, pal, { hondo: 11, sombra: 0.7, luz: 0.5, filo: 1.5, contra: 0.7 });
 }
 // Media y tenis de frente. Origen: el tobillo; x, hacia fuera. cae: 0 apoyado, 1 colgando (se ve más el empeine).
 function pieFrente(g, T, s, look, { ang = 0, cae = 0, tam = 1 } = {}) {
   const B = look.blanco ?? PAL.blanco, F = look.franja, n = look.detalle ?? look.camiseta;
   if (fuera(g, disco(...T, 130))) return; g.save(); g.translate(...T); g.rotate(ang * RAD); g.scale(s * tam, tam);
-  const media = camino([[-27, -52, 0.5], [0, -48], [27, -52, 0.5], [29, -24], [32, 10], [-31, 10], [-29, -24]]); pinta(g, media, B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
+  const media = camino([[-27, -52, 0.5], [0, -48], [27, -52, 0.5], [29, -24], [32, 10], [-31, 10], [-29, -24]]); pinta(g, media, look.medias?.[s > 0 ? 1 : 0] ?? B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
   if (!SIL) { g.save(); g.clip(media); g.fillStyle = F[1]; g.fill(camino([[-32, -42], [0, -37], [32, -42], [32, -34], [0, -29], [-32, -34]])); g.strokeStyle = A(B[2], 0.5); g.lineWidth = 1; for (let i = -5; i <= 5; i++) { g.beginPath(); g.moveTo(i * 5.4, -50); g.lineTo(i * 5.8, 6); g.stroke(); } toque(g, 2, 2, 34, 12, B[2], 0.7); g.restore(); }
   const y = (v) => v * (1 + 0.42 * cae), suela = camino([[-43, y(40), 0.3], [8, y(33)], [57, y(38), 0.3], [62, y(52)], [56, y(61)], [8, y(64)], [-40, y(60)], [-46, y(50)]]), pala = camino([[-33, -8, 0.4], [-18, -2], [0, 1], [18, -2], [34, -9, 0.4], [41, 10], [52, y(28)], [59, y(44)], [52, y(52)], [8, y(55)], [-36, y(51)], [-43, y(42)], [-40, y(24)], [-36, 8]]);
   pinta(g, suela, [B[0], "#DDE5E2", "#7F9092"], { hondo: 8, contra: 0.6, filo: 1.3 });
@@ -683,12 +691,12 @@ function piernaLado(g, H, K, T, look) {
     pincelada(g, [en(M, 33, M.l - 27), en(M, 15, M.l - 8), en(N, 15, 20), en(N, 33, 34)], w, A(Sm, al)); pincelada(g, [en(N, -34, N.l * 0.14), en(N, -10, N.l * 0.3), en(N, -14, N.l * 0.56)], w, A(Sm, al * 0.9)); pincelada(g, [en(M, -40, M.l * 0.6), en(M, -24, M.l * 0.8), en(M, -26, M.l * 0.98)], w, A(Sm, al * 0.7));
     pincelada(g, [en(M, -44, M.l * 0.96), en(M, -14, M.l), en(N, 4, 10)], w * ple, A(Sm, al * 1.5));
   }
-  to(M, 0, 250, 84, 20, Sm, 0.55, am + Math.PI / 2); g.restore(); return forma;
+  to(M, 0, 250, 84, 20, Sm, 0.55, am + Math.PI / 2); g.restore(); mediaLarga(g, { forma, N }, look.media, 0.17, 38, 49); return forma;
 }
 // Media y tenis de lado. Origen, el tobillo; ang: punta hacia abajo (+) o hacia arriba (−); dobla: los dedos se doblan al empujar.
 function pieLado(g, T, K, look, { ang = 0, dobla = 0 } = {}) {
   const B = look.blanco ?? PAL.blanco, F = look.franja, n = look.detalle ?? look.camiseta, Q = marco(T, K, -1), gris = tono(B[1], "#8FA0A2", 0.55);
-  const media = camino([Q(-25, 53, 0.5), Q(0, 50), Q(27, 53, 0.5), Q(28, 26), Q(30, 0), Q(20, -20), Q(-20, -20), Q(-29, 0), Q(-27, 26)]); pinta(g, media, B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
+  const media = camino([Q(-25, 53, 0.5), Q(0, 50), Q(27, 53, 0.5), Q(28, 26), Q(30, 0), Q(20, -20), Q(-20, -20), Q(-29, 0), Q(-27, 26)]); pinta(g, media, look.media ?? B, { hondo: 13, sombra: 0.7, luz: 0.5, contra: 0.5, filo: 1.3 });
   if (!SIL) { g.save(); g.clip(media); g.fillStyle = F[1]; g.fill(camino([Q(-34, 43), Q(0, 38), Q(34, 43), Q(34, 35), Q(0, 30), Q(-34, 35)])); g.strokeStyle = A(B[2], 0.5); g.lineWidth = 1; for (let i = -5; i <= 5; i++) { g.beginPath(); g.moveTo(...Q(i * 5.2, 51).slice(0, 2)); g.lineTo(...Q(i * 5.4, -4).slice(0, 2)); g.stroke(); } toque(g, ...Q(0, 0).slice(0, 2), 34, 14, B[2], 0.7); g.restore(); }
   g.save(); g.translate(...T); g.rotate(ang * RAD); const c0 = Math.cos(dobla * RAD), s0 = Math.sin(dobla * RAD), Z = ([x, y, r]) => { const u = k.suave(k.tramo(x, 52, 92)); if (!dobla || !u) return [x, y, r]; const dx = x - 70, dy = y - 50, a = dobla * RAD * u, c = Math.cos(a), s = Math.sin(a); return [70 + dx * c + dy * s, 50 - dx * s + dy * c, r]; }, ca = (p, q) => camino(p.map(Z), q);
   const suela = ca([[-53, 32, 0.3], [-20, 36], [20, 39], [60, 37], [100, 31], [121, 24, 0.3], [128, 34], [121, 46], [100, 52], [60, 55], [10, 55], [-42, 55], [-55, 49]]), pala = ca([[-30, -24, 0.4], [-42, -6], [-46, 14], [-50, 32], [-46, 43], [20, 46], [70, 44], [108, 38], [118, 27], [110, 13], [90, 4], [66, -4], [46, -15], [31, -31, 0.4], [17, -22], [-4, -13], [-19, -16]]);
@@ -735,7 +743,7 @@ function cuelloLado(g, look, T, cab) {
   g.save(); g.clip(cu); toque(g, ...cab(26, 104).slice(0, 2), 74, 46, S, 0.95); toque(g, ...cab(30, 96).slice(0, 2), 60, 28, tono(S, "#2A0E08", 0.5), 0.75); for (const [w, al] of [[12, 0.16], [5, 0.26]]) pincelada(g, [cab(-30, 86).slice(0, 2), T(-4, -512).slice(0, 2), T(20, -474).slice(0, 2)], w, A(S, al)); toque(g, ...T(-26, -496).slice(0, 2), 12, 26, L, 0.3, 0.2); g.restore();
 }
 function deLado(g, po, f, look, o) {
-  const d = [po.x ?? 0, po.y ?? 0], tr = po.torso ?? 0, cu = po.curva ?? 0, tp = po.cadera ?? 0, T = vara(tr, cu, d), P2 = (x, y) => T(x, y).slice(0, 2), lk = [look, lejos(look)], br = po.brazos, pi = po.piernas, M = [];
+  const d = [po.x ?? 0, po.y ?? 0], tr = po.torso ?? 0, cu = po.curva ?? 0, tp = po.cadera ?? 0, T = vara(tr, cu, d), P2 = (x, y) => T(x, y).slice(0, 2), lk = [look, lejos(look)].map((l, i) => (look.medias?.[i] ? { ...l, media: look.medias[i] } : l)), br = po.brazos, pi = po.piernas, M = [];
   const H = [suma(rota([-3, 0], tp), d), suma(rota([9, -3], tp), d)], Sh = [P2(-4, -425 - (po.hombros?.[0] ?? 0) - 2 * o.aire), P2(14, -428 - (po.hombros?.[1] ?? 0) - 2 * o.aire)];
   const E = br.map((b, i) => pol(Sh[i], b.h, BRAZO.humero * (b.lh ?? 1))), W = br.map((b, i) => pol(E[i], b.c, BRAZO.antebrazo * (b.lc ?? 1))), K = pi.map((b, i) => pol(H[i], b.h, PIERNA.femur * (b.lh ?? 1))), Tb = pi.map((b, i) => pol(K[i], b.r, PIERNA.tibia * (b.lc ?? 1)));
   const Mg = br.map((_, i) => mangaLado(Sh[i], E[i])); let todo;

@@ -7,6 +7,8 @@ export const lim = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const llega = (t, t0, fre = 3, freno = 8) => { const u = t - t0; return u <= 0 ? 0 : 1 - exp(-u * freno) * cos(u * fre * TAU); };
 export const golpe = (t, t0, fre = 3, freno = 5) => { const u = t - t0; return u <= 0 ? 0 : exp(-u * freno) * sin(u * fre * TAU); };
 export const late = (t, t0, freno = 4) => (t < t0 ? 0 : exp(-(t - t0) * freno));
+// mezcla dos colores #RRGGBB y devuelve otro #RRGGBB (k.mezColor no se puede anidar)
+export const tono = (a, b, u) => "#" + [1, 3, 5].map((i) => Math.round(mez(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), lim(u))).toString(16).padStart(2, "0")).join("");
 // Un relámpago que recorre unos puntos, del primero al último. u: hasta dónde ha llegado (0 a 1); al: cuánto se ve.
 export function rayo(g, pts, { u = 1, al = 1, t = 0, ancho = 9, salto = 30, semilla = 1, ramas = 3, color = "255,92,36" } = {}) {
   if (u <= 0 || al <= 0.01) return; const r = k.azar(semilla * 97 + Math.floor(t * 20)), L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));

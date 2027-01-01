@@ -1,0 +1,29 @@
+// La alarma del cuerpo (pieza): un despertador de dos campanas, rojo naranja, con cara. Duerme, suena y se vuelve lima al apagarse.
+//   import { alarma } from "#piezas/alarma.js";
+//   alarma(g, { x, y, e, t, cara: "dormido", suena: 0…1, paz: 0…1, mira, partes: { pies, campanas, martillo, cara } });
+// (x, y): el suelo, entre las patas; e = 1: 400 de alto y 340 de ancho. paz: 0 roja, 1 lima. Cada parte, de 0 (no está) a 1 (puesta):
+// las que faltan llegan volando desde arriba. saltos: cuánto brinca al sonar. mano(g): algo que se dibuja detrás.
+import * as k from "#kit";
+import { cara as rostro } from "#piezas/bichos.js";
+import { PAL, volumen } from "#piezas/pintura.js";
+
+const { sin, cos, abs, max, PI } = Math, hex = (a, b, u) => "#" + [1, 3, 5].map((i) => Math.round(k.mez(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), u)).toString(16).padStart(2, "0")).join("");
+export function alarma(g, { x = 540, y = 1400, e = 1, t = 0, cara = "normal", suena = 0, paz = 0, mira = [0, 0], semilla = 2, inclina = 0, partes = {}, luz = 0 } = {}) {
+  const P = { pies: 1, campanas: 1, martillo: 1, cara: 1, aro: 1, ...partes }, R = PAL.dolor.map((c, i) => hex(c, PAL.lima[i], paz)), vib = suena * sin(t * 92), b = suena * abs(sin(t * 21)), pon = (u) => [(1 - u) * -620, 1 - (1 - u) * 0.15];
+  g.save(); g.translate(x + vib * 7 * e, y - b * 26 * e); g.rotate(inclina + suena * 0.055 * sin(t * 47)); g.scale(e, e); const col = `${parseInt(R[1].slice(1, 3), 16)},${parseInt(R[1].slice(3, 5), 16)},${parseInt(R[1].slice(5, 7), 16)}`;
+  if (luz + suena > 0.01) { k.brillo(g, 0, -190, 420 + 60 * b, col, 0.5 * max(luz, suena)); k.brillo(g, 0, -190, 250, col, 0.5 * max(luz, suena)); }
+  // las patas
+  if (P.pies > 0) { g.save(); g.translate(0, pon(P.pies)[0]); for (const s of [-1, 1]) { g.strokeStyle = "#2C3640"; g.lineWidth = 26; g.lineCap = "round"; g.beginPath(); g.moveTo(s * 78, -58); g.lineTo(s * 112, -12); g.stroke(); g.strokeStyle = "#AFBAC4"; g.lineWidth = 13; g.beginPath(); g.moveTo(s * 75, -62); g.lineTo(s * 108, -17); g.stroke(); g.fillStyle = "#1A2128"; g.beginPath(); g.ellipse(s * 116, -8, 24, 11, 0, 0, 2 * PI); g.fill(); } g.restore(); }
+  // el martillo, entre las campanas
+  if (P.martillo > 0) { g.save(); g.translate(0, pon(P.martillo)[0]); g.translate(0, -308); g.rotate(0.62 * suena * sin(t * 80)); g.strokeStyle = "#8C98A2"; g.lineWidth = 12; g.beginPath(); g.moveTo(0, 12); g.lineTo(0, -66); g.stroke(); volumen(g, (g) => k.redondo(g, -34, -96, 68, 36, 15), PAL.metal, { caja: [-34, -96, 34, -60], hondo: 10 }); g.restore(); }
+  // el cuerpo: aro de color, aro de metal y la cara de crema
+  { let d = g.createRadialGradient(-50, -260, 20, 0, -180, 190); d.addColorStop(0, R[0]); d.addColorStop(0.45, R[1]); d.addColorStop(1, R[2]); g.fillStyle = d; g.beginPath(); g.arc(0, -180, 156, 0, 2 * PI); g.fill(); g.save(); g.globalCompositeOperation = "screen"; g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.arc(0, -180, 143, PI * 1.08, PI * 1.45); g.stroke(); g.strokeStyle = "rgba(210,255,120,0.55)"; g.lineWidth = 4; g.beginPath(); g.arc(0, -180, 153, -PI * 0.32, PI * 0.3); g.stroke(); g.restore();
+    g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.arc(0, -177, 127, 0, 2 * PI); g.fill(); d = g.createLinearGradient(-90, -280, 90, -80); d.addColorStop(0, "#F4F8FB"); d.addColorStop(0.5, "#8D9AA6"); d.addColorStop(1, "#D9E1E7"); g.fillStyle = d; g.beginPath(); g.arc(0, -180, 124, 0, 2 * PI); g.fill();
+    d = g.createRadialGradient(-36, -220, 10, 0, -180, 118); d.addColorStop(0, "#FFFDF4"); d.addColorStop(0.65, hex("#FFEFD8", "#F3FBD8", paz)); d.addColorStop(1, hex("#E0B48E", "#B9CC7C", paz)); g.fillStyle = d; g.beginPath(); g.arc(0, -180, 113, 0, 2 * PI); g.fill(); g.fillStyle = "rgba(60,40,30,0.55)"; for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; g.save(); g.translate(99 * sin(a), -180 - 99 * cos(a)); g.rotate(a); g.fillRect(-2.5, -6, 5, i % 3 ? 9 : 14); g.restore(); } }
+  if (P.cara > 0.01) { g.save(); g.globalAlpha *= P.cara; rostro(g, { x: 0, y: -202, e: 1.12, cara, mira, t, semilla, pal: R }); g.restore(); }
+  // las campanas
+  for (const s of [-1, 1]) { const u = Array.isArray(P.campanas) ? P.campanas[s < 0 ? 0 : 1] : P.campanas; if (u <= 0) continue; g.save(); g.translate(0, pon(u)[0]); g.translate(s * 104, -322); g.rotate(s * 0.62 + 0.05 * suena * sin(t * 77 + s)); g.strokeStyle = "#8C98A2"; g.lineWidth = 15; g.beginPath(); g.moveTo(0, 30); g.lineTo(0, -4); g.stroke(); const d = g.createLinearGradient(-70, -60, 70, 10); d.addColorStop(0, R[0]); d.addColorStop(0.4, R[1]); d.addColorStop(1, R[2]); g.fillStyle = d; g.beginPath(); g.moveTo(-74, 8); g.bezierCurveTo(-74, -84, 74, -84, 74, 8); g.quadraticCurveTo(0, 30, -74, 8); g.fill(); g.fillStyle = "rgba(0,0,0,0.25)"; g.beginPath(); g.ellipse(0, 9, 73, 10, 0, 0, 2 * PI); g.fill(); g.strokeStyle = "rgba(255,255,255,0.75)"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.arc(-4, 4, 54, PI * 1.14, PI * 1.42); g.stroke(); g.save(); g.beginPath(); g.rect(14, -90, 80, 92); g.clip(); g.strokeStyle = "rgba(210,255,120,0.6)"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-72, 8); g.bezierCurveTo(-72, -81, 72, -81, 72, 8); g.stroke(); g.restore(); const m = g.createRadialGradient(-4, -66, 1, 0, -62, 14); m.addColorStop(0, "#fff"); m.addColorStop(1, "#7A8793"); g.fillStyle = m; g.beginPath(); g.arc(0, -62, 12, 0, 2 * PI); g.fill(); g.restore(); }
+  g.restore();
+  // las ondas del timbre
+  if (suena > 0.05) { g.save(); g.lineCap = "round"; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const u = (t * 2.6 + i / 3) % 1; g.strokeStyle = `rgba(${col},${0.85 * suena * sin(PI * u)})`; g.lineWidth = (13 - 6 * u) * e; g.beginPath(); g.arc(x, y - 210 * e, (210 + 190 * u) * e, s > 0 ? -0.5 : PI - 0.5 + 0.0, s > 0 ? 0.28 : PI + 0.5); g.stroke(); } g.restore(); }
+}
