@@ -13,7 +13,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Su @ en cada red (las descripciones van sin él).
+- Poner su @ en cada red: las descripciones llevan el espacio `@[TU …]` y el creador lo llena.
 - El visto bueno de lo aprendido (abajo, en notas.md) para pasarlo a `aprendido.md`.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)

@@ -1,5 +1,7 @@
 # Descripciones: qué pasa en tu cuerpo cuando te tomas un refresco
 
+> Antes de publicar, cambia cada `@[TU …]` completo, con sus corchetes, por tu @ de esa red.
+
 ## Instagram Reels
 
 ¿Qué pasa en tu cuerpo cuando te tomas un refresco? Se enteran tus dientes, tu sangre y tu hígado… pero tu hambre no 🥤
@@ -8,11 +10,15 @@ En un experimento, con las mismas calorías en gomitas la gente comió menos des
 Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo.
 ¿Tú con qué acompañas el almuerzo?
 
+Sigue a @[TU INSTAGRAM] y descifra cómo funciona tu cuerpo.
+
 #Refresco #Azucar #Nutricion #ComerMejor #Ciencia
 
 ## TikTok
 
 ¿Qué pasa en tu cuerpo cuando te tomas un refresco? Hasta 10 cucharaditas de azúcar… y tu hambre cree que fue agua 🥤
+
+Sigue a @[TU TIKTOK] y descifra cómo funciona tu cuerpo.
 
 #Refresco #Azucar #Nutricion #ComerMejor #Ciencia
 
@@ -22,7 +28,7 @@ Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo.
 
 **Título:** Qué pasa en tu cuerpo cuando te tomas un refresco
 
-**Descripción:** Un refresco puede traer hasta 10 cucharaditas de azúcar. Las bacterias de tus dientes la convierten en ácido, en media hora llega a su punto más alto en la sangre y la insulina le abre la puerta de tus músculos. Lo raro: con la comida, tu hambre lo cuenta casi como si fuera agua. Suscríbete para descifrar cómo funciona tu cuerpo.
+**Descripción:** Un refresco puede traer hasta 10 cucharaditas de azúcar. Las bacterias de tus dientes la convierten en ácido, en media hora llega a su punto más alto en la sangre y la insulina le abre la puerta de tus músculos. Lo raro: con la comida, tu hambre lo cuenta casi como si fuera agua. Suscríbete a @[TU YOUTUBE] para descifrar cómo funciona tu cuerpo.
 
 #Shorts #Refresco #Azucar #Nutricion
 
@@ -30,4 +36,8 @@ Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo.
 
 ## Facebook Reels
 
-Te tomas un refresco con el almuerzo y tu hambre cree que fue agua: el azúcar entra, pero casi no te llena. Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo. ¿Lo conoces? #Refresco #Azucar
+Te tomas un refresco con el almuerzo y tu hambre cree que fue agua: el azúcar entra, pero casi no te llena. Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo. ¿Lo conoces?
+
+Sigue a @[TU FACEBOOK] y descifra cómo funciona tu cuerpo.
+
+#Refresco #Azucar

@@ -14,7 +14,7 @@ pida. Al terminar cada paso, márcalo y apunta lo que haya cambiado.
 
 ## Pendiente del creador
 
-- Su @ en cada red (va en las descripciones y en la portada).
+- Poner su @ en cada red: las descripciones llevan el espacio `@[TU …]` y el creador lo llena.
 
 ## Pasos (METODO.md; marca cada uno al terminarlo)
 

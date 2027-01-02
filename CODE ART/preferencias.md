@@ -29,7 +29,8 @@ Respondió «úsalas por defecto» al configurar (4 de diciembre de 2026).
 ## Descripciones
 - CTA: enviar a un amigo y una pregunta para comentar.
 - Pocos emojis, sin hashtag fijo.
-- Sin @ de redes ni palabra clave de comentarios (no los dio).
+- Con el espacio para su @ en cada red (`@[TU INSTAGRAM]`, `@[TU TIKTOK]`, `@[TU YOUTUBE]`, `@[TU FACEBOOK]`): «Pon los
+  espacios para los @ y yo luego los agrego». Sin palabra clave de comentarios (no la dio).
 
 ## Carpetas
 - «Hazlo así con videos/» (4 de diciembre de 2026): cada video en una sola carpeta, `videos/<fecha>-<nombre>/`, con lo que
