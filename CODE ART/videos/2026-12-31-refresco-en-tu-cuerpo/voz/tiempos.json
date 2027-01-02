@@ -1,0 +1,1058 @@
+{
+  "firma": "709b9c949153",
+  "duracion": 45.76,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "¿Qué pasa en tu cuerpo cuando te tomas un refresco?",
+      "clave": "refresco",
+      "inicio": 0,
+      "fin": 2.6
+    },
+    {
+      "n": 2,
+      "texto": "Entran hasta 10 cucharaditas de azúcar, y parte de ti casi ni se entera.",
+      "clave": "azúcar",
+      "inicio": 2.88,
+      "fin": 7.84
+    },
+    {
+      "n": 3,
+      "texto": "Antes de que acabes la lata, las bacterias de tus dientes ya lo convierten en ácido.",
+      "clave": "ácido",
+      "inicio": 8.16,
+      "fin": 12.28
+    },
+    {
+      "n": 4,
+      "texto": "En media hora, tu sangre está en su punto más dulce.",
+      "clave": "sangre",
+      "inicio": 12.48,
+      "fin": 15.76
+    },
+    {
+      "n": 5,
+      "texto": "La insulina es la llave: abre tus músculos y el azúcar entra.",
+      "clave": "llave",
+      "inicio": 15.8,
+      "fin": 19.6
+    },
+    {
+      "n": 6,
+      "texto": "Y el hígado se lleva su tajada: con 2 latas diarias, fabrica grasa al doble de velocidad.",
+      "clave": "hígado",
+      "inicio": 19.64,
+      "fin": 25.2
+    },
+    {
+      "n": 7,
+      "texto": "¿Y tu hambre? Bien, gracias. Tu cerebro anota lo que masticas; lo que bebes, a medias.",
+      "clave": "hambre",
+      "inicio": 25.227,
+      "fin": 31.6
+    },
+    {
+      "n": 8,
+      "texto": "Con las mismas calorías en gomitas, la gente comió menos después; en refresco, no.",
+      "clave": "gomitas",
+      "inicio": 31.64,
+      "fin": 36.8
+    },
+    {
+      "n": 9,
+      "texto": "Así que te tomas un refresco con la comida, y tu hambre cree que fue agua.",
+      "clave": "agua",
+      "inicio": 36.88,
+      "fin": 40.88
+    },
+    {
+      "n": 10,
+      "texto": "Envíaselo a ese amigo que dice que un almuerzo sin refresco no es almuerzo.",
+      "clave": "refresco",
+      "inicio": 41,
+      "fin": 44.96
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Qué",
+      "inicio": 0,
+      "fin": 0.16,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "pasa",
+      "inicio": 0.24,
+      "fin": 0.4,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 0.44,
+      "fin": 0.48,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 0.56,
+      "fin": 0.64,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cuerpo",
+      "inicio": 0.72,
+      "fin": 0.96,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "cuando",
+      "inicio": 1.04,
+      "fin": 1.2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 1.28,
+      "fin": 1.36,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "tomas",
+      "inicio": 1.44,
+      "fin": 1.68,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 1.72,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "refresco?",
+      "inicio": 1.84,
+      "fin": 2.6,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "Entran",
+      "inicio": 2.88,
+      "fin": 3.2,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "hasta",
+      "inicio": 3.24,
+      "fin": 3.52,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "10",
+      "inicio": 3.68,
+      "fin": 3.92,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "cucharaditas",
+      "inicio": 4,
+      "fin": 4.64,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 4.68,
+      "fin": 4.72,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "azúcar,",
+      "inicio": 4.8,
+      "fin": 5.44,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "y",
+      "inicio": 5.52,
+      "fin": 5.68,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "parte",
+      "inicio": 5.8,
+      "fin": 5.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 6,
+      "fin": 6.08,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "ti",
+      "inicio": 6.16,
+      "fin": 6.32,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "casi",
+      "inicio": 6.56,
+      "fin": 6.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "ni",
+      "inicio": 6.88,
+      "fin": 6.96,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 7,
+      "fin": 7.04,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "entera.",
+      "inicio": 7.12,
+      "fin": 7.84,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "Antes",
+      "inicio": 8.16,
+      "fin": 8.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 8.4,
+      "fin": 8.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 8.48,
+      "fin": 8.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "acabes",
+      "inicio": 8.56,
+      "fin": 8.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 8.88,
+      "fin": 8.96,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "lata,",
+      "inicio": 9,
+      "fin": 9.44,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 9.52,
+      "fin": 9.6,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "bacterias",
+      "inicio": 9.68,
+      "fin": 10,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 10.08,
+      "fin": 10.16,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 10.213,
+      "fin": 10.32,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "dientes",
+      "inicio": 10.48,
+      "fin": 10.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "ya",
+      "inicio": 10.88,
+      "fin": 10.96,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 11.04,
+      "fin": 11.12,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "convierten",
+      "inicio": 11.2,
+      "fin": 11.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 11.6,
+      "fin": 11.68,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "ácido.",
+      "inicio": 11.76,
+      "fin": 12.28,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "En",
+      "inicio": 12.48,
+      "fin": 12.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "media",
+      "inicio": 12.76,
+      "fin": 12.88,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "hora,",
+      "inicio": 12.96,
+      "fin": 13.28,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 13.36,
+      "fin": 13.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "sangre",
+      "inicio": 13.48,
+      "fin": 13.76,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "está",
+      "inicio": 13.84,
+      "fin": 13.96,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 14,
+      "fin": 14.08,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 14.16,
+      "fin": 14.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "punto",
+      "inicio": 14.4,
+      "fin": 14.72,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 14.76,
+      "fin": 14.96,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "dulce.",
+      "inicio": 15,
+      "fin": 15.76,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "La",
+      "inicio": 15.8,
+      "fin": 15.84,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "insulina",
+      "inicio": 15.92,
+      "fin": 16.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 16.4,
+      "fin": 16.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 16.52,
+      "fin": 16.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "llave:",
+      "inicio": 16.64,
+      "fin": 17.2,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "abre",
+      "inicio": 17.28,
+      "fin": 17.44,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 17.52,
+      "fin": 17.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "músculos",
+      "inicio": 17.68,
+      "fin": 18.32,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 18.36,
+      "fin": 18.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 18.44,
+      "fin": 18.48,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "azúcar",
+      "inicio": 18.56,
+      "fin": 18.88,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "entra.",
+      "inicio": 18.96,
+      "fin": 19.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "Y",
+      "inicio": 19.64,
+      "fin": 19.68,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 19.72,
+      "fin": 19.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "hígado",
+      "inicio": 19.84,
+      "fin": 20.16,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "se",
+      "inicio": 20.2,
+      "fin": 20.24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "lleva",
+      "inicio": 20.32,
+      "fin": 20.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "su",
+      "inicio": 20.56,
+      "fin": 20.64,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "tajada:",
+      "inicio": 20.693,
+      "fin": 21.36,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 21.48,
+      "fin": 21.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "2",
+      "inicio": 21.68,
+      "fin": 21.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "latas",
+      "inicio": 21.84,
+      "fin": 22.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "diarias,",
+      "inicio": 22.16,
+      "fin": 22.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "fabrica",
+      "inicio": 22.64,
+      "fin": 23,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 23.04,
+      "fin": 23.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "al",
+      "inicio": 23.6,
+      "fin": 23.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "doble",
+      "inicio": 23.867,
+      "fin": 24.08,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 24.12,
+      "fin": 24.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "velocidad.",
+      "inicio": 24.24,
+      "fin": 25.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "¿Y",
+      "inicio": 25.227,
+      "fin": 25.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 25.36,
+      "fin": 25.44,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "hambre?",
+      "inicio": 25.547,
+      "fin": 26.16,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "Bien,",
+      "inicio": 26.28,
+      "fin": 26.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "gracias.",
+      "inicio": 26.68,
+      "fin": 27.36,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Tu",
+      "inicio": 27.6,
+      "fin": 27.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "cerebro",
+      "inicio": 27.76,
+      "fin": 28.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "anota",
+      "inicio": 28.24,
+      "fin": 28.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 28.56,
+      "fin": 28.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 28.64,
+      "fin": 28.72,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "masticas;",
+      "inicio": 28.76,
+      "fin": 29.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 29.64,
+      "fin": 29.68,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 29.76,
+      "fin": 29.84,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "bebes,",
+      "inicio": 29.92,
+      "fin": 30.56,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 30.6,
+      "fin": 30.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "medias.",
+      "inicio": 30.72,
+      "fin": 31.6,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "Con",
+      "inicio": 31.64,
+      "fin": 31.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "las",
+      "inicio": 31.76,
+      "fin": 31.84,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "mismas",
+      "inicio": 31.92,
+      "fin": 32.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "calorías",
+      "inicio": 32.24,
+      "fin": 32.56,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 32.6,
+      "fin": 32.64,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "gomitas,",
+      "inicio": 32.72,
+      "fin": 33.28,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "la",
+      "inicio": 33.36,
+      "fin": 33.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "gente",
+      "inicio": 33.52,
+      "fin": 33.76,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "comió",
+      "inicio": 33.84,
+      "fin": 34.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "menos",
+      "inicio": 34.24,
+      "fin": 34.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "después;",
+      "inicio": 34.52,
+      "fin": 35.2,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 35.24,
+      "fin": 35.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "refresco,",
+      "inicio": 35.36,
+      "fin": 36.16,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "no.",
+      "inicio": 36.24,
+      "fin": 36.8,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Así",
+      "inicio": 36.88,
+      "fin": 37,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 37.04,
+      "fin": 37.12,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 37.28,
+      "fin": 37.36,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "tomas",
+      "inicio": 37.44,
+      "fin": 37.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 37.72,
+      "fin": 37.76,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "refresco",
+      "inicio": 37.84,
+      "fin": 38.16,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 38.24,
+      "fin": 38.32,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 38.36,
+      "fin": 38.4,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "comida,",
+      "inicio": 38.48,
+      "fin": 38.96,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 39,
+      "fin": 39.04,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 39.12,
+      "fin": 39.2,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "hambre",
+      "inicio": 39.28,
+      "fin": 39.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "cree",
+      "inicio": 39.64,
+      "fin": 39.84,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 39.92,
+      "fin": 40,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "fue",
+      "inicio": 40.04,
+      "fin": 40.16,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "agua.",
+      "inicio": 40.32,
+      "fin": 40.88,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 41,
+      "fin": 41.44,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 41.48,
+      "fin": 41.52,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "ese",
+      "inicio": 41.56,
+      "fin": 41.6,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "amigo",
+      "inicio": 41.68,
+      "fin": 41.92,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 41.96,
+      "fin": 42,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "dice",
+      "inicio": 42.08,
+      "fin": 42.24,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 42.32,
+      "fin": 42.4,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 42.44,
+      "fin": 42.48,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "almuerzo",
+      "inicio": 42.56,
+      "fin": 42.88,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "sin",
+      "inicio": 42.96,
+      "fin": 43.12,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "refresco",
+      "inicio": 43.2,
+      "fin": 43.76,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "no",
+      "inicio": 43.92,
+      "fin": 44,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "es",
+      "inicio": 44.08,
+      "fin": 44.16,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "almuerzo.",
+      "inicio": 44.28,
+      "fin": 44.96,
+      "frase": 10,
+      "clave": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "titulo": "Cuando adelgazas, ¿a dónde se va la grasa?",
+  "idioma": "es",
+  "subtitulos": "arriba",
+  "frases": [
+    { "texto": "Cuando adelgazas, ¿a dónde se va la grasa?", "clave": "grasa", "hook": true },
+    { "texto": "No se vuelve músculo, casi no se suda... y por algún lado tiene que salir.", "clave": "salir", "hook": true },
+    { "texto": "Tu grasa vive en células que parecen globos llenos de aceite.", "clave": "globos" },
+    { "texto": "Si gastas más de lo que comes, se desinflan: la grasa sale a tu sangre, rumbo a tus músculos.", "clave": "desinflan" },
+    { "texto": "Ahí se junta con el oxígeno que respiras y se vuelve un poco de agua y mucho gas.", "clave": "gas" },
+    { "texto": "¿Y por dónde sale ese gas? No, por ahí no: por tu boca.", "clave": "boca" },
+    { "texto": "De cada 10 kilos de grasa que pierdes, más de 8 se van en tu aliento.", "clave": "aliento", "dicho": "De cada diez kilos de grasa que pierdes, más de ocho se van en tu aliento." },
+    { "texto": "Pero respirar rápido solo te marea: sale más grasa cuando mueves los músculos.", "clave": "mueves" },
+    { "texto": "Así que la grasa no se suda: se sopla.", "clave": "sopla" },
+    { "texto": "Envíaselo a ese amigo que se envuelve en plástico para sudar la grasa.", "clave": "plástico" }
+  ]
+}

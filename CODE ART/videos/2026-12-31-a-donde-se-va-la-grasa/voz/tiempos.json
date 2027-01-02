@@ -1,0 +1,1023 @@
+{
+  "firma": "94ebc037a3b0",
+  "duracion": 44.4,
+  "frases": [
+    {
+      "n": 1,
+      "texto": "Cuando adelgazas, ¿a dónde se va la grasa?",
+      "clave": "grasa",
+      "inicio": 0,
+      "fin": 2.56
+    },
+    {
+      "n": 2,
+      "texto": "No se vuelve músculo, casi no se suda... y por algún lado tiene que salir.",
+      "clave": "salir",
+      "inicio": 2.8,
+      "fin": 7.44
+    },
+    {
+      "n": 3,
+      "texto": "Tu grasa vive en células que parecen globos llenos de aceite.",
+      "clave": "globos",
+      "inicio": 8.16,
+      "fin": 11.28
+    },
+    {
+      "n": 4,
+      "texto": "Si gastas más de lo que comes, se desinflan: la grasa sale a tu sangre, rumbo a tus músculos.",
+      "clave": "desinflan",
+      "inicio": 11.76,
+      "fin": 17.6
+    },
+    {
+      "n": 5,
+      "texto": "Ahí se junta con el oxígeno que respiras y se vuelve un poco de agua y mucho gas.",
+      "clave": "gas",
+      "inicio": 17.84,
+      "fin": 22.56
+    },
+    {
+      "n": 6,
+      "texto": "¿Y por dónde sale ese gas? No, por ahí no: por tu boca.",
+      "clave": "boca",
+      "inicio": 23.04,
+      "fin": 27.36
+    },
+    {
+      "n": 7,
+      "texto": "De cada 10 kilos de grasa que pierdes, más de 8 se van en tu aliento.",
+      "clave": "aliento",
+      "inicio": 27.84,
+      "fin": 31.76
+    },
+    {
+      "n": 8,
+      "texto": "Pero respirar rápido solo te marea: sale más grasa cuando mueves los músculos.",
+      "clave": "mueves",
+      "inicio": 32.24,
+      "fin": 37.28
+    },
+    {
+      "n": 9,
+      "texto": "Así que la grasa no se suda: se sopla.",
+      "clave": "sopla",
+      "inicio": 37.36,
+      "fin": 40
+    },
+    {
+      "n": 10,
+      "texto": "Envíaselo a ese amigo que se envuelve en plástico para sudar la grasa.",
+      "clave": "plástico",
+      "inicio": 40.4,
+      "fin": 43.6
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "Cuando",
+      "inicio": 0,
+      "fin": 0.24,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "adelgazas,",
+      "inicio": 0.36,
+      "fin": 1.2,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "¿a",
+      "inicio": 1.227,
+      "fin": 1.28,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "dónde",
+      "inicio": 1.36,
+      "fin": 1.6,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 1.68,
+      "fin": 1.76,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "va",
+      "inicio": 1.8,
+      "fin": 1.84,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 1.88,
+      "fin": 1.92,
+      "frase": 1,
+      "clave": false
+    },
+    {
+      "texto": "grasa?",
+      "inicio": 2,
+      "fin": 2.56,
+      "frase": 1,
+      "clave": true
+    },
+    {
+      "texto": "No",
+      "inicio": 2.8,
+      "fin": 2.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 2.96,
+      "fin": 3.04,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "vuelve",
+      "inicio": 3.12,
+      "fin": 3.36,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "músculo,",
+      "inicio": 3.4,
+      "fin": 4.24,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "casi",
+      "inicio": 4.28,
+      "fin": 4.56,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 4.6,
+      "fin": 4.64,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 4.72,
+      "fin": 4.8,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "suda...",
+      "inicio": 4.88,
+      "fin": 5.76,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 5.84,
+      "fin": 5.92,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 6,
+      "fin": 6.16,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "algún",
+      "inicio": 6.24,
+      "fin": 6.4,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "lado",
+      "inicio": 6.44,
+      "fin": 6.64,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "tiene",
+      "inicio": 6.72,
+      "fin": 6.88,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 6.96,
+      "fin": 7,
+      "frase": 2,
+      "clave": false
+    },
+    {
+      "texto": "salir.",
+      "inicio": 7.04,
+      "fin": 7.44,
+      "frase": 2,
+      "clave": true
+    },
+    {
+      "texto": "Tu",
+      "inicio": 8.16,
+      "fin": 8.24,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 8.28,
+      "fin": 8.56,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "vive",
+      "inicio": 8.6,
+      "fin": 8.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 8.88,
+      "fin": 8.96,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "células",
+      "inicio": 9,
+      "fin": 9.36,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 9.44,
+      "fin": 9.52,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "parecen",
+      "inicio": 9.6,
+      "fin": 9.92,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "globos",
+      "inicio": 10,
+      "fin": 10.4,
+      "frase": 3,
+      "clave": true
+    },
+    {
+      "texto": "llenos",
+      "inicio": 10.48,
+      "fin": 10.72,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 10.76,
+      "fin": 10.8,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "aceite.",
+      "inicio": 10.92,
+      "fin": 11.28,
+      "frase": 3,
+      "clave": false
+    },
+    {
+      "texto": "Si",
+      "inicio": 11.76,
+      "fin": 11.84,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "gastas",
+      "inicio": 11.92,
+      "fin": 12.32,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 12.4,
+      "fin": 12.48,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 12.56,
+      "fin": 12.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "lo",
+      "inicio": 12.64,
+      "fin": 12.72,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 12.76,
+      "fin": 12.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "comes,",
+      "inicio": 12.88,
+      "fin": 13.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 13.52,
+      "fin": 13.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "desinflan:",
+      "inicio": 13.68,
+      "fin": 14.56,
+      "frase": 4,
+      "clave": true
+    },
+    {
+      "texto": "la",
+      "inicio": 14.6,
+      "fin": 14.64,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 14.72,
+      "fin": 15.04,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "sale",
+      "inicio": 15.2,
+      "fin": 15.44,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 15.48,
+      "fin": 15.52,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 15.6,
+      "fin": 15.68,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "sangre,",
+      "inicio": 15.72,
+      "fin": 16.24,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "rumbo",
+      "inicio": 16.32,
+      "fin": 16.56,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 16.587,
+      "fin": 16.613,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "tus",
+      "inicio": 16.64,
+      "fin": 16.8,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "músculos.",
+      "inicio": 16.88,
+      "fin": 17.6,
+      "frase": 4,
+      "clave": false
+    },
+    {
+      "texto": "Ahí",
+      "inicio": 17.84,
+      "fin": 18,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 18.08,
+      "fin": 18.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "junta",
+      "inicio": 18.2,
+      "fin": 18.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "con",
+      "inicio": 18.48,
+      "fin": 18.56,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "el",
+      "inicio": 18.64,
+      "fin": 18.72,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "oxígeno",
+      "inicio": 18.8,
+      "fin": 19.16,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 19.2,
+      "fin": 19.28,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "respiras",
+      "inicio": 19.36,
+      "fin": 19.92,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 19.96,
+      "fin": 20,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 20.04,
+      "fin": 20.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "vuelve",
+      "inicio": 20.16,
+      "fin": 20.4,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "un",
+      "inicio": 20.52,
+      "fin": 20.64,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "poco",
+      "inicio": 20.68,
+      "fin": 20.88,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 20.96,
+      "fin": 21.04,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "agua",
+      "inicio": 21.2,
+      "fin": 21.36,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "y",
+      "inicio": 21.52,
+      "fin": 21.6,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "mucho",
+      "inicio": 21.76,
+      "fin": 22.08,
+      "frase": 5,
+      "clave": false
+    },
+    {
+      "texto": "gas.",
+      "inicio": 22.16,
+      "fin": 22.56,
+      "frase": 5,
+      "clave": true
+    },
+    {
+      "texto": "¿Y",
+      "inicio": 23.04,
+      "fin": 23.2,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 23.36,
+      "fin": 23.52,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "dónde",
+      "inicio": 23.56,
+      "fin": 23.76,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "sale",
+      "inicio": 23.84,
+      "fin": 24,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "ese",
+      "inicio": 24.08,
+      "fin": 24.16,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "gas?",
+      "inicio": 24.24,
+      "fin": 24.56,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "No,",
+      "inicio": 25.04,
+      "fin": 25.44,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 25.52,
+      "fin": 25.6,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "ahí",
+      "inicio": 25.68,
+      "fin": 25.84,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "no:",
+      "inicio": 25.92,
+      "fin": 26.48,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "por",
+      "inicio": 26.56,
+      "fin": 26.64,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 26.8,
+      "fin": 26.88,
+      "frase": 6,
+      "clave": false
+    },
+    {
+      "texto": "boca.",
+      "inicio": 26.96,
+      "fin": 27.36,
+      "frase": 6,
+      "clave": true
+    },
+    {
+      "texto": "De",
+      "inicio": 27.84,
+      "fin": 27.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "cada",
+      "inicio": 27.96,
+      "fin": 28.16,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "10",
+      "inicio": 28.24,
+      "fin": 28.48,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "kilos",
+      "inicio": 28.56,
+      "fin": 28.8,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 28.84,
+      "fin": 28.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 28.96,
+      "fin": 29.2,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 29.24,
+      "fin": 29.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "pierdes,",
+      "inicio": 29.36,
+      "fin": 29.92,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 29.96,
+      "fin": 30.08,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "de",
+      "inicio": 30.16,
+      "fin": 30.32,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "8",
+      "inicio": 30.4,
+      "fin": 30.64,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 30.8,
+      "fin": 30.88,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "van",
+      "inicio": 30.96,
+      "fin": 31.04,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 31.08,
+      "fin": 31.12,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "tu",
+      "inicio": 31.2,
+      "fin": 31.28,
+      "frase": 7,
+      "clave": false
+    },
+    {
+      "texto": "aliento.",
+      "inicio": 31.32,
+      "fin": 31.76,
+      "frase": 7,
+      "clave": true
+    },
+    {
+      "texto": "Pero",
+      "inicio": 32.24,
+      "fin": 32.4,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "respirar",
+      "inicio": 32.48,
+      "fin": 32.8,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "rápido",
+      "inicio": 32.88,
+      "fin": 33.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "solo",
+      "inicio": 33.36,
+      "fin": 33.52,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "te",
+      "inicio": 33.6,
+      "fin": 33.68,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "marea:",
+      "inicio": 33.72,
+      "fin": 34.48,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "sale",
+      "inicio": 34.64,
+      "fin": 34.8,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "más",
+      "inicio": 34.88,
+      "fin": 35.04,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 35.12,
+      "fin": 35.44,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "cuando",
+      "inicio": 35.52,
+      "fin": 35.76,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "mueves",
+      "inicio": 35.84,
+      "fin": 36.16,
+      "frase": 8,
+      "clave": true
+    },
+    {
+      "texto": "los",
+      "inicio": 36.24,
+      "fin": 36.32,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "músculos.",
+      "inicio": 36.4,
+      "fin": 37.28,
+      "frase": 8,
+      "clave": false
+    },
+    {
+      "texto": "Así",
+      "inicio": 37.36,
+      "fin": 37.48,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 37.52,
+      "fin": 37.6,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 37.64,
+      "fin": 37.68,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "grasa",
+      "inicio": 37.76,
+      "fin": 38.08,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "no",
+      "inicio": 38.24,
+      "fin": 38.32,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 38.4,
+      "fin": 38.48,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "suda:",
+      "inicio": 38.56,
+      "fin": 39.2,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 39.28,
+      "fin": 39.36,
+      "frase": 9,
+      "clave": false
+    },
+    {
+      "texto": "sopla.",
+      "inicio": 39.52,
+      "fin": 40,
+      "frase": 9,
+      "clave": true
+    },
+    {
+      "texto": "Envíaselo",
+      "inicio": 40.4,
+      "fin": 40.88,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "a",
+      "inicio": 40.92,
+      "fin": 40.96,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "ese",
+      "inicio": 41,
+      "fin": 41.04,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "amigo",
+      "inicio": 41.12,
+      "fin": 41.36,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "que",
+      "inicio": 41.4,
+      "fin": 41.44,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "se",
+      "inicio": 41.52,
+      "fin": 41.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "envuelve",
+      "inicio": 41.6,
+      "fin": 41.84,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "en",
+      "inicio": 41.92,
+      "fin": 42,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "plástico",
+      "inicio": 42.04,
+      "fin": 42.4,
+      "frase": 10,
+      "clave": true
+    },
+    {
+      "texto": "para",
+      "inicio": 42.48,
+      "fin": 42.56,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "sudar",
+      "inicio": 42.64,
+      "fin": 42.88,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "la",
+      "inicio": 42.96,
+      "fin": 43,
+      "frase": 10,
+      "clave": false
+    },
+    {
+      "texto": "grasa.",
+      "inicio": 43.04,
+      "fin": 43.6,
+      "frase": 10,
+      "clave": false
+    }
+  ]
+}
